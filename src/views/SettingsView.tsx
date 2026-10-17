@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import {
+  BarChart3,
   Bell,
+  FileSpreadsheet,
   Globe,
   Lock,
   MapPin,
   RotateCcw,
   Shield,
   ShieldCheck,
+  Sparkles,
   Trash2,
   Volume2,
 } from 'lucide-react';
@@ -15,12 +18,14 @@ import { TRANSLATIONS } from '../data/translations';
 import { SUPPORTED_LANGUAGES } from '../data/languages';
 import { SpeakerButton } from '../components/SpeakerButton';
 import { speechService } from '../services/speechService';
+import { analyticsService } from '../services/analyticsService';
 
 interface SettingsViewProps {
   userState: UserState;
   onUpdateState: (newState: Partial<UserState>) => void;
   onResetAllData: () => void;
   onOpenLanguageModal: () => void;
+  onOpenAnalytics?: () => void;
   onBack: () => void;
 }
 
@@ -29,10 +34,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onUpdateState,
   onResetAllData,
   onOpenLanguageModal,
+  onOpenAnalytics,
   onBack,
 }) => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deletedToast, setDeletedToast] = useState(false);
+  const [analyticsOptedIn, setAnalyticsOptedIn] = useState<boolean>(() =>
+    analyticsService.isOptedIn()
+  );
 
   const t = TRANSLATIONS[userState.selectedLanguage] || TRANSLATIONS.en;
   const currentLang = SUPPORTED_LANGUAGES.find((l) => l.code === userState.selectedLanguage);
@@ -176,6 +185,66 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onChange={handleTogglePrivateMode}
             className="accent-amber-400 w-5 h-5 rounded cursor-pointer"
           />
+        </div>
+
+        {/* 4. Anonymous Usage Analytics & Funnel Dashboard */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#151D44] to-[#0E1430] border-2 border-[#9B5DE5]/40 space-y-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="p-2.5 rounded-xl bg-[#9B5DE5]/20 text-[#F3A6C8] shrink-0 mt-0.5">
+                <BarChart3 size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="text-sm font-bold text-white m-0">Anonymous Funnel Analytics</h3>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                    Opt-In
+                  </span>
+                </div>
+                <p className="text-xs text-[#B7BDD3] m-0 mt-0.5 leading-relaxed">
+                  Strictly anonymous (zero names, phone numbers, or IP tracking). Measures drop-off at each stage to validate usability fixes like the "Explain slowly" button.
+                </p>
+              </div>
+            </div>
+            <input
+              type="checkbox"
+              checked={analyticsOptedIn}
+              onChange={() => {
+                const next = !analyticsOptedIn;
+                analyticsService.setOptIn(next);
+                setAnalyticsOptedIn(next);
+              }}
+              className="accent-[#9B5DE5] w-5 h-5 rounded cursor-pointer mt-1"
+              aria-label="Toggle anonymous usage analytics"
+            />
+          </div>
+
+          <div className="pt-2 border-t border-[#9B5DE5]/20 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] text-[#C9A7FF]">
+              Status: <strong>{analyticsOptedIn ? 'Logging anonymized funnel events' : 'Paused'}</strong>
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => analyticsService.downloadCSV()}
+                className="px-2.5 py-1.5 rounded-xl bg-[#0B1026] hover:bg-[#141B3B] border border-[#9B5DE5]/30 text-xs font-semibold text-[#B7BDD3] hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+                title="Download CSV for Power BI / Tableau / Python"
+              >
+                <FileSpreadsheet size={13} />
+                <span>CSV</span>
+              </button>
+              {onOpenAnalytics && (
+                <button
+                  type="button"
+                  onClick={onOpenAnalytics}
+                  className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#9B5DE5] to-[#8338EC] hover:from-[#8338EC] hover:to-[#6E23CE] text-white text-xs font-bold flex items-center gap-1 shadow-md shadow-[#9B5DE5]/30 transition-all cursor-pointer"
+                >
+                  <BarChart3 size={14} />
+                  <span>View Dashboard ➔</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* 4. Clear Saved Plans */}

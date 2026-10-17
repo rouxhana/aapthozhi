@@ -18,6 +18,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 // The existing SPA tool
 import App from './App';
+import { AnalyticsDashboardView } from './views/AnalyticsDashboardView';
 
 // Cookie consent banner
 import { CookieConsent } from './components/CookieConsent';
@@ -39,6 +40,21 @@ const RootRouter: React.FC = () => {
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route path="/terms" element={<TermsOfUsePage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
+
+        {/* Dedicated standalone analytics dashboard */}
+        <Route
+          path="/analytics"
+          element={
+            <div className="min-h-screen bg-[#0B1026] text-white p-4">
+              <AnalyticsDashboardView
+                currentLanguage="en"
+                onBack={() => {
+                  window.location.href = '/app';
+                }}
+              />
+            </div>
+          }
+        />
 
         {/* The actual voice assistant app — launched via /app */}
         <Route path="/app/*" element={<App />} />

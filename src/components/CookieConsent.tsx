@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { analyticsService } from '../services/analyticsService';
+
 const STORAGE_KEY = 'aapthozhi_cookie_consent';
 
 export const CookieConsent: React.FC = () => {
@@ -13,6 +15,7 @@ export const CookieConsent: React.FC = () => {
 
   const accept = () => {
     localStorage.setItem(STORAGE_KEY, 'accepted');
+    analyticsService.setOptIn(true);
     setVisible(false);
     // Activate GA4 if available
     if (typeof (window as any).gtag === 'function' && import.meta.env.VITE_GA4_ID) {
@@ -24,6 +27,7 @@ export const CookieConsent: React.FC = () => {
 
   const decline = () => {
     localStorage.setItem(STORAGE_KEY, 'declined');
+    analyticsService.setOptIn(false);
     setVisible(false);
   };
 

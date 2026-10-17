@@ -22,6 +22,7 @@ import {
 import { LanguageCode } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { speechService } from '../services/speechService';
+import { analyticsService } from '../services/analyticsService';
 
 interface SlowStep {
   stepNumber: number;
@@ -52,6 +53,13 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
 
   useEffect(() => {
     if (isOpen && currentStep) {
+      analyticsService.trackExplainSlowlyStep(
+        title,
+        currentStep.stepNumber,
+        steps.length,
+        currentLanguage
+      );
+
       // Auto-play the current step text slowly (rate: 0.75)
       const text = `${t.stepWord} ${currentStep.stepNumber}: ${currentStep.title}. ${currentStep.description}`;
       speechService.speak(text, currentLanguage, 0.75);

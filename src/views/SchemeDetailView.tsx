@@ -25,6 +25,7 @@ import { SpeakerButton } from '../components/SpeakerButton';
 import { ExplainSlowlyModal } from '../components/ExplainSlowlyModal';
 import { ExternalLinkModal } from '../components/ExternalLinkModal';
 import { speechService } from '../services/speechService';
+import { analyticsService } from '../services/analyticsService';
 
 interface SchemeDetailViewProps {
   scheme: SchemeInfo;
@@ -50,6 +51,9 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
   const fullAnnouncement = `${scheme.title}. ${scheme.description}. ${t.whatItHelpsWith}: ${scheme.benefits.slice(0, 2).join('. ')}. ${t.documentsNeeded}: ${scheme.documents.map((d) => d.name).join(', ')}.`;
 
   useEffect(() => {
+    // Track scheme viewed in funnel
+    analyticsService.trackSchemeViewed(scheme.id, scheme.title, scheme.category, currentLanguage);
+
     // Read scheme introduction
     const timer = setTimeout(() => {
       speechService.speak(`${scheme.title}. ${scheme.tagline}.`, currentLanguage, 1.0);
@@ -91,7 +95,10 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
           {/* Explain Slowly Tortoise Button */}
           <button
             type="button"
-            onClick={() => setIsSlowModalOpen(true)}
+            onClick={() => {
+              analyticsService.trackExplainSlowlyOpened(scheme.id, currentLanguage);
+              setIsSlowModalOpen(true);
+            }}
             className="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-[#9B5DE5]/20 border-2 border-emerald-400 text-emerald-300 hover:bg-emerald-500/30 text-xs font-bold flex items-center gap-1.5 shadow-md transition-all cursor-pointer"
             title="Explain this scheme step-by-step slowly"
           >
@@ -296,7 +303,10 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Route A: ONLINE ROUTE */}
           <div
-            onClick={() => setIsExternalModalOpen(true)}
+            onClick={() => {
+              analyticsService.trackRoutePicked(scheme.id, 'online', 'Official Portal', currentLanguage);
+              setIsExternalModalOpen(true);
+            }}
             className="p-6 rounded-3xl bg-gradient-to-br from-[#121A3B] to-[#0A1028] border-2 border-[#9B5DE5] hover:border-[#F3A6C8] hover:shadow-2xl hover:shadow-[#9B5DE5]/30 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div>
@@ -325,7 +335,10 @@ export const SchemeDetailView: React.FC<SchemeDetailViewProps> = ({
 
           {/* Route B: OFFLINE ROUTE */}
           <div
-            onClick={() => onSelectRoute('offline')}
+            onClick={() => {
+              analyticsService.trackRoutePicked(scheme.id, 'offline', 'Seva Sahayata Kendra', currentLanguage);
+              onSelectRoute('offline');
+            }}
             className="p-6 rounded-3xl bg-gradient-to-br from-[#1E1738] to-[#110D28] border-2 border-[#F3A6C8] hover:border-[#45C27C] hover:shadow-2xl hover:shadow-[#F3A6C8]/30 transition-all cursor-pointer flex flex-col justify-between group"
           >
             <div>

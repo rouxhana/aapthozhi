@@ -1,0 +1,22 @@
+{
+  "scheme_to_route_test": {
+    "p1_pct": 37.7,
+    "p2_pct": 69.2,
+    "abs_diff_pct": 31.5,
+    "rel_lift_pct": 83.4,
+    "z_score": 9.19,
+    "p_value": 0.0001,
+    "statistically_significant": true
+  },
+  "overall_plan_saved_test": {
+    "p1_pct": 17.7,
+    "p2_pct": 42.8,
+    "abs_diff_pct": 25.2,
+    "rel_lift_pct": 142.5,
+    "z_score": 9.49,
+    "p_value": 0.0001,
+    "statistically_significant": true
+  },
+  "before_total_sessions": 600,
+  "after_total_sessions": 600
+}

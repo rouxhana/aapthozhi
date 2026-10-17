@@ -27,3 +27,10 @@ dist-ssr
 *.sw?
 *.csv
 *.mp3
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/

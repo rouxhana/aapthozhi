@@ -63,6 +63,9 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
             <NavLink to="/offline-help" className={({ isActive }) => `site-nav-link${isActive ? ' active' : ''}`}>
               Offline Help
             </NavLink>
+            <NavLink to="/analytics" className={({ isActive }) => `site-nav-link${isActive ? ' active' : ''}`}>
+              📊 Analytics
+            </NavLink>
             <NavLink to="/faqs" className={({ isActive }) => `site-nav-link${isActive ? ' active' : ''}`}>
               FAQs
             </NavLink>
@@ -172,9 +175,10 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
             </div>
 
             <div>
-              <p className="footer-col-title">Voice Tools</p>
+              <p className="footer-col-title">Voice Tools & Data</p>
               <ul className="footer-links">
                 <li><Link to="/app">🎙️ Open App</Link></li>
+                <li><Link to="/analytics">📊 Analytics Dashboard</Link></li>
                 <li><Link to="/how-it-works">How It Works</Link></li>
                 <li><Link to="/languages">Supported Languages</Link></li>
                 <li><Link to="/schemes">Scheme Guidance</Link></li>

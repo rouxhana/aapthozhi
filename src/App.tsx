@@ -22,6 +22,8 @@ import { PointAndAskView } from './views/PointAndAskView';
 import { TrustedHelperView } from './views/TrustedHelperView';
 import { SafetyCenterView } from './views/SafetyCenterView';
 import { SettingsView } from './views/SettingsView';
+import { AnalyticsDashboardView } from './views/AnalyticsDashboardView';
+import { analyticsService } from './services/analyticsService';
 import confetti from 'canvas-confetti';
 
 type AppScreen =
@@ -36,7 +38,8 @@ type AppScreen =
   | 'point-and-ask'
   | 'trusted-helper'
   | 'safety-center'
-  | 'settings';
+  | 'settings'
+  | 'analytics';
 
 export const App: React.FC = () => {
   const [userState, setUserState] = useState<UserState>(() => storageService.getState());
@@ -64,6 +67,7 @@ export const App: React.FC = () => {
 
   // Flow Step 1 -> Language Detected & Confirmed -> Directly into Home in that language!
   const handleConfirmLanguage = (lang: LanguageCode) => {
+    analyticsService.trackLanguageDetected(lang, 'voice');
     updateState({
       selectedLanguage: lang,
       hasCompletedLanguageDetection: true,
@@ -117,6 +121,7 @@ export const App: React.FC = () => {
 
   // Home Screen: Service Card Selected
   const handleSelectService = (category: 'education' | 'maternity' | 'pension' | 'health') => {
+    analyticsService.trackNeedChosen(category, undefined, userState.selectedLanguage);
     const matchingScheme = SCHEMES_DATA.find((s) => s.category === category) || SCHEMES_DATA[0];
     setSelectedSchemeId(matchingScheme.id);
     setCurrentScreen('scheme-detail');
@@ -124,6 +129,7 @@ export const App: React.FC = () => {
 
   // Home Screen: Voice Query Triggered
   const handleVoiceSearchQuery = (query: string) => {
+    analyticsService.trackNeedChosen('voice_search', query, userState.selectedLanguage);
     setCurrentVoiceQuery(query);
     // Find relevant scheme
     const lower = query.toLowerCase();
@@ -147,6 +153,7 @@ export const App: React.FC = () => {
 
   // Scheme Detail -> Route Selected
   const handleSelectRoute = (route: 'online' | 'offline') => {
+    analyticsService.trackRoutePicked(currentScheme.id, route, undefined, userState.selectedLanguage);
     if (route === 'offline') {
       setCurrentScreen('offline-plan');
     }
@@ -154,12 +161,22 @@ export const App: React.FC = () => {
 
   // Save Plan Action
   const handleSavePlan = () => {
+    const routeType = currentScreen === 'offline-plan' ? 'offline' : 'online';
+    const centerName = currentScreen === 'offline-plan' ? 'Seva Sahayata Kendra' : 'National Portal';
+
+    analyticsService.trackPlanSaved(
+      currentScheme.id,
+      routeType,
+      centerName,
+      userState.selectedLanguage
+    );
+
     storageService.savePlan({
       id: `plan-${Date.now()}`,
       schemeId: currentScheme.id,
       schemeTitle: currentScheme.title,
-      routeType: currentScreen === 'offline-plan' ? 'offline' : 'online',
-      centerName: currentScreen === 'offline-plan' ? 'Seva Sahayata Kendra' : 'National Portal',
+      routeType,
+      centerName,
       savedAt: new Date().toLocaleDateString(),
       notes: 'Saved for fast counter assistance.',
     });
@@ -337,7 +354,15 @@ export const App: React.FC = () => {
             onUpdateState={updateState}
             onResetAllData={handleResetAllData}
             onOpenLanguageModal={() => setIsLanguageModalOpen(true)}
+            onOpenAnalytics={() => setCurrentScreen('analytics')}
             onBack={() => setCurrentScreen('home')}
+          />
+        )}
+
+        {currentScreen === 'analytics' && (
+          <AnalyticsDashboardView
+            currentLanguage={userState.selectedLanguage}
+            onBack={() => setCurrentScreen('settings')}
           />
         )}
       </div>
