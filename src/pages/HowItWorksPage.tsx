@@ -53,12 +53,12 @@ export const HowItWorksPage: React.FC = () => (
           <li key={s.num} className="step-item" style={{ flexDirection: 'column', gap: '0.875rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <div className="step-num">{s.num}</div>
-              <h2 style={{ margin: 0, fontSize: '1.0625rem', fontWeight: 800, color: '#fff' }}>
+              <h2 style={{ margin: 0, fontSize: '1.0625rem', fontWeight: 800, color: '#F5EFC6', fontFamily: 'var(--font-serif, serif)' }}>
                 {s.icon} {s.title}
               </h2>
             </div>
-            <p style={{ margin: '0 0 0 3.5rem', fontSize: '0.9rem', color: '#B7BDD3', lineHeight: 1.7 }}>{s.desc}</p>
-            <div style={{ marginLeft: '3.5rem', padding: '0.625rem 1rem', borderRadius: '0.625rem', background: 'rgba(155,93,229,0.12)', border: '1px solid rgba(155,93,229,0.3)', fontSize: '0.8125rem', color: '#C9A7FF' }}>
+            <p style={{ margin: '0 0 0 3.5rem', fontSize: '0.9rem', color: '#D7CBBB', lineHeight: 1.7 }}>{s.desc}</p>
+            <div style={{ marginLeft: '3.5rem', padding: '0.625rem 1rem', borderRadius: '0.625rem', background: '#36211C', border: '1px solid rgba(165,188,214,0.3)', fontSize: '0.8125rem', color: '#F5EFC6' }}>
               💡 {s.tip}
             </div>
           </li>

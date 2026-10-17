@@ -188,7 +188,7 @@ export const App: React.FC = () => {
         particleCount: 70,
         spread: 70,
         origin: { y: 0.7 },
-        colors: ['#45C27C', '#F3A6C8', '#9B5DE5', '#FFFFFF'],
+        colors: ['#F5EFC6', '#4D0E12', '#A5BCD6', '#4A2E27', '#D7CBBB'],
       });
     } catch {
       // ignore
@@ -235,7 +235,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1026] text-white flex flex-col font-sans selection:bg-[#9B5DE5] selection:text-white">
+    <div className="min-h-screen bg-[#231815] text-[#F5EFC6] flex flex-col font-sans selection:bg-[#4D0E12] selection:text-[#F5EFC6]">
       {/* App Header (shown on main dashboard and inner pages) */}
       {!isSetupScreen && (
         <Header

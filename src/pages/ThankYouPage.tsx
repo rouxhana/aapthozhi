@@ -10,11 +10,11 @@ export const ThankYouPage: React.FC = () => (
   >
     <div className="page-container" style={{ textAlign: 'center', paddingTop: '4rem', paddingBottom: '4rem' }}>
       <div style={{ fontSize: '5rem', marginBottom: '1.25rem' }} aria-hidden="true">🎉</div>
-      <h1 style={{ fontSize: 'clamp(1.75rem,4vw,2.5rem)', fontWeight: 900, color: '#fff', margin: '0 0 1rem' }}>
+      <h1 style={{ fontSize: 'clamp(1.75rem,4vw,2.5rem)', fontWeight: 900, color: '#F5EFC6', fontFamily: 'var(--font-serif, serif)', margin: '0 0 1rem' }}>
         Thank you!
       </h1>
-      <p style={{ fontSize: '1.125rem', color: '#B7BDD3', maxWidth: 480, margin: '0 auto 2rem', lineHeight: 1.7 }}>
-        We have received your enquiry and will respond within <strong style={{ color: '#45C27C' }}>2 working days</strong> in your preferred language.
+      <p style={{ fontSize: '1.125rem', color: '#D7CBBB', maxWidth: 480, margin: '0 auto 2rem', lineHeight: 1.7 }}>
+        We have received your enquiry and will respond within <strong style={{ color: '#A5BCD6' }}>2 working days</strong> in your preferred language.
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.875rem', maxWidth: 400, margin: '0 auto 2.5rem' }}>

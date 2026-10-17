@@ -62,8 +62,8 @@ export const SpeakerButton: React.FC<SpeakerButtonProps> = ({
       title={isPlayingThis ? 'Stop audio' : 'Listen with voice'}
       className={`inline-flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
         isPlayingThis
-          ? 'bg-[#F3A6C8] text-[#0B1026] ring-4 ring-[#F3A6C8]/40 animate-pulse font-semibold'
-          : 'bg-[#1A234E] text-[#C9A7FF] hover:bg-[#9B5DE5] hover:text-white border border-[#9B5DE5]/30'
+          ? 'bg-[#F5EFC6] text-[#231815] ring-4 ring-[#F5EFC6]/40 animate-pulse font-bold shadow-lg'
+          : 'bg-[#36211C] text-[#A5BCD6] hover:bg-[#4D0E12] hover:text-[#F5EFC6] border border-[#4A2E27] shadow-sm'
       } ${sizeClasses[size]} ${className}`}
     >
       {isPlayingThis ? (
@@ -74,9 +74,9 @@ export const SpeakerButton: React.FC<SpeakerButtonProps> = ({
       {showText && <span>{isPlayingThis ? 'Stop' : buttonLabel}</span>}
       {isPlayingThis && (
         <span className="flex gap-0.5 items-center ml-0.5">
-          <span className="w-1 h-3 bg-[#0B1026] rounded-full animate-wave-bar" />
-          <span className="w-1 h-4 bg-[#0B1026] rounded-full animate-wave-bar [animation-delay:0.2s]" />
-          <span className="w-1 h-2 bg-[#0B1026] rounded-full animate-wave-bar [animation-delay:0.4s]" />
+          <span className="w-1 h-3 bg-[#231815] rounded-full animate-wave-bar" />
+          <span className="w-1 h-4 bg-[#231815] rounded-full animate-wave-bar [animation-delay:0.2s]" />
+          <span className="w-1 h-2 bg-[#231815] rounded-full animate-wave-bar [animation-delay:0.4s]" />
         </span>
       )}
     </button>

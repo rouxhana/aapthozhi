@@ -27,8 +27,8 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       id: 'home',
       label: 'Home',
       icon: Home,
-      iconColor: 'text-[#C9A7FF]',
-      activeBg: 'bg-[#9B5DE5]/30 border-[#9B5DE5]',
+      iconColor: 'text-[#F5EFC6]',
+      activeBg: 'bg-[#4D0E12] border-[#7A1921]',
       aria: 'Go to Home Screen',
     },
     {
@@ -42,32 +42,32 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
       id: 'point-and-ask',
       label: 'Camera',
       icon: Camera,
-      iconColor: 'text-[#F3A6C8]',
-      activeBg: 'bg-[#F3A6C8]/25 border-[#F3A6C8]',
+      iconColor: 'text-[#A5BCD6]',
+      activeBg: 'bg-[#36211C] border-[#A5BCD6]',
       aria: 'Show AapThozhi any government letter or form',
     },
     {
       id: 'offline-plan',
       label: 'Papers',
       icon: PackageCheck,
-      iconColor: 'text-amber-400',
-      activeBg: 'bg-amber-500/25 border-amber-400',
+      iconColor: 'text-[#F5EFC6]',
+      activeBg: 'bg-[#4A2E27] border-[#F5EFC6]/50',
       aria: 'View saved offline documents checklist',
     },
     {
       id: 'trusted-helper',
       label: 'Helper',
       icon: HeartHandshake,
-      iconColor: 'text-emerald-400',
-      activeBg: 'bg-emerald-500/25 border-emerald-400',
+      iconColor: 'text-[#4D8B6F]',
+      activeBg: 'bg-[#36211C] border-[#4D8B6F]',
       aria: 'Ask local ASHA or Sakhi community sister',
     },
     {
       id: 'safety-center',
       label: '181 SOS',
       icon: ShieldAlert,
-      iconColor: 'text-[#EF6A7B]',
-      activeBg: 'bg-[#EF6A7B]/25 border-[#EF6A7B]',
+      iconColor: 'text-[#C94C56]',
+      activeBg: 'bg-[#4D0E12] border-[#9B202A]',
       aria: 'Emergency helpline and anti-fraud center',
     },
   ];
@@ -75,7 +75,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
   return (
     <nav
       aria-label="Main Navigation Tools"
-      className="fixed bottom-0 left-0 right-0 z-50 bg-[#0B1028]/95 backdrop-blur-2xl border-t-2 border-[#9B5DE5]/40 px-2 sm:px-4 pt-1.5 shadow-[0_-10px_35px_rgba(0,0,0,0.7)]"
+      className="fixed bottom-0 left-0 right-0 z-50 bg-[#231815]/95 backdrop-blur-2xl border-t-2 border-[#4A2E27] px-2 sm:px-4 pt-1.5 shadow-[0_-10px_35px_rgba(0,0,0,0.7)]"
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom, 0.5rem))' }}
     >
       <div className="max-w-xl mx-auto flex items-center justify-around gap-1">
@@ -93,10 +93,10 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({
                 title={item.aria}
                 className="relative -top-4 flex flex-col items-center justify-center focus:outline-none group cursor-pointer min-w-[56px] min-h-[56px]"
               >
-                <div className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#9B5DE5] via-[#8338EC] to-[#F3A6C8] text-white flex items-center justify-center shadow-2xl shadow-[#9B5DE5]/70 ring-4 ring-[#0B1028] group-hover:scale-110 active:scale-95 transition-all">
-                  <Mic size={30} className="stroke-[2.5] animate-pulse" />
+                <div className="w-15 h-15 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#4D0E12] via-[#7A1921] to-[#F5EFC6] text-[#F5EFC6] flex items-center justify-center shadow-2xl shadow-[#4D0E12]/80 ring-4 ring-[#231815] group-hover:scale-110 active:scale-95 transition-all border border-[#F5EFC6]/30">
+                  <Mic size={30} className="stroke-[2.5] animate-pulse text-[#F5EFC6]" />
                 </div>
-                <span className="text-[10px] font-black uppercase text-[#F3A6C8] tracking-widest mt-0.5 bg-[#0B1028] px-2 py-0.5 rounded-full border border-[#9B5DE5]/40 shadow-sm">
+                <span className="text-[10px] font-black uppercase text-[#F5EFC6] tracking-widest mt-0.5 bg-[#231815] px-2 py-0.5 rounded-full border border-[#4A2E27] shadow-sm">
                   🎙️ Speak
                 </span>
               </button>

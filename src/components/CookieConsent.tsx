@@ -45,9 +45,9 @@ export const CookieConsent: React.FC = () => {
         right: 0,
         zIndex: 9000,
         padding: '1rem 1.25rem',
-        background: 'rgba(11, 16, 38, 0.98)',
+        background: 'rgba(35, 24, 21, 0.98)',
         backdropFilter: 'blur(20px)',
-        borderTop: '2px solid rgba(155,93,229,0.4)',
+        borderTop: '2px solid rgba(165, 188, 214, 0.3)',
         display: 'flex',
         alignItems: 'center',
         flexWrap: 'wrap',
@@ -55,17 +55,17 @@ export const CookieConsent: React.FC = () => {
       }}
     >
       <span style={{ fontSize: '1.5rem' }} aria-hidden="true">🍪</span>
-      <p style={{ flex: 1, minWidth: 220, fontSize: '0.875rem', color: '#B7BDD3', margin: 0, lineHeight: 1.6 }}>
-        AapThozhi uses <strong style={{ color: '#C9A7FF' }}>privacy-safe analytics</strong> (anonymised IPs, no ad tracking) to improve the service. View our{' '}
-        <Link to="/privacy-policy" style={{ color: '#F3A6C8', textDecoration: 'underline' }}>Privacy Policy</Link>.
+      <p style={{ flex: 1, minWidth: 220, fontSize: '0.875rem', color: '#D7CBBB', margin: 0, lineHeight: 1.6 }}>
+        AapThozhi uses <strong style={{ color: '#F5EFC6' }}>privacy-safe analytics</strong> (anonymised IPs, no ad tracking) to improve the service. View our{' '}
+        <Link to="/privacy-policy" style={{ color: '#A5BCD6', textDecoration: 'underline' }}>Privacy Policy</Link>.
       </p>
       <div style={{ display: 'flex', gap: '0.625rem', flexShrink: 0 }}>
         <button
           onClick={decline}
           aria-label="Decline analytics cookies"
           style={{
-            padding: '0.5rem 1rem', borderRadius: '0.75rem', background: 'transparent',
-            border: '2px solid rgba(155,93,229,0.4)', color: '#B7BDD3', fontSize: '0.875rem',
+            padding: '0.5rem 1rem', borderRadius: '0.75rem', background: '#36211C',
+            border: '1px solid rgba(165, 188, 214, 0.4)', color: '#D7CBBB', fontSize: '0.875rem',
             fontWeight: 700, cursor: 'pointer', transition: 'all 0.15s',
           }}
         >
@@ -76,9 +76,10 @@ export const CookieConsent: React.FC = () => {
           aria-label="Accept analytics cookies"
           style={{
             padding: '0.5rem 1.25rem', borderRadius: '0.75rem',
-            background: 'linear-gradient(135deg,#9B5DE5,#F3A6C8)',
-            border: 'none', color: '#fff', fontSize: '0.875rem',
+            background: '#4D0E12',
+            border: '1px solid rgba(245, 239, 198, 0.3)', color: '#F5EFC6', fontSize: '0.875rem',
             fontWeight: 800, cursor: 'pointer', transition: 'all 0.15s',
+            boxShadow: '0 2px 8px rgba(77, 14, 18, 0.4)',
           }}
         >
           ✓ Accept

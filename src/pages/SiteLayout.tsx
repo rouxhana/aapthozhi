@@ -169,7 +169,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
                 <img src="/logo.svg" alt="AapThozhi logo" />
                 <strong>AapThozhi</strong>
               </div>
-              <p style={{ fontSize: '0.8125rem', color: '#7882A4', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '0.8125rem', color: '#D7CBBB', lineHeight: 1.6 }}>
                 Your voice. Your language. Your support. A voice-first guide for Indian women.
               </p>
             </div>

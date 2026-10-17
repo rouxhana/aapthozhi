@@ -291,7 +291,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="px-3.5 py-2 rounded-xl bg-[#141B3B] hover:bg-[#1A234E] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] text-xs text-[#C9A7FF] hover:text-white font-bold flex items-center gap-2 cursor-pointer transition-colors"
+          className="px-3.5 py-2 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 hover:border-[#F5EFC6] text-xs text-[#F5EFC6] font-bold flex items-center gap-2 cursor-pointer transition-colors"
           aria-label="Go back to Home"
           title="Back to Home"
         >
@@ -303,10 +303,10 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           {/* AI source badge */}
           <div className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 border ${
             geminiService.isAvailable()
-              ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
-              : 'bg-[#141B3B] border-[#9B5DE5]/30 text-[#B7BDD3]'
+              ? 'bg-[#4D0E12]/30 border-[#A5BCD6]/40 text-[#F5EFC6]'
+              : 'bg-[#36211C] border-[#A5BCD6]/20 text-[#D7CBBB]'
           }`}>
-            <Sparkles size={10} />
+            <Sparkles size={10} className="text-[#A5BCD6]" />
             {geminiService.isAvailable() ? 'Gemini AI' : 'Offline Mode'}
           </div>
 
@@ -314,7 +314,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           <button
             type="button"
             onClick={() => setIsSlowModalOpen(true)}
-            className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 hover:bg-emerald-500/30 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3.5 py-1.5 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#A5BCD6]/40 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
             title="Explain step by step, slowly"
             aria-label="Explain slowly in simple steps"
           >
@@ -335,10 +335,10 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
             >
               {/* Avatar */}
               <div
-                className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-lg text-white ${
+                className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-lg text-[#F5EFC6] ${
                   isUser
-                    ? 'bg-[#F3A6C8] text-[#0B1026]'
-                    : 'bg-gradient-to-br from-[#9B5DE5] to-[#F3A6C8]'
+                    ? 'bg-[#4D0E12] border border-[#F5EFC6]/20'
+                    : 'bg-gradient-to-br from-[#4D0E12] to-[#7A1921] border border-[#A5BCD6]/30'
                 }`}
               >
                 {isUser ? <User size={20} /> : <Bot size={22} />}
@@ -348,27 +348,27 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
               <div
                 className={`max-w-xl p-4 sm:p-5 rounded-3xl border ${
                   isUser
-                    ? 'bg-[#1C2554] border-[#9B5DE5]/40 text-white rounded-tr-none'
-                    : 'bg-[#141B3B] border-[#9B5DE5]/30 text-[#F7F5FA] rounded-tl-none shadow-xl'
+                    ? 'bg-[#4A2E27] border-[#A5BCD6]/40 text-[#F5EFC6] rounded-tr-none shadow-lg'
+                    : 'bg-[#36211C] border-[#A5BCD6]/25 text-[#F5EFC6] rounded-tl-none shadow-xl'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3 mb-2">
                   <div className="flex items-center flex-wrap gap-1.5">
-                    <span className="text-xs font-bold text-[#C9A7FF] flex items-center gap-1">
+                    <span className="text-xs font-bold text-[#A5BCD6] flex items-center gap-1">
                       {isUser ? '🗣️ You' : '🤖 AapThozhi'}
                     </span>
                     {msg.languageName && (
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border flex items-center gap-1 ${
                         isUser
-                          ? 'bg-[#9B5DE5]/20 text-[#F3A6C8] border-[#9B5DE5]/40'
-                          : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
+                          ? 'bg-[#231815] text-[#F5EFC6] border-[#F5EFC6]/20'
+                          : 'bg-[#4D0E12]/40 text-[#F5EFC6] border-[#A5BCD6]/30'
                       }`}>
                         <span>🌐</span>
                         <span>{msg.languageName}</span>
                       </span>
                     )}
                     {msg.source === 'gemini-api' && (
-                      <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] border border-emerald-400/30 font-bold">
+                      <span className="px-1.5 py-0.5 rounded-full bg-[#4D0E12]/40 text-[#F5EFC6] text-[9px] border border-[#A5BCD6]/30 font-bold">
                         Gemini AI
                       </span>
                     )}
@@ -384,15 +384,15 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
 
                 {/* Scheme action CTA */}
                 {msg.showSchemeAction && msg.schemeIdTarget && (
-                  <div className="mt-4 pt-3 border-t border-[#9B5DE5]/20">
+                  <div className="mt-4 pt-3 border-t border-[#A5BCD6]/20">
                     <button
                       type="button"
                       onClick={() => onOpenScheme(msg.schemeIdTarget!)}
-                      className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#9B5DE5] to-[#F3A6C8] text-[#0B1026] font-extrabold text-xs sm:text-sm flex items-center justify-between shadow-lg hover:opacity-95 transition-all cursor-pointer"
+                      className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] font-bold text-xs sm:text-sm flex items-center justify-between shadow-lg hover:brightness-110 transition-all cursor-pointer"
                       aria-label="View scheme details and checklist"
                     >
                       <div className="flex items-center gap-2">
-                        <Sparkles size={16} />
+                        <Sparkles size={16} className="text-[#A5BCD6]" />
                         <span>📋 View Full Scheme Guide</span>
                       </div>
                       <ChevronRight size={18} strokeWidth={3} />
@@ -407,12 +407,12 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
         {/* Thinking indicator */}
         {isThinking && (
           <div className="flex items-start gap-3 animate-in fade-in duration-200">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#9B5DE5] to-[#F3A6C8] flex items-center justify-center shrink-0 shadow-lg">
-              <Bot size={22} className="text-white" />
+            <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#4D0E12] to-[#7A1921] border border-[#A5BCD6]/30 flex items-center justify-center shrink-0 shadow-lg text-[#F5EFC6]">
+              <Bot size={22} />
             </div>
-            <div className="px-5 py-4 rounded-3xl rounded-tl-none bg-[#141B3B] border border-[#9B5DE5]/30 flex items-center gap-3">
-              <Loader2 size={18} className="text-[#F3A6C8] animate-spin" />
-              <span className="text-sm text-[#B7BDD3]">
+            <div className="px-5 py-4 rounded-3xl rounded-tl-none bg-[#36211C] border border-[#A5BCD6]/25 flex items-center gap-3">
+              <Loader2 size={18} className="text-[#A5BCD6] animate-spin" />
+              <span className="text-sm text-[#D7CBBB]">
                 {THINKING_MESSAGES[currentLanguage] || THINKING_MESSAGES.en}
               </span>
             </div>
@@ -428,11 +428,11 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           type="button"
           onClick={handleSayAgain}
           disabled={isThinking}
-          className="px-3 py-2 rounded-xl bg-[#141B3B] hover:bg-[#1A234E] border border-[#9B5DE5]/30 text-[#C9A7FF] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+          className="px-3 py-2 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
           aria-label="Repeat last answer"
           title="Hear the last answer again"
         >
-          <RotateCcw size={14} />
+          <RotateCcw size={14} className="text-[#A5BCD6]" />
           <span>🔁 Say again</span>
         </button>
 
@@ -440,7 +440,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           <button
             type="button"
             onClick={handleStopSpeaking}
-            className="px-3 py-2 rounded-xl bg-[#EF6A7B]/20 hover:bg-[#EF6A7B]/30 border border-[#EF6A7B]/40 text-[#EF6A7B] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3 py-2 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#F5EFC6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
             aria-label="Stop speaking"
           >
             <StopCircle size={14} />
@@ -451,7 +451,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
         <button
           type="button"
           onClick={() => setIsSlowModalOpen(true)}
-          className="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="px-3 py-2 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
           aria-label="Explain slowly in steps"
         >
           🐢 Explain slowly
@@ -460,12 +460,12 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
 
       {/* ── Listening interim transcript ── */}
       {isListening && (
-        <div className="px-4 py-3 rounded-2xl bg-[#EF6A7B]/10 border-2 border-[#EF6A7B]/40 flex items-center gap-3 animate-pulse">
-          <Mic size={20} className="text-[#EF6A7B] shrink-0" />
+        <div className="px-4 py-3 rounded-2xl bg-[#4D0E12]/20 border-2 border-[#4D0E12] flex items-center gap-3 animate-pulse">
+          <Mic size={20} className="text-[#F5EFC6] shrink-0" />
           <div>
-            <p className="text-xs font-bold text-[#EF6A7B]">{LISTENING_LABELS[currentLanguage]}</p>
+            <p className="text-xs font-bold text-[#F5EFC6]">{LISTENING_LABELS[currentLanguage]}</p>
             {interimTranscript && (
-              <p className="text-sm text-[#F7F5FA] mt-0.5">{interimTranscript}</p>
+              <p className="text-sm text-[#F5EFC6] mt-0.5">{interimTranscript}</p>
             )}
           </div>
         </div>
@@ -474,7 +474,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
       {/* ── Main input bar: text + mic ── */}
       <form
         onSubmit={handleTextSubmit}
-        className="p-3 rounded-2xl bg-[#141B3B] border-2 border-[#9B5DE5]/40 flex items-center gap-2 shadow-xl"
+        className="p-2.5 rounded-2xl bg-[#36211C] border-2 border-[#A5BCD6]/30 flex items-center gap-2 shadow-xl"
         aria-label="Ask a question by text or voice"
       >
         {/* Mic button */}
@@ -484,8 +484,8 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           disabled={isThinking}
           className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer border-2 ${
             isListening
-              ? 'bg-[#EF6A7B] border-[#EF6A7B] text-white ring-4 ring-[#EF6A7B]/30 animate-pulse'
-              : 'bg-[#9B5DE5]/20 border-[#9B5DE5]/50 text-[#F3A6C8] hover:bg-[#9B5DE5]/35'
+              ? 'bg-[#4D0E12] border-[#F5EFC6] text-[#F5EFC6] ring-4 ring-[#4D0E12]/40 animate-pulse'
+              : 'bg-[#231815] border-[#A5BCD6]/40 text-[#A5BCD6] hover:text-[#F5EFC6] hover:bg-[#4A2E27]'
           }`}
           aria-label={isListening ? 'Stop listening' : 'Start voice input'}
           title={isListening ? 'Tap to stop' : 'Tap and speak your question'}
@@ -510,7 +510,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
                 : 'Type or speak your question…')
           }
           disabled={isThinking || isListening}
-          className="flex-1 bg-transparent text-white text-base sm:text-sm placeholder:text-[#7882A4] focus:outline-none px-2"
+          className="flex-1 bg-transparent text-[#F5EFC6] text-base sm:text-sm placeholder:text-[#D7CBBB]/60 focus:outline-none px-2"
           aria-label="Type your question"
           autoComplete="off"
         />
@@ -519,7 +519,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
         <button
           type="submit"
           disabled={!textInput.trim() || isThinking}
-          className="w-12 h-12 rounded-xl bg-gradient-to-r from-[#9B5DE5] to-[#F3A6C8] text-white flex items-center justify-center shrink-0 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-90"
+          className="w-12 h-12 rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] flex items-center justify-center shrink-0 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#7A1921]"
           aria-label="Send message"
           title="Send"
         >
@@ -528,7 +528,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
       </form>
 
       {/* ── Disclaimer ── */}
-      <p className="text-center text-[10px] text-[#7882A4] leading-relaxed">
+      <p className="text-center text-[10px] text-[#D7CBBB]/70 leading-relaxed">
         ⚠️ AapThozhi provides guidance only. Eligibility decisions are made by the relevant authority.
       </p>
 

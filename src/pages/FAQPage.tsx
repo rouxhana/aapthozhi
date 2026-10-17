@@ -49,9 +49,9 @@ export const FAQPage: React.FC = () => {
               aria-pressed={activeCat === c}
               style={{
                 padding: '0.375rem 0.875rem', borderRadius: 9999, fontSize: '0.8125rem', fontWeight: 700, cursor: 'pointer', border: '2px solid',
-                background: activeCat === c ? 'linear-gradient(135deg,#9B5DE5,#8338EC)' : 'transparent',
-                borderColor: activeCat === c ? '#F3A6C8' : 'rgba(155,93,229,0.35)',
-                color: activeCat === c ? '#fff' : '#C9A7FF',
+                background: activeCat === c ? 'linear-gradient(135deg, #4D0E12, #7A1921)' : 'transparent',
+                borderColor: activeCat === c ? '#F5EFC6' : 'rgba(165,188,214,0.35)',
+                color: activeCat === c ? '#F5EFC6' : '#D7CBBB',
                 transition: 'all 0.18s',
               }}
             >
@@ -82,8 +82,8 @@ export const FAQPage: React.FC = () => {
           ))}
         </ul>
 
-        <div style={{ marginTop: '2rem', padding: '1.25rem', borderRadius: '1rem', background: 'rgba(155,93,229,0.1)', border: '1.5px solid rgba(155,93,229,0.3)', textAlign: 'center' }}>
-          <p style={{ margin: '0 0 0.875rem', color: '#C9A7FF', fontWeight: 600 }}>Still have a question?</p>
+        <div style={{ marginTop: '2rem', padding: '1.25rem', borderRadius: '1rem', background: '#36211C', border: '1.5px solid rgba(165,188,214,0.3)', textAlign: 'center' }}>
+          <p style={{ margin: '0 0 0.875rem', color: '#F5EFC6', fontWeight: 600 }}>Still have a question?</p>
           <Link to="/contact" className="cta-primary" aria-label="Contact AapThozhi with your question">Contact us →</Link>
         </div>
       </div>

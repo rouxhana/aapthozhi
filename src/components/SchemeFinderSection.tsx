@@ -69,21 +69,21 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
   return (
     <section className="space-y-6">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#141B3B] via-[#1A234E] to-[#141B3B] p-5 rounded-3xl border-2 border-[#9B5DE5]/30 shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-[#36211C] via-[#4A2E27] to-[#36211C] p-5 rounded-3xl border-2 border-[#A5BCD6]/30 shadow-xl">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#9B5DE5]/20 border border-[#9B5DE5]/40 text-[#F3A6C8] text-xs font-semibold mb-2">
-            <Sparkles size={13} />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4D0E12]/60 border border-[#F5EFC6]/30 text-[#F5EFC6] text-xs font-semibold mb-2 shadow-sm">
+            <Sparkles size={13} className="text-[#A5BCD6]" />
             <span>Imported 2025 Government Schemes Database</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-white m-0 tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-serif font-extrabold text-[#F5EFC6] m-0 tracking-tight">
             Find Schemes According to Your Need
           </h3>
-          <p className="text-xs sm:text-sm text-[#B7BDD3] mt-1 m-0">
+          <p className="text-xs sm:text-sm text-[#D7CBBB] mt-1 m-0">
             Type or tap your need — instant eligibility, documents, and application steps.
           </p>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="text-xs px-3 py-1.5 rounded-xl bg-[#45C27C]/15 text-[#45C27C] border border-[#45C27C]/30 font-bold">
+          <span className="text-xs px-3 py-1.5 rounded-xl bg-[#A5BCD6]/15 text-[#A5BCD6] border border-[#A5BCD6]/30 font-bold">
             ⚡ {searchResults.length} Schemes Matching
           </span>
         </div>
@@ -92,19 +92,19 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
       {/* Interactive Search Bar */}
       <div className="relative">
         <div className="relative flex items-center">
-          <Search size={22} className="absolute left-4 text-[#9B5DE5]" />
+          <Search size={22} className="absolute left-4 text-[#A5BCD6]" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Type your request: e.g. gas, sewing machine, college fees, pregnancy, pension..."
-            className="w-full pl-12 pr-28 py-3.5 sm:py-4 rounded-2xl bg-[#0D1333] border-2 border-[#9B5DE5]/40 hover:border-[#9B5DE5] focus:border-[#F3A6C8] focus:outline-none text-white placeholder-[#7882A4] text-base font-medium transition-all shadow-lg"
+            className="w-full pl-12 pr-28 py-3.5 sm:py-4 rounded-2xl bg-[#231815] border-2 border-[#A5BCD6]/40 hover:border-[#A5BCD6] focus:border-[#F5EFC6] focus:outline-none text-[#F5EFC6] placeholder-[#D7CBBB]/50 text-base font-medium transition-all shadow-lg"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-4 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#141B3B] text-[#B7BDD3] hover:text-white border border-[#9B5DE5]/30 transition-colors"
+              className="absolute right-4 text-xs font-semibold px-2.5 py-1 rounded-lg bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border border-[#A5BCD6]/30 transition-colors"
             >
               Clear
             </button>
@@ -114,7 +114,7 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
 
       {/* Quick Prompt Filter Chips */}
       <div>
-        <span className="text-xs font-bold text-[#C9A7FF] block mb-2 uppercase tracking-wider">
+        <span className="text-xs font-bold text-[#A5BCD6] block mb-2 uppercase tracking-wider">
           Suggested requests to try:
         </span>
         <div className="flex flex-wrap gap-2">
@@ -125,8 +125,8 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
               onClick={() => setSearchQuery(pill.query)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all border cursor-pointer ${
                 searchQuery.toLowerCase().includes(pill.query.toLowerCase())
-                  ? 'bg-[#9B5DE5] text-white border-[#F3A6C8] shadow-md shadow-[#9B5DE5]/30'
-                  : 'bg-[#141B3B] text-[#B7BDD3] hover:text-white border-[#9B5DE5]/30 hover:bg-[#1A234E]'
+                  ? 'bg-[#4D0E12] text-[#F5EFC6] border-[#F5EFC6] shadow-md shadow-[#4D0E12]/40'
+                  : 'bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border-[#A5BCD6]/30 hover:bg-[#4A2E27]'
               }`}
             >
               {pill.label}
@@ -146,11 +146,11 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
               onClick={() => setSelectedCategory(cat.value)}
               className={`px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all border cursor-pointer flex items-center gap-1.5 ${
                 isSelected
-                  ? 'bg-gradient-to-r from-[#9B5DE5] to-[#8338EC] text-white border-[#F3A6C8] shadow-md shadow-[#9B5DE5]/40'
-                  : 'bg-[#141B3B] text-[#B7BDD3] hover:text-white border-[#9B5DE5]/30 hover:bg-[#1A234E]'
+                  ? 'bg-[#4D0E12] text-[#F5EFC6] border-[#F5EFC6]/60 shadow-md shadow-[#4D0E12]/40'
+                  : 'bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border-[#A5BCD6]/30 hover:bg-[#4A2E27]'
               }`}
             >
-              {cat.icon && <cat.icon size={14} />}
+              {cat.icon && <cat.icon size={14} className={isSelected ? 'text-[#F5EFC6]' : 'text-[#A5BCD6]'} />}
               <span>{cat.label}</span>
             </button>
           );
@@ -165,16 +165,16 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
           return (
             <div
               key={scheme.id}
-              className="p-5 rounded-3xl bg-gradient-to-br from-[#141B3B] to-[#0D1333] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] transition-all flex flex-col justify-between shadow-xl group"
+              className="p-5 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#2D1B17] border-2 border-[#A5BCD6]/30 hover:border-[#F5EFC6]/60 transition-all flex flex-col justify-between shadow-xl group"
             >
               <div>
                 {/* Header: Title + Category badge + Speaker */}
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="min-w-0">
-                    <span className="inline-block text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-[#9B5DE5]/20 text-[#F3A6C8] border border-[#9B5DE5]/30 mb-1.5">
+                    <span className="inline-block text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-[#4D0E12]/60 text-[#F5EFC6] border border-[#F5EFC6]/30 mb-1.5">
                       {scheme.category}
                     </span>
-                    <h4 className="text-lg font-bold text-white group-hover:text-[#F3A6C8] transition-colors leading-snug">
+                    <h4 className="text-lg font-serif font-bold text-[#F5EFC6] group-hover:text-[#A5BCD6] transition-colors leading-snug">
                       {scheme.scheme_name}
                     </h4>
                   </div>
@@ -187,27 +187,27 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
                 </div>
 
                 {/* Who is it for */}
-                <div className="mb-3 p-2.5 rounded-xl bg-[#090D24] border border-[#9B5DE5]/20 flex items-start gap-2">
-                  <span className="text-xs font-bold text-[#45C27C] shrink-0 mt-0.5">👤 For:</span>
-                  <p className="text-xs text-[#E1E5F2] font-medium m-0 leading-relaxed">
+                <div className="mb-3 p-2.5 rounded-xl bg-[#231815] border border-[#A5BCD6]/20 flex items-start gap-2">
+                  <span className="text-xs font-bold text-[#A5BCD6] shrink-0 mt-0.5">👤 For:</span>
+                  <p className="text-xs text-[#D7CBBB] font-medium m-0 leading-relaxed">
                     {scheme.who_is_it_for}
                   </p>
                 </div>
 
                 {/* Main Benefit */}
-                <div className="mb-3 p-3 rounded-2xl bg-gradient-to-r from-[#9B5DE5]/15 to-[#F3A6C8]/10 border border-[#F3A6C8]/30">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#F3A6C8] block mb-1 flex items-center gap-1">
-                    <Sparkles size={12} />
+                <div className="mb-3 p-3 rounded-2xl bg-[#4A2E27]/50 border border-[#A5BCD6]/30">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#F5EFC6] block mb-1 flex items-center gap-1">
+                    <Sparkles size={12} className="text-[#A5BCD6]" />
                     <span>Main Benefit</span>
                   </span>
-                  <p className="text-xs sm:text-sm text-white font-semibold m-0 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#F5EFC6] font-semibold m-0 leading-relaxed">
                     {scheme.main_benefit}
                   </p>
                 </div>
 
                 {/* Documents Needed */}
                 <div className="mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9A7FF] block mb-1 flex items-center gap-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A5BCD6] block mb-1 flex items-center gap-1">
                     <FileText size={12} />
                     <span>Documents Needed:</span>
                   </span>
@@ -215,9 +215,9 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
                     {scheme.documents_needed.split(',').map((doc, dIdx) => (
                       <span
                         key={dIdx}
-                        className="text-[11px] px-2 py-0.5 rounded-lg bg-[#141B3B] text-[#B7BDD3] border border-[#9B5DE5]/25 flex items-center gap-1"
+                        className="text-[11px] px-2 py-0.5 rounded-lg bg-[#231815] text-[#D7CBBB] border border-[#A5BCD6]/25 flex items-center gap-1"
                       >
-                        <CheckCircle size={10} className="text-[#45C27C]" />
+                        <CheckCircle size={10} className="text-[#A5BCD6]" />
                         {doc.trim()}
                       </span>
                     ))}
@@ -226,25 +226,25 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
 
                 {/* How to Apply */}
                 <div className="mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#45C27C] block mb-1 flex items-center gap-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A5BCD6] block mb-1 flex items-center gap-1">
                     <MapPin size={12} />
                     <span>How to Apply:</span>
                   </span>
-                  <p className="text-xs text-[#B7BDD3] m-0 italic leading-relaxed">
+                  <p className="text-xs text-[#D7CBBB] m-0 italic leading-relaxed">
                     {scheme.how_to_apply}
                   </p>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="pt-3 border-t border-[#9B5DE5]/20 flex items-center justify-between gap-2 flex-wrap">
+              <div className="pt-3 border-t border-[#A5BCD6]/20 flex items-center justify-between gap-2 flex-wrap">
                 {/* Button: What to Say */}
                 <button
                   type="button"
                   onClick={() => setActiveWhatToSayScheme(scheme)}
-                  className="px-3 py-1.5 rounded-xl bg-[#141B3B] hover:bg-[#1A234E] border border-[#9B5DE5]/30 text-xs font-bold text-[#C9A7FF] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-[#231815] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-xs font-bold text-[#F5EFC6] hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm"
                 >
-                  <HelpCircle size={14} className="text-[#F3A6C8]" />
+                  <HelpCircle size={14} className="text-[#A5BCD6]" />
                   <span>What to Say</span>
                 </button>
 
@@ -258,7 +258,7 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
                           portalName: scheme.scheme_name,
                         })
                       }
-                      className="p-1.5 rounded-xl bg-[#141B3B] hover:bg-[#1A234E] border border-[#9B5DE5]/30 text-[#C9A7FF] hover:text-white transition-colors"
+                      className="p-1.5 rounded-xl bg-[#231815] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#A5BCD6] hover:text-[#F5EFC6] transition-colors shadow-sm"
                       title="Visit official portal"
                     >
                       <ExternalLink size={15} />
@@ -279,7 +279,7 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
                         };
                         onSelectSchemeDetail(idMap[scheme.id] || 'scheme-education-girl');
                       }}
-                      className="px-3 py-1.5 rounded-xl bg-[#9B5DE5] hover:bg-[#8338EC] text-white text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-md shadow-[#9B5DE5]/30"
+                      className="px-3 py-1.5 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#F5EFC6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-md"
                     >
                       <span>Full Guide</span>
                       <ChevronRight size={14} />

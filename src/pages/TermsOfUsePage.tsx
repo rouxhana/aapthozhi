@@ -11,7 +11,7 @@ export const TermsOfUsePage: React.FC = () => (
       <div style={{ marginTop: '2.5rem', marginBottom: '2rem' }}>
         <div className="section-label">Legal</div>
         <h1 className="section-title" style={{ fontSize: 'clamp(1.75rem,4vw,2.5rem)' }}>Terms of Use</h1>
-        <p style={{ color: '#7882A4', fontSize: '0.875rem' }}>Last updated: 1 October 2025</p>
+        <p style={{ color: '#D7CBBB', fontSize: '0.875rem' }}>Last updated: 1 October 2025</p>
       </div>
 
       <div className="disclaimer-box" role="note">

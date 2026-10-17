@@ -1,48 +1,120 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #0B1026;
-  --color-deep-navy: #0D1333;
-  --color-lilac-pink: #F3A6C8;
-  --color-amethyst: #9B5DE5;
-  --color-soft-amethyst: #C9A7FF;
-  --color-offwhite-card: #F7F5FA;
-  --color-success-green: #45C27C;
-  --color-safety-coral: #EF6A7B;
-  --color-muted-text: #B7BDD3;
-  --color-card-dark: #131A3B;
-  --color-card-dark-hover: #1A234E;
-  --font-outfit: 'Outfit', 'Noto Sans', sans-serif;
+  /* ── OFFICIAL PANTONE PALETTE ── */
+  --color-transparent-yellow: #F5EFC6;
+  --color-sceptre-red: #4D0E12;
+  --color-cerulean-blue: #A5BCD6;
+  --color-potting-soil: #4A2E27;
+  --color-java-brown: #231815;
+
+  /* Refined secondary & harmonic tints */
+  --color-sceptre-ruby: #7A1921;
+  --color-sceptre-crimson: #9B202A;
+  --color-potting-elevated: #36211C;
+  --color-potting-hover: #5A3931;
+  --color-java-deep: #17100E;
+  --color-cerulean-soft: #BDD1E6;
+  --color-cerulean-dark: #3E6288;
+  --color-yellow-cream: #FAF6DA;
+  --color-parchment-text: #D7CBBB;
+
+  /* Backward-compatible semantic mappings for whole app */
+  --color-midnight: #231815;
+  --color-deep-navy: #17100E;
+  --color-lilac-pink: #A5BCD6;
+  --color-amethyst: #7A1921;
+  --color-soft-amethyst: #F5EFC6;
+  --color-offwhite-card: #F5EFC6;
+  --color-success-green: #4D8B6F;
+  --color-safety-coral: #C94C56;
+  --color-muted-text: #D7CBBB;
+  --color-card-dark: #36211C;
+  --color-card-dark-hover: #4A2E27;
+
+  --font-serif-display: 'Playfair Display', Georgia, serif;
+  --font-outfit: 'Plus Jakarta Sans', 'Outfit', 'Noto Sans', sans-serif;
 }
 
 :root {
   color-scheme: dark;
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --theme-bg: #231815;
+  --theme-card: #36211C;
+  --theme-text-primary: #F5EFC6;
+  --theme-text-muted: #D7CBBB;
+  --theme-accent-red: #4D0E12;
+  --theme-accent-blue: #A5BCD6;
+  --theme-accent-yellow: #F5EFC6;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #0B1026;
-  color: #FFFFFF;
+  background-color: #231815;
+  color: #F5EFC6;
   min-height: 100vh;
   overflow-x: hidden;
+  selection-background-color: #4D0E12;
 }
 
-/* Custom scrollbars */
+::selection {
+  background-color: #4D0E12;
+  color: #F5EFC6;
+}
+
+/* Custom editorial scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D1333;
+  background: #17100E;
 }
 ::-webkit-scrollbar-thumb {
-  background: #9B5DE5;
+  background: #4A2E27;
   border-radius: 4px;
+  border: 1px solid rgba(245, 239, 198, 0.15);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C9A7FF;
+  background: #7A1921;
+}
+
+/* Focus styles matching Pantone palette */
+*:focus-visible {
+  outline: 2px solid #F5EFC6;
+  outline-offset: 2px;
+}
+
+/* Headings utility */
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Card Surface Utilities */
+.surface-pantone-card {
+  background: linear-gradient(145deg, #36211C, #2D1A16);
+  border: 1px solid rgba(165, 188, 214, 0.2);
+  color: #F5EFC6;
+}
+
+.surface-pantone-card:hover {
+  border-color: rgba(245, 239, 198, 0.35);
+}
+
+/* Primary Button Styling */
+.btn-pantone-primary {
+  background: linear-gradient(135deg, #4D0E12, #7A1921);
+  color: #F5EFC6;
+  border: 1px solid rgba(245, 239, 198, 0.25);
+  box-shadow: 0 4px 14px rgba(77, 14, 18, 0.5);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-pantone-primary:hover {
+  background: linear-gradient(135deg, #7A1921, #9B202A);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(122, 25, 33, 0.6);
 }
 
 /* Sound wave animations */

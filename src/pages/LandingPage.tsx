@@ -12,11 +12,11 @@ const MicPulse: React.FC<{ onClick: () => void }> = ({ onClick }) => (
   <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '2rem auto' }}>
     <div style={{
       position: 'absolute', width: 200, height: 200, borderRadius: '50%',
-      border: '2px solid rgba(155,93,229,0.3)', animation: 'ping 1.8s ease-out infinite',
+      border: '2px solid rgba(165,188,214,0.3)', animation: 'ping 1.8s ease-out infinite',
     }} />
     <div style={{
       position: 'absolute', width: 160, height: 160, borderRadius: '50%',
-      background: 'rgba(155,93,229,0.12)', animation: 'pulse 2s ease-in-out infinite',
+      background: 'rgba(77,14,18,0.25)', animation: 'pulse 2s ease-in-out infinite',
     }} />
     <button
       onClick={onClick}
@@ -24,11 +24,11 @@ const MicPulse: React.FC<{ onClick: () => void }> = ({ onClick }) => (
       title="Tap to speak your question"
       style={{
         position: 'relative', width: 120, height: 120, borderRadius: '50%',
-        background: 'linear-gradient(135deg, #9B5DE5, #F3A6C8)',
-        border: '3px solid rgba(255,255,255,0.15)',
+        background: 'linear-gradient(135deg, #4D0E12, #7A1921)',
+        border: '3px solid rgba(245,239,198,0.35)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        cursor: 'pointer', color: '#fff',
-        boxShadow: '0 12px 40px rgba(155,93,229,0.55)',
+        cursor: 'pointer', color: '#F5EFC6',
+        boxShadow: '0 12px 40px rgba(77,14,18,0.6)',
         fontSize: '3rem', transition: 'transform 0.22s',
       }}
       onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.08)')}
@@ -66,7 +66,7 @@ export const LandingPage: React.FC = () => {
       description="AapThozhi is a voice-first, multilingual guide helping Indian women access government welfare schemes, scholarships, and healthcare in their own spoken language — no forms, no reading required."
     >
       {/* ── HERO ── */}
-      <section style={{ padding: '4rem 1.25rem 2rem', textAlign: 'center', background: 'radial-gradient(ellipse at top, rgba(155,93,229,0.12) 0%, transparent 65%)' }} aria-labelledby="hero-title">
+      <section style={{ padding: '4rem 1.25rem 2rem', textAlign: 'center', background: 'radial-gradient(ellipse at top, rgba(77, 14, 18, 0.25) 0%, transparent 65%)' }} aria-labelledby="hero-title">
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
           <div className="hero-badge" aria-label="Voice-first, icon-first interface">
             🎙️ Voice-first · Icon-first · 14 Indian Languages
@@ -78,7 +78,7 @@ export const LandingPage: React.FC = () => {
 
           <p className="hero-sub">
             AapThozhi listens to you in your language and finds the right government scheme, scholarship, or healthcare benefit — then tells you exactly what to do next.
-            <br /><strong style={{ color: '#F3A6C8' }}>No forms first. No language menu first.</strong>
+            <br /><strong style={{ color: '#F5EFC6' }}>No forms first. No language menu first.</strong>
           </p>
 
           {/* PRIMARY CTA above the fold */}
@@ -93,7 +93,7 @@ export const LandingPage: React.FC = () => {
           {/* Large pulsing mic demo */}
           <MicPulse onClick={() => window.location.href = '#/app'} />
 
-          <p style={{ fontSize: '0.875rem', color: '#B7BDD3', marginTop: '-0.5rem', fontWeight: 600 }}>
+          <p style={{ fontSize: '0.875rem', color: '#D7CBBB', marginTop: '-0.5rem', fontWeight: 600 }}>
             🎙️ <strong>Step 1:</strong> Tap the mic above to speak, or tap your language below to begin immediately:
           </p>
 
@@ -142,10 +142,10 @@ export const LandingPage: React.FC = () => {
                   alignItems: 'center',
                   padding: '0.75rem 0.5rem',
                   borderRadius: '1rem',
-                  background: '#141B3B',
-                  border: '1.5px solid rgba(155,93,229,0.3)',
+                  background: '#36211C',
+                  border: '1.5px solid rgba(165,188,214,0.3)',
                   textDecoration: 'none',
-                  color: '#fff',
+                  color: '#F5EFC6',
                   transition: 'all 0.18s',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
                 }}
@@ -153,8 +153,8 @@ export const LandingPage: React.FC = () => {
                 aria-label={`Start AapThozhi in ${item.name} (${item.native})`}
               >
                 <span style={{ fontSize: '1.35rem', marginBottom: '0.2rem' }}>{item.icon}</span>
-                <strong style={{ fontSize: '0.9375rem', color: '#fff', lineHeight: 1.2 }}>{item.native}</strong>
-                <span style={{ fontSize: '0.75rem', color: '#B7BDD3' }}>{item.name}</span>
+                <strong style={{ fontSize: '0.9375rem', color: '#F5EFC6', lineHeight: 1.2 }}>{item.native}</strong>
+                <span style={{ fontSize: '0.75rem', color: '#D7CBBB' }}>{item.name}</span>
               </Link>
             ))}
           </div>
@@ -162,7 +162,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ── HOW IT WORKS (3 steps) ── */}
-      <section className="site-section" style={{ background: 'rgba(155,93,229,0.04)' }} aria-labelledby="how-title">
+      <section className="site-section" style={{ background: 'rgba(74, 46, 39, 0.15)' }} aria-labelledby="how-title">
         <div className="page-container">
           <div className="section-label">3 Simple Steps</div>
           <h2 id="how-title" className="section-title">How AapThozhi Works</h2>
@@ -210,24 +210,24 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ── ROUTES: Online & Offline ── */}
-      <section className="site-section" style={{ background: 'rgba(155,93,229,0.04)' }} aria-labelledby="routes-title">
+      <section className="site-section" style={{ background: 'rgba(74, 46, 39, 0.15)' }} aria-labelledby="routes-title">
         <div className="page-container">
           <div className="section-label">Two Routes</div>
           <h2 id="routes-title" className="section-title">Online help OR Offline help — your choice</h2>
           <div className="card-grid">
-            <div className="card" style={{ borderColor: 'rgba(155,93,229,0.4)' }}>
+            <div className="card" style={{ borderColor: 'rgba(165,188,214,0.35)' }}>
               <span className="card-icon" aria-hidden="true">📱</span>
               <h3 className="card-title">Online Route</h3>
               <p className="card-desc">AapThozhi links you directly to the verified official government portal with a safety checklist — so you never land on a fraud site.</p>
-              <Link to="/schemes" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', marginTop: '1rem', color: '#F3A6C8', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }} aria-label="Explore online scheme guidance">
+              <Link to="/schemes" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', marginTop: '1rem', color: '#A5BCD6', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }} aria-label="Explore online scheme guidance">
                 Explore scheme guidance →
               </Link>
             </div>
-            <div className="card" style={{ borderColor: 'rgba(243,166,200,0.4)' }}>
+            <div className="card" style={{ borderColor: 'rgba(245,239,198,0.35)' }}>
               <span className="card-icon" aria-hidden="true">📍</span>
               <h3 className="card-title">Offline Route</h3>
               <p className="card-desc">Get a printed-style plan: which office to visit, what documents to carry in a folder, who to ask for, and the exact words to say at the counter.</p>
-              <Link to="/offline-help" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', marginTop: '1rem', color: '#F3A6C8', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }} aria-label="Explore offline help guide">
+              <Link to="/offline-help" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', marginTop: '1rem', color: '#A5BCD6', fontWeight: 700, fontSize: '0.875rem', textDecoration: 'none' }} aria-label="Explore offline help guide">
                 Get offline help plan →
               </Link>
             </div>
@@ -261,7 +261,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ── WHO IT'S FOR ── */}
-      <section className="site-section" style={{ background: 'rgba(155,93,229,0.04)' }} aria-labelledby="for-title">
+      <section className="site-section" style={{ background: 'rgba(74, 46, 39, 0.15)' }} aria-labelledby="for-title">
         <div className="page-container">
           <div className="section-label">For You</div>
           <h2 id="for-title" className="section-title">For users, NGOs, and community partners</h2>

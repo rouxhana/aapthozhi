@@ -44,33 +44,33 @@ export const SchemeGuidancePage: React.FC = () => (
             key={s.name}
             style={{
               padding: '1.5rem', borderRadius: '1.25rem',
-              background: 'linear-gradient(135deg, #141B3B, #0D1333)',
-              border: '2px solid rgba(155,93,229,0.2)',
+              background: 'linear-gradient(135deg, #36211C, #2B1915)',
+              border: '2px solid rgba(165,188,214,0.3)',
             }}
             aria-label={s.name}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '2.5rem' }} aria-hidden="true">{s.icon}</span>
               <div style={{ flex: 1, minWidth: 220 }}>
-                <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#F3A6C8', background: 'rgba(155,93,229,0.18)', padding: '0.25rem 0.625rem', borderRadius: 9999, display: 'inline-block', marginBottom: '0.5rem' }}>{s.cat}</span>
-                <h2 style={{ fontSize: '1.0625rem', fontWeight: 800, color: '#fff', margin: '0 0 0.5rem' }}>{s.name}</h2>
+                <span style={{ fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#F5EFC6', background: '#4D0E12', border: '1px solid rgba(245,239,198,0.3)', padding: '0.25rem 0.625rem', borderRadius: 9999, display: 'inline-block', marginBottom: '0.5rem' }}>{s.cat}</span>
+                <h2 style={{ fontSize: '1.0625rem', fontWeight: 800, color: '#F5EFC6', fontFamily: 'var(--font-serif, serif)', margin: '0 0 0.5rem' }}>{s.name}</h2>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.75rem', marginTop: '0.75rem' }}>
-                  <div style={{ background: 'rgba(155,93,229,0.1)', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(155,93,229,0.25)' }}>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#C9A7FF', marginBottom: '0.25rem' }}>👤 Who it's for</div>
-                    <div style={{ fontSize: '0.875rem', color: '#F7F5FA' }}>{s.who}</div>
+                  <div style={{ background: '#231815', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(165,188,214,0.25)' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#A5BCD6', marginBottom: '0.25rem' }}>👤 Who it's for</div>
+                    <div style={{ fontSize: '0.875rem', color: '#D7CBBB' }}>{s.who}</div>
                   </div>
-                  <div style={{ background: 'rgba(69,194,124,0.1)', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(69,194,124,0.25)' }}>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#45C27C', marginBottom: '0.25rem' }}>✨ Main Benefit</div>
-                    <div style={{ fontSize: '0.875rem', color: '#F7F5FA' }}>{s.benefit}</div>
+                  <div style={{ background: '#4A2E27', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(245,239,198,0.25)' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#F5EFC6', marginBottom: '0.25rem' }}>✨ Main Benefit</div>
+                    <div style={{ fontSize: '0.875rem', color: '#F5EFC6' }}>{s.benefit}</div>
                   </div>
-                  <div style={{ background: 'rgba(243,166,200,0.08)', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(243,166,200,0.2)' }}>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#F3A6C8', marginBottom: '0.25rem' }}>📍 Where to apply</div>
-                    <div style={{ fontSize: '0.875rem', color: '#F7F5FA' }}>{s.where}</div>
+                  <div style={{ background: '#231815', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(165,188,214,0.25)' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#A5BCD6', marginBottom: '0.25rem' }}>📍 Where to apply</div>
+                    <div style={{ fontSize: '0.875rem', color: '#D7CBBB' }}>{s.where}</div>
                   </div>
-                  <div style={{ background: 'rgba(201,167,255,0.08)', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(201,167,255,0.2)' }}>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#C9A7FF', marginBottom: '0.25rem' }}>📄 Documents</div>
-                    <div style={{ fontSize: '0.875rem', color: '#F7F5FA' }}>{s.docs}</div>
+                  <div style={{ background: '#231815', borderRadius: '0.625rem', padding: '0.625rem 0.875rem', border: '1px solid rgba(165,188,214,0.25)' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', color: '#A5BCD6', marginBottom: '0.25rem' }}>📄 Documents</div>
+                    <div style={{ fontSize: '0.875rem', color: '#D7CBBB' }}>{s.docs}</div>
                   </div>
                 </div>
               </div>
@@ -79,7 +79,7 @@ export const SchemeGuidancePage: React.FC = () => (
         ))}
       </div>
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid rgba(155,93,229,0.15)' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '2rem', paddingTop: '2rem', borderTop: '1px solid rgba(165,188,214,0.2)' }}>
         <Link to="/app" className="cta-primary">🎙️ Ask about a scheme by voice</Link>
         <Link to="/offline-help" className="cta-secondary">📍 Need offline help?</Link>
       </div>

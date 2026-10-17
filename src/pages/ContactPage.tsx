@@ -117,8 +117,8 @@ export const ContactPage: React.FC = () => {
               {submitting ? '⏳ Sending…' : '📨 Send Enquiry'}
             </button>
 
-            <p style={{ fontSize: '0.75rem', color: '#7882A4', textAlign: 'center', margin: '0.5rem 0 0' }}>
-              We respect your privacy. See our <Link to="/privacy-policy" style={{ color: '#F3A6C8' }}>Privacy Policy</Link>.
+            <p style={{ fontSize: '0.75rem', color: '#D7CBBB', textAlign: 'center', margin: '0.5rem 0 0' }}>
+              We respect your privacy. See our <Link to="/privacy-policy" style={{ color: '#A5BCD6' }}>Privacy Policy</Link>.
             </p>
           </form>
 

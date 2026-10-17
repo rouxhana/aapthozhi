@@ -72,7 +72,7 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
   if (!isOpen || !currentStep) return null;
 
   const renderStepIcon = (iconName: string) => {
-    const props = { size: 56, className: 'text-[#F3A6C8]' };
+    const props = { size: 56, className: 'text-[#F5EFC6]' };
     switch (iconName) {
       case 'folder-check':
         return <FolderCheck {...props} />;
@@ -129,23 +129,23 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
       aria-labelledby="slow-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-lg bg-gradient-to-b from-[#131A3B] to-[#0D1333] border-3 border-[#9B5DE5] rounded-3xl shadow-2xl overflow-hidden text-white flex flex-col">
+      <div className="relative w-full max-w-lg bg-gradient-to-b from-[#36211C] to-[#231815] border-2 border-[#A5BCD6] rounded-3xl shadow-2xl overflow-hidden text-[#F5EFC6] flex flex-col">
         {/* Top bar with tortoise branding */}
-        <div className="p-4 sm:p-5 bg-[#18214A] border-b border-[#9B5DE5]/30 flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-[#231815] border-b border-[#A5BCD6]/30 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl" role="img" aria-label="Tortoise">
               🐢
             </span>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#F3A6C8]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#A5BCD6]">
                   Dekho. Suno. Karo.
                 </span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#4D0E12] text-[#F5EFC6] border border-[#F5EFC6]/20">
                   Slow Voice (0.75x)
                 </span>
               </div>
-              <h2 id="slow-title" className="text-base sm:text-lg font-bold text-white m-0">
+              <h2 id="slow-title" className="text-base sm:text-lg font-bold text-[#F5EFC6] font-serif m-0">
                 {t.explainSlowlyBtn}
               </h2>
             </div>
@@ -154,7 +154,7 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full bg-[#0D1333] text-[#B7BDD3] hover:text-white hover:bg-red-500/20 transition-colors"
+            className="p-2 rounded-full bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] hover:bg-[#4A2E27] transition-colors"
             aria-label="Close step-by-step guidance"
           >
             <X size={20} />
@@ -172,10 +172,10 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
                 onClick={() => setCurrentStepIndex(idx)}
                 className={`h-2.5 rounded-full transition-all cursor-pointer ${
                   idx === currentStepIndex
-                    ? 'w-8 bg-[#F3A6C8] shadow-md shadow-[#F3A6C8]/50'
+                    ? 'w-8 bg-[#F5EFC6] shadow-md shadow-[#F5EFC6]/50'
                     : idx < currentStepIndex
-                    ? 'w-2.5 bg-[#45C27C]'
-                    : 'w-2.5 bg-[#9B5DE5]/40'
+                    ? 'w-2.5 bg-[#A5BCD6]'
+                    : 'w-2.5 bg-[#4A2E27]'
                 }`}
                 aria-label={`Step ${idx + 1}`}
               />
@@ -184,37 +184,37 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
 
           {/* Large illustration circle */}
           <div className="relative mb-6">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-[#9B5DE5]/30 to-[#F3A6C8]/20 border-2 border-[#F3A6C8] flex items-center justify-center shadow-xl shadow-[#9B5DE5]/25 animate-soundwave">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-[#4D0E12] to-[#7A1921] border-2 border-[#A5BCD6] flex items-center justify-center shadow-xl shadow-[#4D0E12]/30 animate-soundwave">
               {renderStepIcon(currentStep.icon)}
             </div>
-            <span className="absolute -top-2 -left-2 w-9 h-9 rounded-full bg-[#F3A6C8] text-[#0B1026] font-extrabold flex items-center justify-center text-base border-2 border-[#0B1026] shadow-md">
+            <span className="absolute -top-2 -left-2 w-9 h-9 rounded-full bg-[#F5EFC6] text-[#231815] font-extrabold flex items-center justify-center text-base border-2 border-[#231815] shadow-md">
               {currentStep.stepNumber}
             </span>
           </div>
 
           {/* Step Title & Description */}
-          <span className="text-xs uppercase tracking-widest text-[#C9A7FF] font-semibold mb-1">
+          <span className="text-xs uppercase tracking-widest text-[#A5BCD6] font-semibold mb-1">
             {t.stepWord} {currentStep.stepNumber} of {steps.length}
           </span>
-          <h3 className="text-xl sm:text-2xl font-bold text-white mb-3">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#F5EFC6] font-serif mb-3">
             {currentStep.title}
           </h3>
-          <p className="text-base sm:text-lg text-[#F7F5FA] font-medium max-w-md leading-relaxed bg-[#0B1026]/40 p-4 rounded-2xl border border-[#9B5DE5]/20">
+          <p className="text-base sm:text-lg text-[#F5EFC6] font-medium max-w-md leading-relaxed bg-[#231815]/80 p-4 rounded-2xl border border-[#A5BCD6]/20">
             {currentStep.description}
           </p>
 
-          <p className="text-xs text-[#B7BDD3] mt-3">
+          <p className="text-xs text-[#D7CBBB] mt-3">
             {title}
           </p>
         </div>
 
         {/* Action Controls: Previous, Repeat, Next */}
-        <div className="p-4 sm:p-5 bg-[#141B3B] border-t border-[#9B5DE5]/30 flex items-center justify-between gap-2">
+        <div className="p-4 sm:p-5 bg-[#231815] border-t border-[#A5BCD6]/30 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handlePrevious}
             disabled={currentStepIndex === 0}
-            className="flex-1 py-3 px-3 rounded-2xl bg-[#0D1333] border border-[#9B5DE5]/30 text-white font-semibold flex items-center justify-center gap-1.5 hover:bg-[#1A234E] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs sm:text-sm"
+            className="flex-1 py-3 px-3 rounded-2xl bg-[#36211C] border border-[#A5BCD6]/30 text-[#F5EFC6] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#4A2E27] disabled:opacity-30 disabled:pointer-events-none transition-all text-xs sm:text-sm"
           >
             <ArrowLeft size={16} />
             <span>{t.previousStepBtn}</span>
@@ -223,18 +223,18 @@ export const ExplainSlowlyModal: React.FC<ExplainSlowlyModalProps> = ({
           <button
             type="button"
             onClick={handleRepeat}
-            className="py-3 px-4 rounded-2xl bg-[#9B5DE5]/30 border border-[#9B5DE5] text-[#C9A7FF] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#9B5DE5] hover:text-white transition-all text-xs sm:text-sm shrink-0"
+            className="py-3 px-4 rounded-2xl bg-[#4D0E12]/40 border border-[#A5BCD6]/40 text-[#F5EFC6] font-semibold flex items-center justify-center gap-1.5 hover:bg-[#4D0E12] transition-all text-xs sm:text-sm shrink-0"
             title="Hear this step again slowly"
           >
-            <RotateCcw size={16} />
-            <Volume2 size={16} />
+            <RotateCcw size={16} className="text-[#A5BCD6]" />
+            <Volume2 size={16} className="text-[#A5BCD6]" />
             <span className="hidden sm:inline">{t.repeatStepBtn}</span>
           </button>
 
           <button
             type="button"
             onClick={handleNext}
-            className="flex-1 py-3 px-3 rounded-2xl bg-gradient-to-r from-[#9B5DE5] to-[#F3A6C8] text-[#0B1026] font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-[#9B5DE5]/30 hover:opacity-95 transition-all text-xs sm:text-sm"
+            className="flex-1 py-3 px-3 rounded-2xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-[#4D0E12]/30 hover:bg-[#7A1921] transition-all text-xs sm:text-sm"
           >
             <span>{currentStepIndex === steps.length - 1 ? 'Done' : t.nextStepBtn}</span>
             <ArrowRight size={16} />

@@ -267,13 +267,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
       {/* Hero Greeting Section */}
       <section className="text-center relative">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#131A3B] border border-[#9B5DE5]/40 text-[#F3A6C8] text-xs font-semibold mb-3 shadow-md">
-          <Sparkles size={14} />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#36211C] border border-[#4A2E27] text-[#A5BCD6] text-xs font-semibold mb-3 shadow-md">
+          <Sparkles size={14} className="text-[#F5EFC6]" />
           <span>Dekho, Suno, Karo • See it. Hear it. Do it.</span>
         </div>
 
         <div className="flex items-center justify-center gap-2 mb-2">
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F5EFC6] font-display tracking-tight">
             {t.greetingWoman}
           </h2>
           <SpeakerButton
@@ -284,23 +284,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
           />
         </div>
 
-        <h3 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-white via-[#F7F5FA] to-[#C9A7FF] bg-clip-text text-transparent max-w-xl mx-auto leading-tight mb-2">
+        <h3 className="text-xl sm:text-2xl font-bold text-[#F5EFC6] max-w-xl mx-auto leading-tight mb-2">
           {t.heroTellNeed}
         </h3>
 
-        <p className="text-xs sm:text-sm text-[#B7BDD3] max-w-md mx-auto mb-6">
+        <p className="text-xs sm:text-sm text-[#D7CBBB] max-w-md mx-auto mb-6">
           {t.heroSub}
         </p>
 
         {/* Central Pulsing Microphone */}
         <div className="relative my-6 flex items-center justify-center">
           <div
-            className={`absolute w-44 h-44 rounded-full border-2 border-[#9B5DE5]/40 ${
-              isMicActive ? 'animate-ping duration-1000' : 'animate-pulse'
+            className={`absolute w-44 h-44 rounded-full border-2 border-[#4A2E27] ${
+              isMicActive ? 'animate-ping duration-1000' : 'animate-pulse opacity-40'
             }`}
           />
           <div
-            className={`absolute w-36 h-36 rounded-full bg-gradient-to-r from-[#9B5DE5]/20 to-[#F3A6C8]/20 ${
+            className={`absolute w-36 h-36 rounded-full bg-gradient-to-r from-[#4D0E12]/30 to-[#F5EFC6]/20 ${
               isMicActive ? 'animate-soundwave' : ''
             }`}
           />
@@ -309,15 +309,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
             type="button"
             onClick={handleMicClick}
             disabled={isMicActive}
-            className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer shadow-2xl ${
+            className={`relative w-28 h-28 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center transition-all cursor-pointer shadow-2xl border border-[#F5EFC6]/30 ${
               isMicActive
-                ? 'bg-[#EF6A7B] text-white ring-8 ring-[#EF6A7B]/40 scale-105'
-                : 'bg-gradient-to-tr from-[#9B5DE5] via-[#8338EC] to-[#F3A6C8] text-white hover:scale-105 shadow-[#9B5DE5]/50 ring-4 ring-[#C9A7FF]/30'
+                ? 'bg-[#7A1921] text-[#F5EFC6] ring-8 ring-[#7A1921]/40 scale-105'
+                : 'bg-gradient-to-tr from-[#4D0E12] via-[#7A1921] to-[#F5EFC6] text-[#F5EFC6] hover:scale-105 shadow-[#4D0E12]/80 ring-4 ring-[#F5EFC6]/30'
             }`}
             aria-label="Tap to speak your need"
           >
-            <Mic size={44} className={isMicActive ? 'animate-bounce' : ''} />
-            <span className="text-[11px] font-extrabold tracking-wider uppercase mt-1">
+            <Mic size={44} className={isMicActive ? 'animate-bounce text-[#F5EFC6]' : 'text-[#F5EFC6]'} />
+            <span className="text-[11px] font-extrabold tracking-wider uppercase mt-1 text-[#F5EFC6]">
               {isMicActive ? 'Listening...' : 'Tap & Speak'}
             </span>
           </button>
@@ -325,11 +325,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         {/* Live speech feedback if active */}
         {isMicActive && (
-          <div className="max-w-md mx-auto p-4 rounded-2xl bg-[#141B3B] border border-[#9B5DE5]/40 text-center animate-pulse mb-6">
-            <span className="text-xs text-[#F3A6C8] font-bold uppercase tracking-wider block mb-1">
+          <div className="max-w-md mx-auto p-4 rounded-2xl bg-[#231815] border border-[#4A2E27] text-center animate-pulse mb-6">
+            <span className="text-xs text-[#F5EFC6] font-bold uppercase tracking-wider block mb-1">
               🎙️ {t.listening}
             </span>
-            <p className="text-sm font-medium text-white italic">
+            <p className="text-sm font-medium text-[#F5EFC6] italic">
               {activeSpokenText ? `“${activeSpokenText}”` : 'Speak now in your own language…'}
             </p>
           </div>
@@ -337,42 +337,42 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* DYNAMIC SCHEMES DATABASE SEARCH & MATCH RESULTS */}
-      <section className="space-y-5 bg-[#0B1028]/80 p-5 sm:p-7 rounded-3xl border-2 border-[#9B5DE5]/30 shadow-2xl">
+      <section className="space-y-5 bg-[#231815] p-5 sm:p-7 rounded-3xl border-2 border-[#4A2E27] shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#9B5DE5]/20 text-[#F3A6C8] border border-[#9B5DE5]/40 text-xs font-bold mb-1.5">
-              <Sparkles size={12} />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#36211C] text-[#A5BCD6] border border-[#4A2E27] text-xs font-bold mb-1.5">
+              <Sparkles size={12} className="text-[#F5EFC6]" />
               <span>Live Database from /all_schemes.json</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-extrabold text-white m-0">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#F5EFC6] font-display m-0">
               Government Schemes Matching Your Request
             </h3>
-            <p className="text-xs text-[#B7BDD3] m-0 mt-0.5">
+            <p className="text-xs text-[#D7CBBB] m-0 mt-0.5">
               Interact with the search input or microphone to quickly pull matches from our database.
             </p>
           </div>
 
-          <span className="text-xs px-3 py-1.5 rounded-xl bg-[#45C27C]/15 text-[#45C27C] border border-[#45C27C]/30 font-bold self-start sm:self-auto">
+          <span className="text-xs px-3 py-1.5 rounded-xl bg-[#4D8B6F]/20 text-[#A2D4BE] border border-[#4D8B6F]/40 font-bold self-start sm:self-auto">
             ⚡ {matchedSchemes.length} Matches Found
           </span>
         </div>
 
         {/* Text Filtering Search Input */}
         <div className="relative flex items-center">
-          <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#9B5DE5]" />
+          <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#F5EFC6]" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Type your request: e.g. gas, sewing machine, college fees, pregnancy, savings, pension..."
-            className="w-full pl-11 pr-28 py-3.5 rounded-2xl bg-[#141B3B] border-2 border-[#9B5DE5]/40 focus:border-[#F3A6C8] focus:outline-none text-white placeholder-[#7882A4] text-base sm:text-sm font-medium transition-all shadow-inner"
+            className="w-full pl-11 pr-28 py-3.5 rounded-2xl bg-[#2D1A16] border-2 border-[#4A2E27] focus:border-[#F5EFC6] focus:outline-none text-[#F5EFC6] placeholder-[#8C7B6D] text-base sm:text-sm font-medium transition-all shadow-inner"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
-                className="text-xs font-bold px-3 py-1.5 min-h-[40px] rounded-xl bg-[#EF6A7B]/20 text-[#EF6A7B] hover:bg-[#EF6A7B] hover:text-white border border-[#EF6A7B]/40 transition-colors cursor-pointer flex items-center gap-1"
+                className="text-xs font-bold px-3 py-1.5 min-h-[40px] rounded-xl bg-[#4D0E12]/50 text-[#F5EFC6] hover:bg-[#7A1921] border border-[#7A1921] transition-colors cursor-pointer flex items-center gap-1"
                 aria-label="Clear search"
                 title="Clear search"
               >
@@ -384,8 +384,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={handleMicClick}
               className={`p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center min-w-[44px] min-h-[44px] ${
                 isMicActive
-                  ? 'bg-[#EF6A7B] text-white ring-4 ring-[#EF6A7B]/40 animate-pulse'
-                  : 'bg-[#9B5DE5]/30 hover:bg-[#9B5DE5] text-[#F3A6C8] hover:text-white border-2 border-[#9B5DE5]/50'
+                  ? 'bg-[#7A1921] text-[#F5EFC6] ring-4 ring-[#7A1921]/40 animate-pulse'
+                  : 'bg-[#36211C] hover:bg-[#4D0E12] text-[#F5EFC6] border-2 border-[#4A2E27]'
               }`}
               title={isMicActive ? 'Listening... click to stop' : 'Click to speak search query'}
               aria-label="Microphone search"
@@ -397,14 +397,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         {/* Live Microphone State Banner */}
         {isMicActive && (
-          <div className="p-3.5 rounded-2xl bg-[#EF6A7B]/15 border-2 border-[#EF6A7B]/50 flex items-center justify-between gap-3 text-white animate-pulse">
+          <div className="p-3.5 rounded-2xl bg-[#4D0E12]/30 border-2 border-[#7A1921] flex items-center justify-between gap-3 text-[#F5EFC6] animate-pulse">
             <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-[#EF6A7B] animate-ping shrink-0" />
+              <span className="w-3 h-3 rounded-full bg-[#7A1921] animate-ping shrink-0" />
               <div>
-                <span className="text-xs font-extrabold text-[#EF6A7B] uppercase tracking-wider block">
+                <span className="text-xs font-extrabold text-[#F5EFC6] uppercase tracking-wider block">
                   🎤 Microphone Active • Listening to your request...
                 </span>
-                <span className="text-xs text-[#E1E5F2] font-medium">
+                <span className="text-xs text-[#D7CBBB] font-medium">
                   {activeSpokenText ? `“${activeSpokenText}”` : 'Speak in your language (Tamil, Telugu, Hindi, Kannada, Marathi...)'}
                 </span>
               </div>
@@ -412,7 +412,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={handleMicClick}
-              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#EF6A7B] text-white hover:bg-[#d45667] transition-colors shrink-0 cursor-pointer"
+              className="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#7A1921] text-[#F5EFC6] hover:bg-[#9B202A] transition-colors shrink-0 cursor-pointer border border-[#F5EFC6]/25"
             >
               Done
             </button>
@@ -428,8 +428,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => setSearchInput(p.query)}
               className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all border cursor-pointer ${
                 searchInput.toLowerCase().includes(p.query.toLowerCase())
-                  ? 'bg-[#9B5DE5] text-white border-[#F3A6C8] shadow-md shadow-[#9B5DE5]/40'
-                  : 'bg-[#141B3B] text-[#B7BDD3] hover:text-white border-[#9B5DE5]/30 hover:bg-[#1A234E]'
+                  ? 'bg-[#4D0E12] text-[#F5EFC6] border-[#F5EFC6]/50 shadow-md shadow-[#4D0E12]/50'
+                  : 'bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border-[#4A2E27] hover:bg-[#4A2E27]'
               }`}
             >
               {p.label}
@@ -446,8 +446,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
               onClick={() => setSelectedCategoryFilter(cat.value)}
               className={`flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all border-2 cursor-pointer ${
                 selectedCategoryFilter === cat.value
-                  ? 'bg-gradient-to-r from-[#9B5DE5] to-[#8338EC] text-white border-[#F3A6C8] shadow-lg shadow-[#9B5DE5]/30'
-                  : 'bg-[#141B3B] text-[#B7BDD3] hover:text-white border-[#9B5DE5]/30 hover:bg-[#1A234E] hover:border-[#9B5DE5]'
+                  ? 'bg-gradient-to-r from-[#4D0E12] to-[#7A1921] text-[#F5EFC6] border-[#F5EFC6]/50 shadow-lg shadow-[#4D0E12]/40'
+                  : 'bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border-[#4A2E27] hover:bg-[#4A2E27] hover:border-[#4A2E27]'
               }`}
             >
               <span className="text-base leading-none">{cat.icon}</span>
@@ -458,18 +458,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         {/* Loading Indicator */}
         {isLoading && (
-          <div className="flex items-center justify-center gap-2 py-6 text-[#C9A7FF] text-sm font-semibold">
-            <Loader2 size={20} className="animate-spin text-[#9B5DE5]" />
+          <div className="flex items-center justify-center gap-2 py-6 text-[#D7CBBB] text-sm font-semibold">
+            <Loader2 size={20} className="animate-spin text-[#A5BCD6]" />
             <span>Fetching latest government schemes from /all_schemes.json...</span>
           </div>
         )}
 
         {/* Empty State */}
         {matchedSchemes.length === 0 && !isLoading && (
-          <div className="p-8 text-center rounded-3xl bg-[#141B3B] border border-[#9B5DE5]/30 space-y-3">
-            <HelpCircle size={40} className="mx-auto text-[#F3A6C8]" />
-            <h4 className="text-lg font-bold text-white m-0">No schemes matched "{searchInput}"</h4>
-            <p className="text-xs text-[#B7BDD3] max-w-md mx-auto m-0">
+          <div className="p-8 text-center rounded-3xl bg-[#36211C] border border-[#A5BCD6]/30 space-y-3">
+            <HelpCircle size={40} className="mx-auto text-[#A5BCD6]" />
+            <h4 className="text-lg font-serif font-bold text-[#F5EFC6] m-0">No schemes matched "{searchInput}"</h4>
+            <p className="text-xs text-[#D7CBBB] max-w-md mx-auto m-0">
               Try typing keywords like <strong>gas</strong>, <strong>sewing machine</strong>, <strong>daughter</strong>, <strong>college</strong>, or tap the button below to view all schemes.
             </p>
             <button
@@ -478,7 +478,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 setSearchInput('');
                 setSelectedCategoryFilter('All');
               }}
-              className="px-4 py-2 rounded-xl bg-[#9B5DE5] hover:bg-[#8338EC] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
+              className="px-4 py-2 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#F5EFC6]/30 text-[#F5EFC6] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
             >
               <RotateCcw size={14} />
               <span>Show All Schemes</span>
@@ -494,16 +494,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
             return (
               <div
                 key={scheme.id}
-                className="p-5 rounded-3xl bg-gradient-to-br from-[#141B3B] to-[#0D1333] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] transition-all flex flex-col justify-between shadow-xl group"
+                className="p-5 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/50 transition-all flex flex-col justify-between shadow-xl group"
               >
                 <div>
                   {/* Top Bar: Category badge & Audio Speaker */}
                   <div className="flex items-start justify-between gap-3 mb-2.5">
                     <div>
-                      <span className="inline-block text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-[#9B5DE5]/25 text-[#F3A6C8] border border-[#9B5DE5]/40 mb-1">
+                      <span className="inline-block text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-0.5 rounded-full bg-[#4A2E27] text-[#F5EFC6] border border-[#F5EFC6]/25 mb-1">
                         {scheme.category}
                       </span>
-                      <h4 className="text-lg font-bold text-white group-hover:text-[#F3A6C8] transition-colors leading-snug m-0">
+                      <h4 className="text-lg font-bold text-[#F5EFC6] group-hover:text-[#FFF8D4] transition-colors leading-snug m-0">
                         {scheme.scheme_name}
                       </h4>
                     </div>
@@ -516,37 +516,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </div>
 
                   {/* Who is it for */}
-                  <div className="p-2.5 rounded-xl bg-[#090D24] border border-[#9B5DE5]/20 mb-2.5 flex items-start gap-2">
-                    <span className="text-xs font-bold text-[#45C27C] shrink-0 mt-0.5">👤 For:</span>
-                    <p className="text-xs text-[#E1E5F2] font-medium m-0 leading-relaxed">
+                  <div className="p-2.5 rounded-xl bg-[#231815] border border-[#4A2E27] mb-2.5 flex items-start gap-2">
+                    <span className="text-xs font-bold text-[#A5BCD6] shrink-0 mt-0.5">👤 For:</span>
+                    <p className="text-xs text-[#D7CBBB] font-medium m-0 leading-relaxed">
                       {scheme.who_is_it_for}
                     </p>
                   </div>
 
                   {/* Main Benefit */}
-                  <div className="p-3 rounded-2xl bg-[#9B5DE5]/15 border border-[#F3A6C8]/30 mb-2.5">
-                    <span className="text-[11px] font-extrabold uppercase text-[#F3A6C8] block mb-0.5 flex items-center gap-1">
-                      <Sparkles size={12} />
+                  <div className="p-3 rounded-2xl bg-[#4D0E12]/35 border border-[#7A1921] mb-2.5">
+                    <span className="text-[11px] font-extrabold uppercase text-[#F5EFC6] block mb-0.5 flex items-center gap-1">
+                      <Sparkles size={12} className="text-[#A5BCD6]" />
                       <span>Main Benefit</span>
                     </span>
-                    <p className="text-xs sm:text-sm text-white font-semibold m-0 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#F5EFC6] font-semibold m-0 leading-relaxed">
                       {scheme.main_benefit}
                     </p>
                   </div>
 
                   {/* Documents Needed */}
                   <div className="mb-2.5">
-                    <span className="text-[11px] font-bold uppercase text-[#C9A7FF] block mb-1 flex items-center gap-1">
-                      <FileText size={12} />
+                    <span className="text-[11px] font-bold uppercase text-[#F5EFC6] block mb-1 flex items-center gap-1">
+                      <FileText size={12} className="text-[#A5BCD6]" />
                       <span>Documents Needed:</span>
                     </span>
                     <div className="flex flex-wrap gap-1.5">
                       {scheme.documents_needed.split(',').map((doc, dIdx) => (
                         <span
                           key={dIdx}
-                          className="text-[11px] px-2 py-0.5 rounded-lg bg-[#141B3B] text-[#B7BDD3] border border-[#9B5DE5]/25 flex items-center gap-1"
+                          className="text-[11px] px-2 py-0.5 rounded-lg bg-[#231815] text-[#D7CBBB] border border-[#4A2E27] flex items-center gap-1"
                         >
-                          <CheckCircle size={10} className="text-[#45C27C]" />
+                          <CheckCircle size={10} className="text-[#4D8B6F]" />
                           {doc.trim()}
                         </span>
                       ))}
@@ -555,22 +555,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
                   {/* How to Apply */}
                   <div className="mb-3">
-                    <span className="text-[11px] font-bold uppercase text-[#45C27C] block mb-1 flex items-center gap-1">
+                    <span className="text-[11px] font-bold uppercase text-[#A5BCD6] block mb-1 flex items-center gap-1">
                       <MapPin size={12} />
                       <span>How to Apply:</span>
                     </span>
-                    <p className="text-xs text-[#B7BDD3] m-0 italic leading-relaxed">
+                    <p className="text-xs text-[#D7CBBB] m-0 italic leading-relaxed">
                       {scheme.how_to_apply}
                     </p>
                   </div>
                 </div>
 
                 {/* Card Action Buttons */}
-                <div className="pt-3 border-t border-[#9B5DE5]/20 flex items-center justify-between gap-2 flex-wrap">
+                <div className="pt-3 border-t border-[#4A2E27] flex items-center justify-between gap-2 flex-wrap">
                   <button
                     type="button"
                     onClick={() => setActiveWhatToSayScheme(scheme)}
-                    className="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-[#141B3B] hover:bg-[#1A234E] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] text-xs font-bold text-[#C9A7FF] hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    className="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-[#231815] hover:bg-[#36211C] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/40 text-xs font-bold text-[#F5EFC6] hover:text-white flex items-center justify-center gap-2 transition-all cursor-pointer"
                   >
                     <span className="text-base">💬</span>
                     <span>What to Say</span>
@@ -586,7 +586,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                             portalName: scheme.scheme_name,
                           })
                         }
-                        className="p-2 rounded-xl bg-[#141B3B] hover:bg-[#1A234E] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] text-[#C9A7FF] hover:text-white transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-[#231815] hover:bg-[#36211C] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/40 text-[#A5BCD6] hover:text-[#F5EFC6] transition-all cursor-pointer"
                         title="Open official portal"
                         aria-label="Official government portal"
                       >
@@ -603,7 +603,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           onSelectService('education');
                         }
                       }}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#9B5DE5] to-[#8338EC] hover:from-[#8338EC] hover:to-[#7B2DE0] text-white text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#9B5DE5]/30 border border-white/10"
+                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] hover:from-[#7A1921] hover:to-[#9B202A] text-[#F5EFC6] text-xs font-extrabold flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#4D0E12]/50 border border-[#F5EFC6]/30"
                     >
                       <span className="text-base">📖</span>
                       <span>Full Guide</span>
@@ -620,14 +620,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-lg sm:text-xl font-bold text-white m-0">
+            <h3 className="text-lg sm:text-xl font-bold text-[#F5EFC6] font-display m-0">
               Essential Welfare Categories
             </h3>
-            <p className="text-xs text-[#B7BDD3] m-0">
+            <p className="text-xs text-[#D7CBBB] m-0">
               Tap any card to hear explanation & view step-by-step guidance
             </p>
           </div>
-          <span className="text-xs px-2.5 py-1 rounded-full bg-[#9B5DE5]/20 text-[#C9A7FF] border border-[#9B5DE5]/30 font-medium">
+          <span className="text-xs px-2.5 py-1 rounded-full bg-[#4A2E27] text-[#F5EFC6] border border-[#F5EFC6]/25 font-medium">
             4 Core Portals
           </span>
         </div>
@@ -636,10 +636,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {/* Card 1: Education */}
           <div
             onClick={() => onSelectService('education')}
-            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#141B3B] to-[#0E1430] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] hover:shadow-2xl hover:shadow-[#9B5DE5]/20 transition-all cursor-pointer flex flex-col justify-between"
+            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/50 hover:shadow-2xl hover:shadow-[#4D0E12]/30 transition-all cursor-pointer flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-3 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#9B5DE5]/30 to-[#F3A6C8]/20 border border-[#F3A6C8]/40 flex items-center justify-center text-[#F3A6C8] group-hover:scale-110 transition-transform shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4D0E12]/60 to-[#36211C] border border-[#F5EFC6]/30 flex items-center justify-center text-[#F5EFC6] group-hover:scale-110 transition-transform shadow-md">
                 <GraduationCap size={36} />
               </div>
               <SpeakerButton
@@ -650,30 +650,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             <div>
-              <span className="text-[11px] uppercase font-bold tracking-wider text-[#F3A6C8] block mb-0.5">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-[#A5BCD6] block mb-0.5">
                 Balika Shiksha
               </span>
-              <h4 className="text-xl font-extrabold text-white group-hover:text-[#F3A6C8] transition-colors">
+              <h4 className="text-xl font-extrabold text-[#F5EFC6] group-hover:text-[#FFF8D4] transition-colors">
                 {t.educationCard}
               </h4>
-              <p className="text-xs text-[#B7BDD3] mt-1 leading-relaxed">
+              <p className="text-xs text-[#D7CBBB] mt-1 leading-relaxed">
                 School grants, uniforms, bicycles & higher secondary support for girl children.
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#9B5DE5]/20 flex items-center justify-between text-xs font-semibold text-[#C9A7FF]">
+            <div className="mt-4 pt-3 border-t border-[#4A2E27] flex items-center justify-between text-xs font-semibold text-[#A5BCD6]">
               <span>View eligibility & documents</span>
-              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#F3A6C8]" />
+              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#F5EFC6]" />
             </div>
           </div>
 
           {/* Card 2: Mother & Child */}
           <div
             onClick={() => onSelectService('maternity')}
-            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#141B3B] to-[#0E1430] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] hover:shadow-2xl hover:shadow-[#9B5DE5]/20 transition-all cursor-pointer flex flex-col justify-between"
+            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/50 hover:shadow-2xl hover:shadow-[#4D0E12]/30 transition-all cursor-pointer flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-3 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#F3A6C8]/30 to-[#EF6A7B]/20 border border-[#EF6A7B]/40 flex items-center justify-center text-[#F3A6C8] group-hover:scale-110 transition-transform shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#7A1921]/40 to-[#36211C] border border-[#A5BCD6]/40 flex items-center justify-center text-[#A5BCD6] group-hover:scale-110 transition-transform shadow-md">
                 <Baby size={36} />
               </div>
               <SpeakerButton
@@ -684,30 +684,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             <div>
-              <span className="text-[11px] uppercase font-bold tracking-wider text-[#EF6A7B] block mb-0.5">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-[#F5EFC6] block mb-0.5">
                 Matru Vandana
               </span>
-              <h4 className="text-xl font-extrabold text-white group-hover:text-[#F3A6C8] transition-colors">
+              <h4 className="text-xl font-extrabold text-[#F5EFC6] group-hover:text-[#FFF8D4] transition-colors">
                 {t.maternityCard}
               </h4>
-              <p className="text-xs text-[#B7BDD3] mt-1 leading-relaxed">
+              <p className="text-xs text-[#D7CBBB] mt-1 leading-relaxed">
                 ₹5,000–₹6,000 direct nutrition cash grant, free checkups & MCP child card.
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#9B5DE5]/20 flex items-center justify-between text-xs font-semibold text-[#C9A7FF]">
+            <div className="mt-4 pt-3 border-t border-[#4A2E27] flex items-center justify-between text-xs font-semibold text-[#A5BCD6]">
               <span>View eligibility & documents</span>
-              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#F3A6C8]" />
+              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#F5EFC6]" />
             </div>
           </div>
 
           {/* Card 3: Pension */}
           <div
             onClick={() => onSelectService('pension')}
-            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#141B3B] to-[#0E1430] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] hover:shadow-2xl hover:shadow-[#9B5DE5]/20 transition-all cursor-pointer flex flex-col justify-between"
+            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/50 hover:shadow-2xl hover:shadow-[#4D0E12]/30 transition-all cursor-pointer flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-3 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/30 to-[#9B5DE5]/20 border border-amber-400/40 flex items-center justify-center text-amber-300 group-hover:scale-110 transition-transform shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4A2E27] to-[#231815] border border-[#F5EFC6]/40 flex items-center justify-center text-[#F5EFC6] group-hover:scale-110 transition-transform shadow-md">
                 <PersonStanding size={36} />
               </div>
               <SpeakerButton
@@ -718,30 +718,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             <div>
-              <span className="text-[11px] uppercase font-bold tracking-wider text-amber-400 block mb-0.5">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-[#F5EFC6] block mb-0.5">
                 Social Security
               </span>
-              <h4 className="text-xl font-extrabold text-white group-hover:text-amber-300 transition-colors">
+              <h4 className="text-xl font-extrabold text-[#F5EFC6] group-hover:text-[#FFF8D4] transition-colors">
                 {t.pensionCard}
               </h4>
-              <p className="text-xs text-[#B7BDD3] mt-1 leading-relaxed">
+              <p className="text-xs text-[#D7CBBB] mt-1 leading-relaxed">
                 Direct monthly cash deposit to bank or post office for senior & widowed women.
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#9B5DE5]/20 flex items-center justify-between text-xs font-semibold text-[#C9A7FF]">
+            <div className="mt-4 pt-3 border-t border-[#4A2E27] flex items-center justify-between text-xs font-semibold text-[#A5BCD6]">
               <span>View eligibility & documents</span>
-              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-amber-400" />
+              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#F5EFC6]" />
             </div>
           </div>
 
           {/* Card 4: Health */}
           <div
             onClick={() => onSelectService('health')}
-            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#141B3B] to-[#0E1430] border-2 border-[#9B5DE5]/30 hover:border-[#F3A6C8] hover:shadow-2xl hover:shadow-[#9B5DE5]/20 transition-all cursor-pointer flex flex-col justify-between"
+            className="group relative p-5 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] border-2 border-[#4A2E27] hover:border-[#F5EFC6]/50 hover:shadow-2xl hover:shadow-[#4D0E12]/30 transition-all cursor-pointer flex flex-col justify-between"
           >
             <div className="flex items-start justify-between gap-3 mb-4">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-[#45C27C]/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform shadow-md">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#4D8B6F]/30 to-[#231815] border border-[#4D8B6F]/40 flex items-center justify-center text-[#A2D4BE] group-hover:scale-110 transition-transform shadow-md">
                 <HeartPulse size={36} />
               </div>
               <SpeakerButton
@@ -752,20 +752,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             <div>
-              <span className="text-[11px] uppercase font-bold tracking-wider text-[#45C27C] block mb-0.5">
+              <span className="text-[11px] uppercase font-bold tracking-wider text-[#A2D4BE] block mb-0.5">
                 Ayushman Arogya
               </span>
-              <h4 className="text-xl font-extrabold text-white group-hover:text-emerald-400 transition-colors">
+              <h4 className="text-xl font-extrabold text-[#F5EFC6] group-hover:text-[#FFF8D4] transition-colors">
                 {t.healthCard}
               </h4>
-              <p className="text-xs text-[#B7BDD3] mt-1 leading-relaxed">
+              <p className="text-xs text-[#D7CBBB] mt-1 leading-relaxed">
                 Cashless hospitalisation coverage up to ₹5,00,000 for surgeries & family health.
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#9B5DE5]/20 flex items-center justify-between text-xs font-semibold text-[#C9A7FF]">
+            <div className="mt-4 pt-3 border-t border-[#4A2E27] flex items-center justify-between text-xs font-semibold text-[#A5BCD6]">
               <span>View eligibility & documents</span>
-              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#45C27C]" />
+              <ChevronRight size={18} className="group-hover:translate-x-1 transition-transform text-[#F5EFC6]" />
             </div>
           </div>
         </div>
@@ -777,16 +777,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <button
           type="button"
           onClick={onOpenPointAndAsk}
-          className="p-4 rounded-3xl bg-gradient-to-br from-[#9B5DE5]/25 to-[#F3A6C8]/15 hover:from-[#9B5DE5]/40 hover:to-[#F3A6C8]/30 border-2 border-[#9B5DE5]/40 hover:border-[#F3A6C8] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
+          className="p-4 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#A5BCD6] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
           aria-label="Point camera at any government paper"
           title="Point & Ask: Show AapThozhi a paper"
         >
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#9B5DE5]/40 to-[#F3A6C8]/30 border-2 border-[#F3A6C8]/50 flex items-center justify-center text-[#F3A6C8] group-hover:scale-110 transition-transform shadow-md">
+          <div className="w-14 h-14 rounded-2xl bg-[#231815] border-2 border-[#A5BCD6]/40 flex items-center justify-center text-[#A5BCD6] group-hover:scale-110 transition-transform shadow-md">
             <Camera size={30} className="stroke-[2.2]" />
           </div>
           <div>
-            <span className="text-xs font-extrabold text-white block">📷 Point & Ask</span>
-            <span className="text-[10px] text-[#B7BDD3] leading-tight block">Show any paper</span>
+            <span className="text-xs font-extrabold text-[#F5EFC6] block">📷 Point & Ask</span>
+            <span className="text-[10px] text-[#D7CBBB] leading-tight block">Show any paper</span>
           </div>
         </button>
 
@@ -794,16 +794,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <button
           type="button"
           onClick={onOpenTrustedHelper}
-          className="p-4 rounded-3xl bg-gradient-to-br from-[#45C27C]/25 to-emerald-500/15 hover:from-emerald-500/40 hover:to-[#45C27C]/30 border-2 border-[#45C27C]/40 hover:border-emerald-400 flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
+          className="p-4 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#4D8B6F] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
           aria-label="Ask a trusted ASHA or Sakhi helper"
           title="Trusted Helper: ASHA / Sakhi community"
         >
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#45C27C]/40 to-emerald-500/30 border-2 border-emerald-400/50 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform shadow-md">
+          <div className="w-14 h-14 rounded-2xl bg-[#231815] border-2 border-[#4D8B6F]/40 flex items-center justify-center text-[#A2D4BE] group-hover:scale-110 transition-transform shadow-md">
             <HeartHandshake size={30} className="stroke-[2.2]" />
           </div>
           <div>
-            <span className="text-xs font-extrabold text-white block">🤝 Helper</span>
-            <span className="text-[10px] text-[#B7BDD3] leading-tight block">ASHA / Sakhi</span>
+            <span className="text-xs font-extrabold text-[#F5EFC6] block">🤝 Helper</span>
+            <span className="text-[10px] text-[#D7CBBB] leading-tight block">ASHA / Sakhi</span>
           </div>
         </button>
 
@@ -811,16 +811,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <button
           type="button"
           onClick={onOpenSafetyCenter}
-          className="p-4 rounded-3xl bg-gradient-to-br from-[#EF6A7B]/25 to-rose-600/15 hover:from-[#EF6A7B]/40 hover:to-rose-600/30 border-2 border-[#EF6A7B]/40 hover:border-rose-400 flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
+          className="p-4 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#C94C56] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
           aria-label="Emergency 181 helpline and safety center"
           title="Safety 181: Emergency & Fraud protection"
         >
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#EF6A7B]/40 to-rose-600/30 border-2 border-rose-400/50 flex items-center justify-center text-[#EF6A7B] group-hover:scale-110 transition-transform shadow-md">
+          <div className="w-14 h-14 rounded-2xl bg-[#231815] border-2 border-[#C94C56]/40 flex items-center justify-center text-[#C94C56] group-hover:scale-110 transition-transform shadow-md">
             <Shield size={30} className="stroke-[2.2]" />
           </div>
           <div>
-            <span className="text-xs font-extrabold text-white block">🛡️ 181 Safety</span>
-            <span className="text-[10px] text-[#B7BDD3] leading-tight block">Zero-fraud</span>
+            <span className="text-xs font-extrabold text-[#F5EFC6] block">🛡️ 181 Safety</span>
+            <span className="text-[10px] text-[#D7CBBB] leading-tight block">Zero-fraud</span>
           </div>
         </button>
       </section>
