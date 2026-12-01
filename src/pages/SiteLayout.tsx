@@ -107,7 +107,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
               className={({ isActive }) => `site-mobile-link${isActive ? ' active' : ''}`}
               onClick={() => setMobileMenuOpen(false)}
             >
-              🗣️ 13 Supported Languages
+              🗣️ 14 Supported Languages
             </NavLink>
             <NavLink
               to="/schemes"
@@ -122,6 +122,13 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
               onClick={() => setMobileMenuOpen(false)}
             >
               🏛️ Offline Help Plan
+            </NavLink>
+            <NavLink
+              to="/analytics"
+              className={({ isActive }) => `site-mobile-link${isActive ? ' active' : ''}`}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              📊 Analytics Dashboard
             </NavLink>
             <NavLink
               to="/privacy-safety"

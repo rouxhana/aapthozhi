@@ -28,31 +28,31 @@ export const VoiceIndicatorBar: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-xl bg-gradient-to-r from-[#231815] via-[#36211C] to-[#231815] border-2 border-[#4A2E27] rounded-2xl shadow-2xl p-3.5 backdrop-blur-md text-[#F5EFC6] animate-in fade-in slide-in-from-bottom duration-200"
+      className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl bg-gradient-to-r from-[#231815] via-[#36211C] to-[#231815] border-2 border-[#4A2E27] rounded-2xl shadow-2xl p-2.5 sm:p-3.5 backdrop-blur-md text-[#F5EFC6] animate-in fade-in slide-in-from-bottom duration-200"
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-9 h-9 rounded-full bg-[#4D0E12] flex items-center justify-center text-[#F5EFC6] shrink-0 shadow-lg shadow-[#4D0E12]/50 border border-[#F5EFC6]/25 animate-pulse">
-            <Volume2 size={20} />
+      <div className="flex items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#4D0E12] flex items-center justify-center text-[#F5EFC6] shrink-0 shadow-lg shadow-[#4D0E12]/50 border border-[#F5EFC6]/25 animate-pulse">
+            <Volume2 size={18} />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#F5EFC6]">
+              <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#F5EFC6]">
                 Dekho. Suno. Karo.
               </span>
-              <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#4A2E27] text-[#A5BCD6] border border-[#4A2E27] font-medium">
-                {currentLangInfo ? `${currentLangInfo.nativeName} (${currentLangInfo.name})` : 'Audio'}
+              <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-[#4A2E27] text-[#A5BCD6] border border-[#4A2E27] font-medium truncate max-w-[140px] sm:max-w-none">
+                {currentLangInfo ? `${currentLangInfo.nativeName}` : 'Audio'}
               </span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#4D8B6F]/20 text-[#A2D4BE] font-bold border border-[#4D8B6F]/40">
+              <span className="hidden sm:inline-block text-[10px] px-2 py-0.5 rounded-full bg-[#4D8B6F]/20 text-[#A2D4BE] font-bold border border-[#4D8B6F]/40">
                 🎙 Neural Voice
               </span>
               {speechState.speechRate < 0.9 && (
                 <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#F5EFC6]/20 text-[#F5EFC6] border border-[#F5EFC6]/40 font-bold">
-                  🐢 0.75x Slow
+                  🐢 0.75x
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#D7CBBB] truncate mt-0.5 italic">
+            <p className="text-[11px] sm:text-xs text-[#D7CBBB] truncate mt-0.5 italic">
               "{speechState.currentText.slice(0, 75)}..."
             </p>
           </div>
@@ -60,7 +60,7 @@ export const VoiceIndicatorBar: React.FC = () => {
 
         {/* Animated sound wave bars */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="flex items-center gap-1 px-2 py-1 bg-[#17100E] rounded-lg border border-[#4A2E27]">
+          <div className="hidden sm:flex items-center gap-1 px-2 py-1 bg-[#17100E] rounded-lg border border-[#4A2E27]">
             <span className="w-1 bg-[#F5EFC6] rounded-full animate-wave-bar" style={{ height: '14px' }} />
             <span className="w-1 bg-[#4D0E12] rounded-full animate-wave-bar [animation-delay:0.15s]" style={{ height: '22px' }} />
             <span className="w-1 bg-[#A5BCD6] rounded-full animate-wave-bar [animation-delay:0.3s]" style={{ height: '28px' }} />

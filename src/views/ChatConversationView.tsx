@@ -372,49 +372,49 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
   const handleStopSpeaking = () => speechService.stop();
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4 flex flex-col gap-4">
+    <div className="max-w-3xl mx-auto w-full px-3 sm:px-6 py-3 sm:py-4 flex flex-col gap-3 sm:gap-4">
 
       {/* ── Top bar ── */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <button
           type="button"
           onClick={onBack}
-          className="px-3.5 py-2 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 hover:border-[#F5EFC6] text-xs text-[#F5EFC6] font-bold flex items-center gap-2 cursor-pointer transition-colors"
+          className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 hover:border-[#F5EFC6] text-xs text-[#F5EFC6] font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
           aria-label="Go back to Home"
           title="Back to Home"
         >
-          <ArrowLeft size={16} className="stroke-[2.5]" />
+          <ArrowLeft size={15} className="stroke-[2.5]" />
           <span>Back</span>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           {/* AI source badge */}
-          <div className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 border ${
+          <div className={`px-2 sm:px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 border ${
             geminiService.isAvailable()
               ? 'bg-[#4D0E12]/30 border-[#A5BCD6]/40 text-[#F5EFC6]'
               : 'bg-[#36211C] border-[#A5BCD6]/20 text-[#D7CBBB]'
           }`}>
             <Sparkles size={10} className="text-[#A5BCD6]" />
-            {geminiService.isAvailable() ? 'Gemini AI' : 'Offline Mode'}
+            {geminiService.isAvailable() ? 'Gemini AI' : 'Offline'}
           </div>
 
           {/* New Chat button */}
           <button
             type="button"
             onClick={handleNewChat}
-            className="px-3 py-1.5 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#F5EFC6] text-[11px] sm:text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
             title="Start a fresh chat"
             aria-label="Start a fresh chat"
           >
             <RotateCcw size={13} className="text-[#A5BCD6]" />
-            <span>New Chat</span>
+            <span>New</span>
           </button>
 
           {/* Explain slowly */}
           <button
             type="button"
             onClick={() => setIsSlowModalOpen(true)}
-            className="px-3.5 py-1.5 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#A5BCD6]/40 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#A5BCD6]/40 text-[#F5EFC6] text-[11px] sm:text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
             title="Explain step by step, slowly"
             aria-label="Explain slowly in simple steps"
           >
@@ -431,22 +431,22 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           return (
             <div
               key={msg.id}
-              className={`flex items-start gap-3 ${isUser ? 'flex-row-reverse' : ''} animate-in fade-in duration-300`}
+              className={`flex items-start gap-2 sm:gap-3 ${isUser ? 'flex-row-reverse' : ''} animate-in fade-in duration-300`}
             >
               {/* Avatar */}
               <div
-                className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 shadow-lg text-[#F5EFC6] ${
+                className={`w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 shadow-lg text-[#F5EFC6] ${
                   isUser
                     ? 'bg-[#4D0E12] border border-[#F5EFC6]/20'
                     : 'bg-gradient-to-br from-[#4D0E12] to-[#7A1921] border border-[#A5BCD6]/30'
                 }`}
               >
-                {isUser ? <User size={20} /> : <Bot size={22} />}
+                {isUser ? <User className="w-4 h-4 sm:w-5 sm:h-5" /> : <Bot className="w-4 h-4 sm:w-5 sm:h-5" />}
               </div>
 
               {/* Bubble */}
               <div
-                className={`max-w-xl p-4 sm:p-5 rounded-3xl border ${
+                className={`min-w-0 max-w-[84%] sm:max-w-xl p-3 sm:p-5 rounded-2xl sm:rounded-3xl border break-words ${
                   isUser
                     ? 'bg-[#4A2E27] border-[#A5BCD6]/40 text-[#F5EFC6] rounded-tr-none shadow-lg'
                     : 'bg-[#36211C] border-[#A5BCD6]/25 text-[#F5EFC6] rounded-tl-none shadow-xl'
@@ -608,7 +608,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
       {/* ── Main input bar: text + mic ── */}
       <form
         onSubmit={handleTextSubmit}
-        className="p-2.5 rounded-2xl bg-[#36211C] border-2 border-[#A5BCD6]/30 flex items-center gap-2 shadow-xl"
+        className="p-2 sm:p-2.5 rounded-2xl bg-[#36211C] border-2 border-[#A5BCD6]/30 flex items-center gap-1.5 sm:gap-2 shadow-xl"
         aria-label="Ask a question by text or voice"
       >
         {/* Mic button */}
@@ -616,7 +616,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           type="button"
           onClick={handleMicClick}
           disabled={isThinking}
-          className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer border-2 ${
+          className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer border-2 ${
             isListening
               ? 'bg-[#4D0E12] border-[#F5EFC6] text-[#F5EFC6] ring-4 ring-[#4D0E12]/40 animate-pulse'
               : 'bg-[#231815] border-[#A5BCD6]/40 text-[#A5BCD6] hover:text-[#F5EFC6] hover:bg-[#4A2E27]'
@@ -624,7 +624,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           aria-label={isListening ? 'Stop listening' : 'Start voice input'}
           title={isListening ? 'Tap to stop' : 'Tap and speak your question'}
         >
-          {isListening ? <MicOff size={22} className="stroke-[2.5]" /> : <Mic size={22} className="stroke-[2.5]" />}
+          {isListening ? <MicOff size={20} className="stroke-[2.5]" /> : <Mic size={20} className="stroke-[2.5]" />}
         </button>
 
         {/* Text input */}
@@ -639,7 +639,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
               : (INPUT_PLACEHOLDERS[currentLanguage] || INPUT_PLACEHOLDERS.en)
           }
           disabled={isThinking || isListening}
-          className="flex-1 bg-transparent text-[#F5EFC6] text-base sm:text-sm placeholder:text-[#D7CBBB]/60 focus:outline-none px-2"
+          className="flex-1 min-w-0 bg-transparent text-[#F5EFC6] text-base sm:text-sm placeholder:text-[#D7CBBB]/60 focus:outline-none px-1.5 sm:px-2"
           aria-label="Type your question"
           autoComplete="off"
         />
@@ -648,11 +648,11 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
         <button
           type="submit"
           disabled={!textInput.trim() || isThinking}
-          className="w-12 h-12 rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] flex items-center justify-center shrink-0 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#7A1921]"
+          className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] flex items-center justify-center shrink-0 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#7A1921]"
           aria-label="Send message"
           title="Send"
         >
-          {isThinking ? <Loader2 size={20} className="animate-spin" /> : <Send size={20} />}
+          {isThinking ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
         </button>
       </form>
 

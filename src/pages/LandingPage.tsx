@@ -9,13 +9,13 @@ import './site.css';
    ════════════════════════════════════ */
 
 const MicPulse: React.FC<{ onClick: () => void }> = ({ onClick }) => (
-  <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '2rem auto' }}>
+  <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', margin: '1.75rem auto 1.5rem', width: 176, height: 176 }}>
     <div style={{
-      position: 'absolute', width: 200, height: 200, borderRadius: '50%',
+      position: 'absolute', width: 168, height: 168, borderRadius: '50%',
       border: '2px solid rgba(165,188,214,0.3)', animation: 'ping 1.8s ease-out infinite',
     }} />
     <div style={{
-      position: 'absolute', width: 160, height: 160, borderRadius: '50%',
+      position: 'absolute', width: 140, height: 140, borderRadius: '50%',
       background: 'rgba(77,14,18,0.25)', animation: 'pulse 2s ease-in-out infinite',
     }} />
     <button
@@ -23,13 +23,13 @@ const MicPulse: React.FC<{ onClick: () => void }> = ({ onClick }) => (
       aria-label="Speak to AapThozhi — tap to open the voice assistant"
       title="Tap to speak your question"
       style={{
-        position: 'relative', width: 120, height: 120, borderRadius: '50%',
+        position: 'relative', width: 112, height: 112, borderRadius: '50%',
         background: 'linear-gradient(135deg, #4D0E12, #7A1921)',
         border: '3px solid rgba(245,239,198,0.35)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         cursor: 'pointer', color: '#F5EFC6',
         boxShadow: '0 12px 40px rgba(77,14,18,0.6)',
-        fontSize: '3rem', transition: 'transform 0.22s',
+        fontSize: '2.75rem', transition: 'transform 0.22s',
       }}
       onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.08)')}
       onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')}
@@ -37,7 +37,7 @@ const MicPulse: React.FC<{ onClick: () => void }> = ({ onClick }) => (
       🎙️
     </button>
     <style>{`
-      @keyframes ping { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.5);opacity:0} }
+      @keyframes ping { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.38);opacity:0} }
       @keyframes pulse { 0%,100%{opacity:0.6} 50%{opacity:1} }
     `}</style>
   </div>
@@ -66,7 +66,7 @@ export const LandingPage: React.FC = () => {
       description="AapThozhi is a voice-first, multilingual guide helping Indian women access government welfare schemes, scholarships, and healthcare in their own spoken language — no forms, no reading required."
     >
       {/* ── HERO ── */}
-      <section style={{ padding: '4rem 1.25rem 2rem', textAlign: 'center', background: 'radial-gradient(ellipse at top, rgba(77, 14, 18, 0.25) 0%, transparent 65%)' }} aria-labelledby="hero-title">
+      <section style={{ padding: '2.5rem 1rem 2rem', textAlign: 'center', overflow: 'hidden', background: 'radial-gradient(ellipse at top, rgba(77, 14, 18, 0.25) 0%, transparent 65%)' }} aria-labelledby="hero-title">
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
           <div className="hero-badge" aria-label="Voice-first, icon-first interface">
             🎙️ Voice-first · Icon-first · 14 Indian Languages
@@ -81,29 +81,30 @@ export const LandingPage: React.FC = () => {
             <br /><strong style={{ color: '#F5EFC6' }}>No forms first. No language menu first.</strong>
           </p>
 
-          {/* PRIMARY CTA above the fold */}
-          <Link to="/app" className="cta-primary" id="hero-speak-cta" aria-label="Open AapThozhi and speak your question">
-            🎙️ Speak to AapThozhi
-          </Link>
-          {'  '}
-          <Link to="/how-it-works" className="cta-secondary" style={{ marginLeft: '0.75rem' }} aria-label="See how AapThozhi works in three steps">
-            ▶ See how it works
-          </Link>
+          {/* PRIMARY CTA above the fold — responsive flex-wrap container */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', maxWidth: 520, margin: '0 auto' }}>
+            <Link to="/app" className="cta-primary" id="hero-speak-cta" aria-label="Open AapThozhi and speak your question">
+              🎙️ Speak to AapThozhi
+            </Link>
+            <Link to="/how-it-works" className="cta-secondary" aria-label="See how AapThozhi works in three steps">
+              ▶ See how it works
+            </Link>
+          </div>
 
           {/* Large pulsing mic demo */}
           <MicPulse onClick={() => window.location.href = '#/app'} />
 
-          <p style={{ fontSize: '0.875rem', color: '#D7CBBB', marginTop: '-0.5rem', fontWeight: 600 }}>
+          <p style={{ fontSize: '0.875rem', color: '#D7CBBB', marginTop: '-0.25rem', fontWeight: 600 }}>
             🎙️ <strong>Step 1:</strong> Tap the mic above to speak, or tap your language below to begin immediately:
           </p>
 
           {/* Quick-start 14 Language Cards with Icons right on Landing Page */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-            gap: '0.625rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(100px, 1fr))',
+            gap: '0.5rem',
             maxWidth: 720,
-            margin: '1.25rem auto 0',
+            margin: '1.125rem auto 0',
             textAlign: 'center',
           }}>
             {[

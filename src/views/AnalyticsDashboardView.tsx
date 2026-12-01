@@ -138,7 +138,7 @@ export const AnalyticsDashboardView: React.FC<AnalyticsDashboardViewProps> = ({
               <BarChart3 size={22} />
             </div>
             <div>
-              <h1 className="text-xl sm:text-2xl font-serif font-black text-[#F5EFC6] m-0 tracking-tight flex items-center gap-2">
+              <h1 className="text-lg sm:text-2xl font-serif font-black text-[#F5EFC6] m-0 tracking-tight flex flex-wrap items-center gap-2">
                 AapThozhi Analytics & Funnel Drop-off Engine
                 <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#A5BCD6]/20 text-[#A5BCD6] border border-[#A5BCD6]/40">
                   Live v2.0

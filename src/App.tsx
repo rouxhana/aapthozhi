@@ -248,7 +248,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#231815] text-[#F5EFC6] flex flex-col font-sans selection:bg-[#4D0E12] selection:text-[#F5EFC6]">
+    <div className="min-h-[100dvh] bg-[#231815] text-[#F5EFC6] flex flex-col font-sans selection:bg-[#4D0E12] selection:text-[#F5EFC6] overflow-x-clip">
       {/* App Header (shown on main dashboard and inner pages) */}
       {!isSetupScreen && (
         <Header
@@ -264,8 +264,8 @@ export const App: React.FC = () => {
         />
       )}
 
-      {/* Screen Views — pb-24 clears the fixed BottomNavBar */}
-      <div className="flex-1 flex flex-col pb-24">
+      {/* Screen Views — pb-28 clears the fixed BottomNavBar + safe area */}
+      <div className={`flex-1 flex flex-col ${isSetupScreen ? 'pb-6' : 'pb-28'}`}>
         {currentScreen === 'detective' && (
           <LanguageDetectiveView
             onConfirmLanguage={handleConfirmLanguage}

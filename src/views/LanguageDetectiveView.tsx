@@ -244,46 +244,47 @@ export const LanguageDetectiveView: React.FC<LanguageDetectiveViewProps> = ({
   const lowConfidenceTop3: LanguageCode[] = lowConfidenceCandidates;
 
   return (
-    <div className="min-h-screen bg-[#231815] text-[#F5EFC6] flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden">
+    <div className="min-h-[100dvh] bg-[#231815] text-[#F5EFC6] flex flex-col justify-between p-3 sm:p-6 relative overflow-hidden">
       {/* Background glowing ambient orbs */}
       <div className="absolute top-1/4 -left-20 w-80 h-80 bg-[#4D0E12]/20 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-[#4A2E27]/25 rounded-full blur-[100px] pointer-events-none" />
 
       {/* Top Bar with Logo and Tagline */}
-      <header className="max-w-4xl mx-auto w-full flex items-center justify-between pt-2">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#4D0E12] border border-[#F5EFC6]/30 p-0.5 shadow-xl shadow-[#4D0E12]/30 flex items-center justify-center">
+      <header className="max-w-4xl mx-auto w-full flex items-center justify-between gap-2 pt-1 sm:pt-2">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#4D0E12] border border-[#F5EFC6]/30 p-0.5 shadow-xl shadow-[#4D0E12]/30 flex items-center justify-center shrink-0">
             <img src="./logo.svg" alt="AapThozhi" className="w-full h-full object-contain" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl sm:text-2xl font-serif font-extrabold tracking-tight m-0 bg-gradient-to-r from-[#F5EFC6] via-[#D7CBBB] to-[#A5BCD6] bg-clip-text text-transparent">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <h1 className="text-lg sm:text-2xl font-serif font-extrabold tracking-tight m-0 bg-gradient-to-r from-[#F5EFC6] via-[#D7CBBB] to-[#A5BCD6] bg-clip-text text-transparent">
                 AapThozhi
               </h1>
-              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#4D0E12]/60 text-[#F5EFC6] border border-[#F5EFC6]/30 flex items-center gap-1 shadow-sm">
+              <span className="hidden sm:inline-flex text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#4D0E12]/60 text-[#F5EFC6] border border-[#F5EFC6]/30 items-center gap-1 shadow-sm">
                 <Radio size={10} className="text-[#A5BCD6] animate-pulse" /> Language Detective
               </span>
             </div>
-            <p className="text-xs text-[#D7CBBB] m-0 font-medium">
-              Aapki Bhasha. Aapka Haq. • Neural Multilingual Engine
+            <p className="text-[11px] sm:text-xs text-[#D7CBBB] m-0 font-medium truncate">
+              Aapki Bhasha. Aapka Haq.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <SpeakerButton
             textToSpeak={welcomeText}
             langCode="en"
-            size="md"
+            size="sm"
             ariaLabel="Hear welcome instructions"
           />
           <button
             type="button"
             onClick={onOpenLanguageList}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-xs text-[#F5EFC6] font-medium transition-colors cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[11px] sm:text-xs text-[#F5EFC6] font-medium transition-colors cursor-pointer shadow-sm whitespace-nowrap"
           >
             <Globe size={15} className="text-[#A5BCD6]" />
-            <span>All 14 Languages</span>
+            <span className="sm:hidden">14 Langs</span>
+            <span className="hidden sm:inline">All 14 Languages</span>
           </button>
         </div>
       </header>
@@ -642,15 +643,15 @@ export const LanguageDetectiveView: React.FC<LanguageDetectiveViewProps> = ({
       <footer className="max-w-4xl mx-auto w-full pt-4 pb-2 border-t border-[#A5BCD6]/20">
         <div className="bg-[#281713] border border-[#A5BCD6]/30 rounded-2xl p-3">
           <div
-            className="flex items-center justify-between cursor-pointer select-none"
+            className="flex items-center justify-between gap-2 cursor-pointer select-none"
             onClick={() => setShowDemoSelector(!showDemoSelector)}
           >
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#F5EFC6]">
-              <Sparkles size={14} className="text-[#A5BCD6]" />
-              <span>Neural Voice & Demo Language Classifier (Instant Audio Samples)</span>
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#F5EFC6] min-w-0">
+              <Sparkles size={14} className="text-[#A5BCD6] shrink-0" />
+              <span className="truncate">Demo Language Samples</span>
             </div>
-            <div className="flex items-center gap-2 text-xs text-[#D7CBBB]">
-              <span>Test live crystal-clear pronunciation</span>
+            <div className="flex items-center gap-1.5 text-xs text-[#D7CBBB] shrink-0">
+              <span className="hidden sm:inline">Test live crystal-clear pronunciation</span>
               {showDemoSelector ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </div>
           </div>
@@ -681,7 +682,7 @@ export const LanguageDetectiveView: React.FC<LanguageDetectiveViewProps> = ({
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-[#A5BCD6]/15 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#A5BCD6]/15 text-xs">
                 <span className="text-[#D7CBBB]">
                   Voice engine: <strong>Google Neural Multilingual Audio (High Definition)</strong>
                 </span>

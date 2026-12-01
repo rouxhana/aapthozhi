@@ -249,9 +249,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+    <div className="max-w-4xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-8 space-y-6 sm:space-y-8 overflow-x-clip">
       {/* Hero Greeting Section */}
-      <section className="text-center relative">
+      <section className="text-center relative overflow-hidden pt-1">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#36211C] border border-[#4A2E27] text-[#A5BCD6] text-xs font-semibold mb-3 shadow-md">
           <Sparkles size={14} className="text-[#F5EFC6]" />
           <span>Dekho, Suno, Karo • See it. Hear it. Do it.</span>
@@ -322,7 +322,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* DYNAMIC SCHEMES DATABASE SEARCH & MATCH RESULTS */}
-      <section className="space-y-5 bg-[#231815] p-5 sm:p-7 rounded-3xl border-2 border-[#4A2E27] shadow-2xl">
+      <section className="space-y-4 sm:space-y-5 bg-[#231815] p-3.5 sm:p-7 rounded-2xl sm:rounded-3xl border-2 border-[#4A2E27] shadow-2xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#36211C] text-[#A5BCD6] border border-[#4A2E27] text-xs font-bold mb-1.5">
@@ -352,20 +352,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
           }}
           className="relative flex items-center"
         >
-          <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#F5EFC6]" />
+          <Search size={18} className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-[#F5EFC6] pointer-events-none" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Ask anything or search schemes in any language (Tamil, Hindi, Telugu, Bengali, English...)"
-            className="w-full pl-11 pr-44 py-3.5 rounded-2xl bg-[#2D1A16] border-2 border-[#4A2E27] focus:border-[#F5EFC6] focus:outline-none text-[#F5EFC6] placeholder-[#8C7B6D] text-base sm:text-sm font-medium transition-all shadow-inner"
+            placeholder="Ask anything or search schemes..."
+            className={`w-full pl-10 sm:pl-11 ${
+              searchInput.trim() ? 'pr-36 sm:pr-44' : 'pr-14 sm:pr-16'
+            } py-3 sm:py-3.5 rounded-2xl bg-[#2D1A16] border-2 border-[#4A2E27] focus:border-[#F5EFC6] focus:outline-none text-[#F5EFC6] placeholder-[#8C7B6D] text-base sm:text-sm font-medium transition-all shadow-inner`}
           />
-          <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 sm:gap-1.5">
             {searchInput.trim() && (
               <>
                 <button
                   type="submit"
-                  className="text-xs font-bold px-3 py-1.5 min-h-[40px] rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] text-[#F5EFC6] hover:brightness-110 border border-[#F5EFC6]/30 transition-all cursor-pointer flex items-center gap-1 shadow-md"
+                  className="text-[11px] sm:text-xs font-bold px-2.5 sm:px-3 py-1.5 min-h-[38px] sm:min-h-[40px] rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] text-[#F5EFC6] hover:brightness-110 border border-[#F5EFC6]/30 transition-all cursor-pointer flex items-center gap-1 shadow-md whitespace-nowrap"
                   aria-label="Ask AapThozhi AI"
                   title="Get full AI answer in your language"
                 >
@@ -375,7 +377,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setSearchInput('')}
-                  className="text-xs font-bold px-2.5 py-1.5 min-h-[40px] rounded-xl bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border border-[#4A2E27] transition-colors cursor-pointer flex items-center"
+                  className="text-xs font-bold px-2 sm:px-2.5 py-1.5 min-h-[38px] sm:min-h-[40px] rounded-xl bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border border-[#4A2E27] transition-colors cursor-pointer flex items-center"
                   aria-label="Clear search"
                   title="Clear search"
                 >
@@ -788,21 +790,21 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* Feature Shortcuts: Point & Ask, Trusted Helper, Safety Center */}
-      <section className="grid grid-cols-3 gap-3">
+      <section className="grid grid-cols-3 gap-2 sm:gap-3">
         {/* Point & Ask */}
         <button
           type="button"
           onClick={onOpenPointAndAsk}
-          className="p-4 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#A5BCD6] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
+          className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#A5BCD6] flex flex-col items-center gap-1.5 sm:gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
           aria-label="Point camera at any government paper"
           title="Point & Ask: Show AapThozhi a paper"
         >
-          <div className="w-14 h-14 rounded-2xl bg-[#231815] border-2 border-[#A5BCD6]/40 flex items-center justify-center text-[#A5BCD6] group-hover:scale-110 transition-transform shadow-md">
-            <Camera size={30} className="stroke-[2.2]" />
+          <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#231815] border-2 border-[#A5BCD6]/40 flex items-center justify-center text-[#A5BCD6] group-hover:scale-110 transition-transform shadow-md">
+            <Camera className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
           </div>
           <div>
-            <span className="text-xs font-extrabold text-[#F5EFC6] block">📷 Point & Ask</span>
-            <span className="text-[10px] text-[#D7CBBB] leading-tight block">Show any paper</span>
+            <span className="text-[11px] sm:text-xs font-extrabold text-[#F5EFC6] block">Point & Ask</span>
+            <span className="text-[10px] text-[#D7CBBB] leading-tight block">Show paper</span>
           </div>
         </button>
 
@@ -810,15 +812,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <button
           type="button"
           onClick={onOpenTrustedHelper}
-          className="p-4 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#4D8B6F] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
+          className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#4D8B6F] flex flex-col items-center gap-1.5 sm:gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
           aria-label="Ask a trusted ASHA or Sakhi helper"
           title="Trusted Helper: ASHA / Sakhi community"
         >
-          <div className="w-14 h-14 rounded-2xl bg-[#231815] border-2 border-[#4D8B6F]/40 flex items-center justify-center text-[#A2D4BE] group-hover:scale-110 transition-transform shadow-md">
-            <HeartHandshake size={30} className="stroke-[2.2]" />
+          <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#231815] border-2 border-[#4D8B6F]/40 flex items-center justify-center text-[#A2D4BE] group-hover:scale-110 transition-transform shadow-md">
+            <HeartHandshake className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
           </div>
           <div>
-            <span className="text-xs font-extrabold text-[#F5EFC6] block">🤝 Helper</span>
+            <span className="text-[11px] sm:text-xs font-extrabold text-[#F5EFC6] block">Helper</span>
             <span className="text-[10px] text-[#D7CBBB] leading-tight block">ASHA / Sakhi</span>
           </div>
         </button>
@@ -827,15 +829,15 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <button
           type="button"
           onClick={onOpenSafetyCenter}
-          className="p-4 rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#C94C56] flex flex-col items-center gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
+          className="p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#36211C] to-[#231815] hover:from-[#4A2E27] hover:to-[#36211C] border-2 border-[#4A2E27] hover:border-[#C94C56] flex flex-col items-center gap-1.5 sm:gap-2.5 text-center transition-all group cursor-pointer shadow-lg hover:shadow-xl"
           aria-label="Emergency 181 helpline and safety center"
           title="Safety 181: Emergency & Fraud protection"
         >
-          <div className="w-14 h-14 rounded-2xl bg-[#231815] border-2 border-[#C94C56]/40 flex items-center justify-center text-[#C94C56] group-hover:scale-110 transition-transform shadow-md">
-            <Shield size={30} className="stroke-[2.2]" />
+          <div className="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#231815] border-2 border-[#C94C56]/40 flex items-center justify-center text-[#C94C56] group-hover:scale-110 transition-transform shadow-md">
+            <Shield className="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.2]" />
           </div>
           <div>
-            <span className="text-xs font-extrabold text-[#F5EFC6] block">🛡️ 181 Safety</span>
+            <span className="text-[11px] sm:text-xs font-extrabold text-[#F5EFC6] block">181 Safety</span>
             <span className="text-[10px] text-[#D7CBBB] leading-tight block">Zero-fraud</span>
           </div>
         </button>

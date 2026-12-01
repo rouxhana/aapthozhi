@@ -44,18 +44,19 @@ export const CookieConsent: React.FC = () => {
         left: 0,
         right: 0,
         zIndex: 9000,
-        padding: '1rem 1.25rem',
+        padding: '0.75rem 1rem',
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
         background: 'rgba(35, 24, 21, 0.98)',
         backdropFilter: 'blur(20px)',
         borderTop: '2px solid rgba(165, 188, 214, 0.3)',
         display: 'flex',
         alignItems: 'center',
         flexWrap: 'wrap',
-        gap: '0.875rem',
+        gap: '0.625rem',
       }}
     >
-      <span style={{ fontSize: '1.5rem' }} aria-hidden="true">🍪</span>
-      <p style={{ flex: 1, minWidth: 220, fontSize: '0.875rem', color: '#D7CBBB', margin: 0, lineHeight: 1.6 }}>
+      <span style={{ fontSize: '1.25rem' }} aria-hidden="true">🍪</span>
+      <p style={{ flex: '1 1 200px', fontSize: '0.8125rem', color: '#D7CBBB', margin: 0, lineHeight: 1.5 }}>
         AapThozhi uses <strong style={{ color: '#F5EFC6' }}>privacy-safe analytics</strong> (anonymised IPs, no ad tracking) to improve the service. View our{' '}
         <Link to="/privacy-policy" style={{ color: '#A5BCD6', textDecoration: 'underline' }}>Privacy Policy</Link>.
       </p>

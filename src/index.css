@@ -48,14 +48,24 @@
   --theme-accent-yellow: #F5EFC6;
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   padding: 0;
   background-color: #231815;
   color: #F5EFC6;
   min-height: 100vh;
-  overflow-x: hidden;
-  selection-background-color: #4D0E12;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, svg {
+  max-width: 100%;
 }
 
 ::selection {
