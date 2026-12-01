@@ -46,7 +46,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
       <nav className="site-nav" aria-label="Primary navigation">
         <div className="site-nav-inner">
           <Link to="/" className="site-logo" aria-label="AapThozhi Home" onClick={() => setMobileMenuOpen(false)}>
-            <img src="/logo.svg" alt="AapThozhi logo" />
+            <img src="./logo.svg" alt="AapThozhi logo" />
             <span>AapThozhi</span>
           </Link>
 
@@ -166,7 +166,7 @@ export const SiteLayout: React.FC<SiteLayoutProps> = ({
           <div className="footer-grid">
             <div>
               <div className="site-logo" style={{ marginBottom: '0.75rem' }}>
-                <img src="/logo.svg" alt="AapThozhi logo" />
+                <img src="./logo.svg" alt="AapThozhi logo" />
                 <strong>AapThozhi</strong>
               </div>
               <p style={{ fontSize: '0.8125rem', color: '#D7CBBB', lineHeight: 1.6 }}>

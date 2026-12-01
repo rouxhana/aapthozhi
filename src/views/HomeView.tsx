@@ -6,7 +6,6 @@ import {
   ChevronRight,
   ExternalLink,
   FileText,
-  Flame,
   GraduationCap,
   HeartHandshake,
   HeartPulse,
@@ -16,26 +15,24 @@ import {
   Mic,
   MicOff,
   PersonStanding,
-  PiggyBank,
   RotateCcw,
-  Scissors,
   Search,
   Shield,
   Sparkles,
-  Users,
-  Volume2,
 } from 'lucide-react';
 import { LanguageCode } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { SpeakerButton } from '../components/SpeakerButton';
 import { speechService } from '../services/speechService';
 import { voiceDetectionService } from '../services/voiceDetectionService';
-import { SCHEMES_DATABASE, SchemeDatabaseRecord } from '../data/schemesDatabase';
+import { MULTILINGUAL_SEARCH_MAP, matchesMultilingualSynonym } from '../services/schemeSearchService';
+import { SCHEMES_DATABASE } from '../data/schemesDatabase';
 import { WhatToSayModal } from '../components/WhatToSayModal';
 import { ExternalLinkModal } from '../components/ExternalLinkModal';
 
 export interface SchemeItem {
   id: number | string;
+  slug_id?: string;
   scheme_name: string;
   category: string;
   who_is_it_for: string;
@@ -95,7 +92,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   useEffect(() => {
     setIsLoading(true);
 
-    fetch('/all_schemes.json')
+    fetch('./all_schemes.json')
       .then((res) => {
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);
@@ -108,9 +105,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
         }
       })
       .catch((err) => {
-        console.warn('Direct /all_schemes.json fetch failed, trying relative path:', err);
-        // Fallback for subpaths or local bundled database
-        return fetch('./all_schemes.json')
+        console.warn('Relative ./all_schemes.json fetch failed, trying root path:', err);
+        return fetch('/all_schemes.json')
           .then((res) => {
             if (!res.ok) throw new Error(`Relative fetch failed: ${res.status}`);
             return res.json();
@@ -150,30 +146,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
       return result.slice(0, 10);
     }
 
-    const rawTokens = query.split(/\s+/).filter(Boolean);
+    const rawTokens = query
+      .replace(/[?,!.;:()"'“”‘’।؟،]/g, ' ')
+      .split(/\s+/)
+      .filter((t) => t.length >= 2);
 
-    // Multilingual synonym mappings for voice recognition and vernacular queries
-    const synonymMap: Record<string, string[]> = {
-      gas: ['gas', 'cylinder', 'stove', 'chulha', 'ujjwala', 'lpg', 'cooking', 'kitchen', 'गैस', 'चूल्हा', 'గ్యాస్', 'అடுப்பு', 'அடுப்பு', 'ಸಿಲಿಂಡರ್'],
-      sewing: ['sewing', 'machine', 'stitching', 'tailor', 'silai', 'सिलाई', 'कुట్టు', 'தையல்', 'ಹೊಲಿಗೆ', 'शिलाई'],
-      education: ['education', 'scholarship', 'school', 'college', 'student', 'study', 'books', 'fees', 'pragati', 'balika', 'shiksha', 'padhai', 'beti', 'చదువు', 'கல்வி', 'ಶಿಕ್ಷಣ', 'शिक्षण', '50000', '50k'],
-      maternity: ['pregnant', 'baby', 'mother', 'health', 'hospital', 'delivery', 'maternity', 'poshan', 'nutrition', 'garbhavati', 'गर्भावस्था', 'தாய்', 'ತಾಯಿ', 'आई', '5000'],
-      savings: ['savings', 'bank', 'marriage', 'money', 'child', 'sukanya', 'ssy', 'account', 'interest', 'बचत', 'खाता', 'పొదుపు', 'சேமிப்பு', 'ಉಳಿತಾಯ'],
-      pension: ['pension', 'elderly', 'senior', 'old age', 'widow', 'retirement', 'पेंशन', 'वृद्धावस्था', 'పింఛను', 'ஓய்வூதியம்', 'ಪಿಂಚಣಿ'],
-      health: ['health', 'medical', 'hospital', 'treatment', 'ayushman', 'card', 'arogya', 'swasthya', 'दवा', 'వైద్యం', 'மருத்துவம்', 'ಆರೋಗ್ಯ'],
-    };
-
-    const expandedTokens = new Set<string>(rawTokens);
-    for (const token of rawTokens) {
-      for (const [key, syns] of Object.entries(synonymMap)) {
-        if (syns.some((syn) => syn.includes(token) || token.includes(syn))) {
-          expandedTokens.add(key);
-          syns.forEach((s) => expandedTokens.add(s));
-        }
+    // Multilingual synonym expansion across ALL 14 Indian languages (safe matching, zero false positives)
+    const matchedConcepts = new Set<string>();
+    for (const [conceptKey, syns] of Object.entries(MULTILINGUAL_SEARCH_MAP)) {
+      if (syns.some((syn) => matchesMultilingualSynonym(query, rawTokens, syn))) {
+        matchedConcepts.add(conceptKey);
       }
     }
 
-    const tokens = Array.from(expandedTokens);
+    const searchTerms = Array.from(new Set([...rawTokens.filter((t) => t.length >= 3 || !/^[a-z0-9]+$/.test(t)), ...matchedConcepts]));
 
     return result
       .filter((s) => {
@@ -185,8 +171,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         const cat = (s.category || '').toLowerCase();
         const kw = (s.keywords || []).map((k) => k.toLowerCase()).join(' ');
 
-        // Check if any query token matches any field
-        return tokens.some(
+        return searchTerms.some(
           (t) =>
             name.includes(t) ||
             benefit.includes(t) ||
@@ -211,7 +196,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
     }
 
     setIsMicActive(true);
-    speechService.speak(t.listening, currentLanguage, 1.0);
+    speechService.stop(); // Stop any audio so microphone hears ONLY the user's voice
 
     let captured = false;
 
@@ -357,27 +342,46 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </span>
         </div>
 
-        {/* Text Filtering Search Input */}
-        <div className="relative flex items-center">
+        {/* Text Filtering & Ask AI Search Input */}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (searchInput.trim()) {
+              onVoiceSearchQuery(searchInput.trim());
+            }
+          }}
+          className="relative flex items-center"
+        >
           <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-[#F5EFC6]" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Type your request: e.g. gas, sewing machine, college fees, pregnancy, savings, pension..."
-            className="w-full pl-11 pr-28 py-3.5 rounded-2xl bg-[#2D1A16] border-2 border-[#4A2E27] focus:border-[#F5EFC6] focus:outline-none text-[#F5EFC6] placeholder-[#8C7B6D] text-base sm:text-sm font-medium transition-all shadow-inner"
+            placeholder="Ask anything or search schemes in any language (Tamil, Hindi, Telugu, Bengali, English...)"
+            className="w-full pl-11 pr-44 py-3.5 rounded-2xl bg-[#2D1A16] border-2 border-[#4A2E27] focus:border-[#F5EFC6] focus:outline-none text-[#F5EFC6] placeholder-[#8C7B6D] text-base sm:text-sm font-medium transition-all shadow-inner"
           />
           <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-            {searchInput && (
-              <button
-                type="button"
-                onClick={() => setSearchInput('')}
-                className="text-xs font-bold px-3 py-1.5 min-h-[40px] rounded-xl bg-[#4D0E12]/50 text-[#F5EFC6] hover:bg-[#7A1921] border border-[#7A1921] transition-colors cursor-pointer flex items-center gap-1"
-                aria-label="Clear search"
-                title="Clear search"
-              >
-                ✕ Clear
-              </button>
+            {searchInput.trim() && (
+              <>
+                <button
+                  type="submit"
+                  className="text-xs font-bold px-3 py-1.5 min-h-[40px] rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] text-[#F5EFC6] hover:brightness-110 border border-[#F5EFC6]/30 transition-all cursor-pointer flex items-center gap-1 shadow-md"
+                  aria-label="Ask AapThozhi AI"
+                  title="Get full AI answer in your language"
+                >
+                  <Sparkles size={13} className="text-[#A5BCD6]" />
+                  <span>Ask AI</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSearchInput('')}
+                  className="text-xs font-bold px-2.5 py-1.5 min-h-[40px] rounded-xl bg-[#36211C] text-[#D7CBBB] hover:text-[#F5EFC6] border border-[#4A2E27] transition-colors cursor-pointer flex items-center"
+                  aria-label="Clear search"
+                  title="Clear search"
+                >
+                  ✕
+                </button>
+              </>
             )}
             <button
               type="button"
@@ -393,7 +397,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               {isMicActive ? <MicOff size={20} className="stroke-[2.5]" /> : <Mic size={20} className="stroke-[2.5]" />}
             </button>
           </div>
-        </div>
+        </form>
 
         {/* Live Microphone State Banner */}
         {isMicActive && (
@@ -472,17 +476,29 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <p className="text-xs text-[#D7CBBB] max-w-md mx-auto m-0">
               Try typing keywords like <strong>gas</strong>, <strong>sewing machine</strong>, <strong>daughter</strong>, <strong>college</strong>, or tap the button below to view all schemes.
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchInput('');
-                setSelectedCategoryFilter('All');
-              }}
-              className="px-4 py-2 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#F5EFC6]/30 text-[#F5EFC6] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
-            >
-              <RotateCcw size={14} />
-              <span>Show All Schemes</span>
-            </button>
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              {searchInput.trim() && (
+                <button
+                  type="button"
+                  onClick={() => onVoiceSearchQuery(searchInput.trim())}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] hover:brightness-110 border border-[#F5EFC6]/40 text-[#F5EFC6] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
+                >
+                  <Sparkles size={14} className="text-[#A5BCD6]" />
+                  <span>Ask AapThozhi AI Instead</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput('');
+                  setSelectedCategoryFilter('All');
+                }}
+                className="px-4 py-2 rounded-xl bg-[#231815] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#F5EFC6] text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-md"
+              >
+                <RotateCcw size={14} />
+                <span>Show All Schemes</span>
+              </button>
+            </div>
           </div>
         )}
 
@@ -598,7 +614,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       type="button"
                       onClick={() => {
                         if (onSelectSchemeId) {
-                          onSelectSchemeId(String(scheme.id));
+                          onSelectSchemeId(scheme.slug_id || String(scheme.id));
                         } else {
                           onSelectService('education');
                         }

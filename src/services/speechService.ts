@@ -60,26 +60,35 @@ class SpeechService {
     text: string,
     langCode: LanguageCode = 'ta',
     speed: number = 1.0,
-    onFinish?: () => void
+    onFinish?: () => void,
+    customSpeechLang?: string
   ): void {
     // Increment session ID to discard any in-flight callbacks from previous utterances
     const mySessionId = ++this.sessionId;
 
     this.stopInternal(false);
 
-    if (!text || text.trim() === '') {
+    // Strip markdown formatting, bullet symbols, asterisks, and URLs for clean human speech
+    const cleanText = (text || '')
+      .replace(/[*#_`~]/g, '')
+      .replace(/^[-•]\s+/gm, '')
+      .replace(/https?:\/\/\S+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (!cleanText) {
       if (onFinish) onFinish();
       return;
     }
 
-    this.currentText = text;
+    this.currentText = cleanText;
     this.currentSpeed = speed;
     this.currentLang = langCode;
     this.isCurrentlySpeaking = true;
     this.currentEngine = 'neural-tts';
     this.notify();
 
-    // Map language code to Google TTS language code
+    // Map language code to Google TTS language code (supports all 14 built-in + any custom world language!)
     const ttsLangMap: Record<LanguageCode, string> = {
       ta: 'ta',
       hi: 'hi',
@@ -90,19 +99,21 @@ class SpeechService {
       gu: 'gu',
       ml: 'ml',
       pa: 'pa',
-      od: 'hi', // Odia falls back to clear Hindi/English neural
-      as: 'bn', // Assamese falls back to Bengali neural for phonetics
+      od: 'or', // Standard ISO 639-1 for Odia (falls back to browser or-IN if needed)
+      as: 'as', // Standard ISO 639-1 for Assamese (falls back to bn / browser as-IN if needed)
       ur: 'ur',
       hinglish: 'hi',
       en: 'en',
     };
 
-    const targetLang = ttsLangMap[langCode] || 'en';
+    const customPrefix = customSpeechLang ? customSpeechLang.split('-')[0].toLowerCase() : '';
+    const targetLang = customPrefix || ttsLangMap[langCode] || 'en';
+    const fallbackLocale = customSpeechLang || langCode;
 
     // Break text into natural audio chunks (under 90 chars for smooth streaming)
-    const chunks = this.splitIntoAudioChunks(text, 90);
+    const chunks = this.splitIntoAudioChunks(cleanText, 90);
 
-    this.playAudioChunksSequentially(chunks, targetLang, speed, 0, mySessionId, () => {
+    this.playAudioChunksSequentially(chunks, targetLang, fallbackLocale, speed, 0, mySessionId, () => {
       if (this.sessionId !== mySessionId) return;
       this.isCurrentlySpeaking = false;
       this.notify();
@@ -144,6 +155,7 @@ class SpeechService {
   private playAudioChunksSequentially(
     chunks: string[],
     lang: string,
+    fallbackLocale: string,
     speed: number,
     index: number,
     mySessionId: number,
@@ -160,21 +172,22 @@ class SpeechService {
 
     const chunk = chunks[index];
     const encoded = encodeURIComponent(chunk);
-    // Use tw-ob as primary and gtx as secondary
+    // Use tw-ob as primary; for Assamese/Odia if primary fails, secondary tries bn/hi phonetic neural or gtx
+    const secondaryLang = lang === 'as' ? 'bn' : lang === 'or' ? 'hi' : lang;
     const primaryUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${lang}&q=${encoded}`;
-    const secondaryUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${lang}&q=${encoded}`;
+    const secondaryUrl = `https://translate.googleapis.com/translate_tts?client=gtx&ie=UTF-8&tl=${secondaryLang}&q=${encoded}`;
 
     let isHandled = false;
 
     const proceedNext = () => {
       if (this.sessionId !== mySessionId) return;
-      this.playAudioChunksSequentially(chunks, lang, speed, index + 1, mySessionId, onComplete);
+      this.playAudioChunksSequentially(chunks, lang, fallbackLocale, speed, index + 1, mySessionId, onComplete);
     };
 
     const tryFallback = () => {
       if (isHandled || this.sessionId !== mySessionId) return;
       isHandled = true;
-      this.fallbackStrictSpeechSynthesis(chunk, lang, speed, mySessionId, proceedNext);
+      this.fallbackStrictSpeechSynthesis(chunk, fallbackLocale, speed, mySessionId, proceedNext);
     };
 
     try {
@@ -266,16 +279,36 @@ class SpeechService {
       try {
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = `${langCode}-IN`;
+        const regionalLocaleMap: Record<string, string> = {
+          ta: 'ta-IN',
+          hi: 'hi-IN',
+          bn: 'bn-IN',
+          te: 'te-IN',
+          mr: 'mr-IN',
+          kn: 'kn-IN',
+          gu: 'gu-IN',
+          ml: 'ml-IN',
+          pa: 'pa-IN',
+          od: 'or-IN',
+          as: 'as-IN',
+          ur: 'ur-IN',
+          hinglish: 'hi-IN',
+          en: 'en-IN',
+        };
+        utterance.lang = langCode.includes('-')
+          ? langCode
+          : regionalLocaleMap[langCode] || `${langCode}-IN`;
         utterance.rate = speed;
 
         const voices = window.speechSynthesis.getVoices();
-        
+        const prefix = utterance.lang.split('-')[0].toLowerCase();
+
         // 1. Try to find an exact matching voice for language code
         const matchingVoice = voices.find(
           (v) =>
-            v.lang.toLowerCase().startsWith(langCode.toLowerCase()) ||
-            v.lang.toLowerCase().replace('_', '-').includes(`${langCode.toLowerCase()}-in`)
+            v.lang.toLowerCase().replace('_', '-') === utterance.lang.toLowerCase() ||
+            v.lang.toLowerCase().startsWith(prefix + '-') ||
+            v.lang.toLowerCase() === prefix
         );
 
         // 2. If no direct voice, try Indian English or Google Hindi voice
@@ -359,40 +392,32 @@ class SpeechService {
 
 export const speechService = new SpeechService();
 
-// Functional utility to sync voice execution helper
+// Functional utility to sync voice execution helper across ALL 14+ languages
 export const playAapThozhiVoice = (text: string, detectedLanguageCode: string) => {
   if (!text) return;
 
-  // 1. Ensure any regional character blocks are safe for network transit
-  const sanitizedText = encodeURIComponent(text);
-  
-  // 2. Map standard variants cleanly to prevent backend delivery drops
-  const languageMap: Record<string, string> = {
-    'telugu': 'te',
-    'tamil': 'ta',
-    'marathi': 'mr',
-    'kannada': 'kn',
-    'hindi': 'hi',
-    'te': 'te',
-    'ta': 'ta',
-    'mr': 'mr',
-    'kn': 'kn',
-    'hi': 'hi'
+  const languageMap: Record<string, LanguageCode> = {
+    tamil: 'ta', ta: 'ta',
+    hindi: 'hi', hi: 'hi',
+    bengali: 'bn', bn: 'bn',
+    telugu: 'te', te: 'te',
+    marathi: 'mr', mr: 'mr',
+    kannada: 'kn', kn: 'kn',
+    gujarati: 'gu', gu: 'gu',
+    malayalam: 'ml', ml: 'ml',
+    punjabi: 'pa', pa: 'pa',
+    odia: 'od', oriya: 'od', od: 'od', or: 'od',
+    assamese: 'as', as: 'as',
+    urdu: 'ur', ur: 'ur',
+    hinglish: 'hinglish',
+    english: 'en', en: 'en',
   };
 
-  const targetLang = languageMap[detectedLanguageCode.toLowerCase()] || 'hi';
-
-  // 3. Construct the clean non-blocked client fallback frame
-  const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${targetLang}&q=${sanitizedText}`;
-  
-  const audio = new Audio(audioUrl);
-  audio.setAttribute('referrerpolicy', 'no-referrer');
-  (audio as any).referrerPolicy = 'no-referrer';
-
-  audio.play()
-    .then(() => console.log(`AapThozhi speaking in code: ${targetLang}`))
-    .catch((error) => {
-      console.warn("Direct voice synthesis path failed, falling back to speechService:", error);
-      speechService.speak(text, targetLang as LanguageCode);
-    });
+  const normalized = detectedLanguageCode.toLowerCase().trim();
+  const mappedCode = languageMap[normalized];
+  if (mappedCode) {
+    speechService.speak(text, mappedCode, 1.0);
+  } else {
+    speechService.speak(text, 'en', 1.0, undefined, normalized);
+  }
 };

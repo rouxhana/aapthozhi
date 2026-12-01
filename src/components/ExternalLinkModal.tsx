@@ -28,7 +28,7 @@ export const ExternalLinkModal: React.FC<ExternalLinkModalProps> = ({
   currentLanguage,
   onSavePlan,
 }) => {
-  const [openedSimulated, setOpenedSimulated] = useState(false);
+  const [openedPortal, setOpenedPortal] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
 
   if (!isOpen) return null;
@@ -37,8 +37,15 @@ export const ExternalLinkModal: React.FC<ExternalLinkModalProps> = ({
 
   const voiceSafetyText = `Official government portal safe access. Please keep your documents ready. ${t.safetyCardText}`;
 
-  const handleSimulateOpen = () => {
-    setOpenedSimulated(true);
+  const safeOfficialUrl = /^https?:\/\//i.test(scheme.officialUrl || '')
+    ? scheme.officialUrl
+    : 'https://www.myscheme.gov.in';
+
+  const handleOpenOfficialPortal = () => {
+    setOpenedPortal(true);
+    if (typeof window !== 'undefined') {
+      window.open(safeOfficialUrl, '_blank', 'noopener,noreferrer');
+    }
   };
 
   const handleSave = () => {
@@ -126,15 +133,23 @@ export const ExternalLinkModal: React.FC<ExternalLinkModalProps> = ({
             </div>
           </div>
 
-          {/* Simulated Portal Preview */}
-          {openedSimulated ? (
+          {/* Official Portal Opened Confirmation */}
+          {openedPortal ? (
             <div className="p-4 rounded-2xl bg-[#36211C] border border-[#A5BCD6]/40 animate-in zoom-in-95 duration-200">
-              <div className="flex items-center gap-2 text-[#A5BCD6] font-bold text-sm mb-1">
+              <div className="flex items-center gap-2 text-[#A2D4BE] font-bold text-sm mb-1">
                 <Check size={18} />
-                <span>Simulated Secure Portal Window Opened</span>
+                <span>Official Government Portal Opened in New Tab</span>
               </div>
               <p className="text-xs text-[#D7CBBB] leading-relaxed">
-                In this hackathon demonstration prototype, external links are simulated to safeguard user privacy. In live deployment, this opens the authenticated state portal in a secure browser tab.
+                If your browser blocked the new tab, click directly here:{' '}
+                <a
+                  href={safeOfficialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#A5BCD6] underline font-semibold break-all"
+                >
+                  {safeOfficialUrl}
+                </a>
               </p>
             </div>
           ) : null}
@@ -162,7 +177,7 @@ export const ExternalLinkModal: React.FC<ExternalLinkModalProps> = ({
 
             <button
               type="button"
-              onClick={handleSimulateOpen}
+              onClick={handleOpenOfficialPortal}
               className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-[#4D0E12]/30 hover:bg-[#7A1921] transition-all cursor-pointer"
             >
               <span>{t.onlineRouteTitle}</span>

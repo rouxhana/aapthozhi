@@ -30,7 +30,13 @@ from pipeline import analyze_funnel, run_experiment_analysis, generate_benchmark
 app = Flask(__name__)
 CORS(app)
 
-CSV_PATH = 'analytics/data/aapthozhi_analytics_events.csv'
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CSV_PATH = os.path.join(BASE_DIR, 'data', 'aapthozhi_analytics_events.csv')
+EVENT_COLUMNS = [
+    'event_id', 'session_id', 'timestamp', 'event_name', 'language',
+    'cohort', 'used_explain_slowly', 'category', 'scheme_id',
+    'scheme_title', 'route_type', 'center_name', 'detection_method'
+]
 
 def load_or_generate_data():
     if os.path.exists(CSV_PATH):
@@ -39,7 +45,7 @@ def load_or_generate_data():
         except Exception:
             pass
     df = generate_benchmark_events()
-    os.makedirs('analytics/data', exist_ok=True)
+    os.makedirs(os.path.dirname(CSV_PATH), exist_ok=True)
     df.to_csv(CSV_PATH, index=False)
     return df
 
@@ -351,7 +357,7 @@ DASHBOARD_HTML = """
       <div class="btn-group">
         <a href="/api/export/csv" class="btn btn-primary" download>📥 Export CSV (Power BI / Tableau)</a>
         <a href="/api/export/json" class="btn btn-secondary" download>JSON Data</a>
-        <a href="http://localhost:5173/app" class="btn btn-secondary" target="_blank">🎙️ Launch AapThozhi App</a>
+        <a href="http://localhost:5173/#/app" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">🎙️ Launch AapThozhi App</a>
       </div>
     </header>
 
@@ -659,8 +665,12 @@ def api_export_json():
 def api_track():
     try:
         event = request.get_json(force=True)
-        # Append to CSV
-        event_df = pd.DataFrame([event])
+        if not isinstance(event, dict) or not event.get('event_name'):
+            return jsonify({'error': 'Invalid event payload: event_name is required'}), 400
+        # Enforce canonical schema columns so tracking never corrupts the CSV structure
+        sanitized = {col: event.get(col, '') for col in EVENT_COLUMNS}
+        event_df = pd.DataFrame([sanitized], columns=EVENT_COLUMNS)
+        os.makedirs(os.path.dirname(CSV_PATH), exist_ok=True)
         header = not os.path.exists(CSV_PATH)
         event_df.to_csv(CSV_PATH, mode='a', header=header, index=False)
         return jsonify({'status': 'ok'}), 200

@@ -61,7 +61,7 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <div className="relative shrink-0">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#4D0E12] via-[#7A1921] to-[#F5EFC6] p-1 shadow-lg shadow-[#4D0E12]/50 group-hover:scale-105 transition-transform flex items-center justify-center border border-[#F5EFC6]/25">
-                <img src="/logo.svg" alt="AapThozhi Logo" className="w-full h-full object-contain" />
+                <img src="./logo.svg" alt="AapThozhi Logo" className="w-full h-full object-contain" />
               </div>
               <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#4D8B6F] border-2 border-[#231815] rounded-full shadow-sm" />
             </div>

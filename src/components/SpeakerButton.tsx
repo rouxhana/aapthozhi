@@ -6,6 +6,7 @@ import { LanguageCode } from '../types';
 interface SpeakerButtonProps {
   textToSpeak: string;
   langCode?: LanguageCode;
+  customSpeechLang?: string;
   speed?: number;
   className?: string;
   size?: 'sm' | 'md' | 'lg';
@@ -17,6 +18,7 @@ interface SpeakerButtonProps {
 export const SpeakerButton: React.FC<SpeakerButtonProps> = ({
   textToSpeak,
   langCode = 'ta',
+  customSpeechLang,
   speed = 1.0,
   className = '',
   size = 'md',
@@ -38,7 +40,7 @@ export const SpeakerButton: React.FC<SpeakerButtonProps> = ({
     if (isPlayingThis) {
       speechService.stop();
     } else {
-      speechService.speak(textToSpeak, langCode, speed);
+      speechService.speak(textToSpeak, langCode, speed, undefined, customSpeechLang);
     }
   };
 

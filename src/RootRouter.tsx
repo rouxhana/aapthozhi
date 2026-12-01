@@ -1,5 +1,5 @@
 import React from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
 
 // Public site pages
 import { LandingPage } from './pages/LandingPage';
@@ -24,6 +24,8 @@ import { AnalyticsDashboardView } from './views/AnalyticsDashboardView';
 import { CookieConsent } from './components/CookieConsent';
 
 const RootRouter: React.FC = () => {
+  const navigate = useNavigate();
+
   return (
     <>
       <Routes>
@@ -48,9 +50,7 @@ const RootRouter: React.FC = () => {
             <div className="min-h-screen bg-[#0B1026] text-white p-4">
               <AnalyticsDashboardView
                 currentLanguage="en"
-                onBack={() => {
-                  window.location.href = '/app';
-                }}
+                onBack={() => navigate('/app')}
               />
             </div>
           }

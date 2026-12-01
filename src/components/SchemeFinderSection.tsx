@@ -269,15 +269,7 @@ export const SchemeFinderSection: React.FC<SchemeFinderSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        // Map core schemes to detail view ids
-                        const idMap: Record<number, string> = {
-                          1: 'scheme-education-girl',
-                          2: 'scheme-education-girl',
-                          3: 'scheme-education-girl',
-                          4: 'scheme-maternity-poshan',
-                          5: 'scheme-education-girl',
-                        };
-                        onSelectSchemeDetail(idMap[scheme.id] || 'scheme-education-girl');
+                        onSelectSchemeDetail(scheme.slug_id || String(scheme.id));
                       }}
                       className="px-3 py-1.5 rounded-xl bg-[#4D0E12] hover:bg-[#7A1921] border border-[#F5EFC6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1 transition-all cursor-pointer shadow-md"
                     >

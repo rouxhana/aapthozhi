@@ -1,6 +1,7 @@
 import { SchemeInfo, DocumentItem, LanguageCode } from '../types';
 import { CURATED_SCHEMES_2025, CuratedGovScheme } from '../data/curatedSchemes';
 import { SCHEMES_DATA } from '../data/schemes';
+import { SCHEMES_DATABASE, SchemeDatabaseRecord } from '../data/schemesDatabase';
 
 export interface SchemeQueryOptions {
   query?: string;
@@ -116,7 +117,10 @@ class SchemeDatabaseService {
     this.loadPromise = (async () => {
       try {
         if (typeof window !== 'undefined' && typeof window.fetch === 'function') {
-          const res = await fetch('/data/schemes_database_2025.json');
+          let res = await fetch('./data/schemes_database_2025.json');
+          if (!res.ok) {
+            res = await fetch('/data/schemes_database_2025.json');
+          }
           if (res.ok) {
             const rawList: any[] = await res.json();
             const convertedList: SchemeInfo[] = rawList.map((r) => this.rawRecordToSchemeInfo(r));
@@ -359,8 +363,92 @@ class SchemeDatabaseService {
     return results.slice(0, limit);
   }
 
+  private dbRecordToSchemeInfo(r: SchemeDatabaseRecord): SchemeInfo {
+    const docs = this.generateDocumentList(r.documents_needed);
+    let standardCategory: SchemeInfo['category'] = 'social';
+    const catLower = (r.category || '').toLowerCase();
+    if (catLower.includes('education') || catLower.includes('college') || catLower.includes('school')) {
+      standardCategory = 'education';
+    } else if (catLower.includes('mother') || catLower.includes('maternity') || catLower.includes('pregnant')) {
+      standardCategory = 'maternity';
+    } else if (catLower.includes('pension') || catLower.includes('elderly') || catLower.includes('widow')) {
+      standardCategory = 'pension';
+    } else if (catLower.includes('health') || catLower.includes('hospital') || catLower.includes('wellness')) {
+      standardCategory = 'health';
+    } else if (catLower.includes('job') || catLower.includes('business') || catLower.includes('skill')) {
+      standardCategory = 'skills';
+    } else if (catLower.includes('agriculture') || catLower.includes('farmer')) {
+      standardCategory = 'agriculture';
+    }
+
+    const benefitsList = r.main_benefit
+      ? r.main_benefit.split('. ').filter(Boolean).slice(0, 4)
+      : ['Government financial, welfare and grant support.'];
+
+    return {
+      id: r.slug_id || String(r.id),
+      category: standardCategory,
+      title: r.scheme_name,
+      description: r.main_benefit,
+      tagline: `${r.state || 'National / Central'} • ${r.category}`,
+      benefits: benefitsList,
+      eligibility: [
+        r.who_is_it_for,
+        'Valid Aadhaar & bank passbook in beneficiary name',
+        'Resident of target block/state under income criteria',
+      ],
+      documents: docs,
+      officialUrl: r.official_url || 'https://www.myscheme.gov.in',
+      officialPortalName: `${r.scheme_name} Portal`,
+      offlineCenterTypes: ['Seva Sahayata Kendra', 'Anganwadi Centre', 'Common Service Centre (CSC)'],
+      whatToSayText: `Namaste. I want to apply for ${r.scheme_name}. I have brought my ${r.documents_needed}. Please help me with the application form.`,
+      slowExplanationSteps: [
+        {
+          stepNumber: 1,
+          title: 'Verify Eligibility & Papers',
+          description: `Confirm you meet criteria: ${r.who_is_it_for.slice(0, 100)}.`,
+          icon: 'folder-check',
+        },
+        {
+          stepNumber: 2,
+          title: 'Visit Nearest Help Desk',
+          description: r.how_to_apply.slice(0, 120),
+          icon: 'map-pin',
+        },
+        {
+          stepNumber: 3,
+          title: 'Show "What to Say" Screen',
+          description: 'Show your mobile screen with document list to the officer at the counter.',
+          icon: 'message-square',
+        },
+        {
+          stepNumber: 4,
+          title: 'Collect Stamped Receipt',
+          description: 'Always take your application tracking slip or SMS acknowledgment before leaving.',
+          icon: 'file-text',
+        },
+      ],
+    };
+  }
+
   public getSchemeById(id: string): SchemeInfo | undefined {
-    return this.allSchemes.find((s) => s.id === id);
+    // 1. Check allSchemes
+    const found = this.allSchemes.find((s) => s.id === id);
+    if (found) return found;
+
+    // 2. Check SCHEMES_DATA
+    const staticScheme = SCHEMES_DATA.find((s) => s.id === id);
+    if (staticScheme) return staticScheme;
+
+    // 3. Check SCHEMES_DATABASE by slug_id, id, or name
+    const dbRecord = SCHEMES_DATABASE.find(
+      (r) => r.slug_id === id || String(r.id) === id || r.scheme_name.toLowerCase() === id.toLowerCase()
+    );
+    if (dbRecord) {
+      return this.dbRecordToSchemeInfo(dbRecord);
+    }
+
+    return undefined;
   }
 
   public getTotalCount(): number {

@@ -3,6 +3,7 @@
 
 export interface SchemeDatabaseRecord {
   id: number;
+  slug_id?: string;
   scheme_name: string;
   category: string;
   who_is_it_for: string;
@@ -17,6 +18,7 @@ export interface SchemeDatabaseRecord {
 export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
   {
     "id": 1,
+    "slug_id": "scheme-sukanya-samriddhi",
     "scheme_name": "Sukanya Samriddhi Yojana (SSY)",
     "category": "Savings & Education",
     "who_is_it_for": "Girls under 10 years old (through their parents)",
@@ -37,11 +39,15 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
       "chaduvu",
       "ammaayi",
       "magal",
-      "mulgi"
+      "mulgi",
+      "சுகன்யா",
+      "सुकन्या",
+      "సేవింగ్స్"
     ]
   },
   {
     "id": 2,
+    "slug_id": "scheme-ujjwala-gas",
     "scheme_name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
     "category": "Household Help",
     "who_is_it_for": "Women from poor households (BPL families)",
@@ -61,11 +67,17 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
       "chulha",
       "fuel",
       "bpl",
-      "ration card"
+      "ration card",
+      "गैस",
+      "चूल्हा",
+      "சிலிண்டர்",
+      "గ్యాస్",
+      "సిలిండర్"
     ]
   },
   {
     "id": 3,
+    "slug_id": "scheme-pragati-scholarship",
     "scheme_name": "AICTE Pragati Scholarship",
     "category": "College & Education",
     "who_is_it_for": "Girls entering first year of college for Engineering or Diploma courses",
@@ -84,11 +96,15 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
       "books",
       "aicte",
       "university",
-      "higher education"
+      "higher education",
+      "छात्रवृत्ति",
+      "படிப்பு",
+      "స్కాలర్‌షిప్"
     ]
   },
   {
     "id": 4,
+    "slug_id": "scheme-maternity-care",
     "scheme_name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
     "category": "Motherhood & Health",
     "who_is_it_for": "Pregnant women or mothers having their first child",
@@ -109,11 +125,15 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
       "asha",
       "poshan",
       "thalli",
-      "aai"
+      "aai",
+      "गर्भवती",
+      "கர்ப்பிணி",
+      "గర్భవతి"
     ]
   },
   {
     "id": 5,
+    "slug_id": "scheme-sewing-machine",
     "scheme_name": "Free Sewing Machine Scheme (Silai Machine Yojana)",
     "category": "Jobs & Business",
     "who_is_it_for": "Working-class women aged between 20 and 40 years old",
@@ -133,11 +153,165 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
       "self employed",
       "home business",
       "panchayat",
-      "block office"
+      "block office",
+      "सिलाई",
+      "मशीन",
+      "தையல்",
+      "இயந்திரம்",
+      "కుట్టుమిషన్"
     ]
   },
   {
     "id": 6,
+    "slug_id": "scheme-health-care",
+    "scheme_name": "Ayushman Bharat (PM-JAY) - Free Health Card",
+    "category": "Healthcare & Wellness",
+    "who_is_it_for": "Low-income families and women listed under NFSA or BPL ration card",
+    "main_benefit": "Cashless free hospital treatment and surgeries up to ₹5,00,000 per family per year at government and empanelled private hospitals.",
+    "documents_needed": "Ration Card (BPL/PHH), Aadhaar Card of all family members, Active Mobile Number",
+    "how_to_apply": "Visit the Arogya Mitra desk at any nearby government hospital or Common Service Centre (CSC) to print your Ayushman card.",
+    "keywords": [
+      "health",
+      "medical",
+      "hospital",
+      "ayushman",
+      "pmjay",
+      "treatment",
+      "doctor",
+      "card",
+      "medicine",
+      "cashless",
+      "insurance",
+      "arogya",
+      "swasthya",
+      "ilaj",
+      "aspatal",
+      "சுகாதாரம்",
+      "மருத்துவம்",
+      "ஆயுஷ்மான்",
+      "மருத்துவமனை",
+      "ఆరోగ్యం",
+      "వైద్యం",
+      "ఆసుపత్రి",
+      "ఆయుష్మాన్",
+      "ಆರೋಗ್ಯ",
+      "ಆಸ್ಪತ್ರೆ",
+      "आरोग्य",
+      "दवाखाना",
+      "স্বাস্থ্য",
+      "হাসপাতাল"
+    ]
+  },
+  {
+    "id": 7,
+    "slug_id": "scheme-elderly-pension",
+    "scheme_name": "National Social Assistance Programme (NSAP) - Widow & Old Age Pension",
+    "category": "Social Security & Pension",
+    "who_is_it_for": "Senior women aged 60+ (Old Age) and widowed women aged 40+ from BPL families",
+    "main_benefit": "Direct monthly cash pension of ₹1,000 to ₹3,000 credited to your bank account for basic dignity and medicinal security.",
+    "documents_needed": "Age Proof (Aadhaar or Voter ID), Husband's Death Certificate (for widow pension), Bank Passbook, BPL Ration Card",
+    "how_to_apply": "Submit an application form at your local Tahsildar / Taluk Office, District Social Welfare Office, or Gram Panchayat.",
+    "keywords": [
+      "pension",
+      "widow",
+      "elderly",
+      "old age",
+      "senior citizen",
+      "nsap",
+      "social security",
+      "vidhwa",
+      "vriddha",
+      "buzurg",
+      "monthly money",
+      "destitute",
+      "ஓய்வூதியம்",
+      "முதியோர்",
+      "விதவை",
+      "பென்ஷன்",
+      "పింఛను",
+      "వృద్ధులు",
+      "విధవ",
+      "పెన్షన్",
+      "ಪಿಂಚಣಿ",
+      "ವೃದ್ಧಾಪ್ಯ",
+      "पेन्शन",
+      "निवृत्तिवेतन",
+      "पेंशन",
+      "पেনশন"
+    ]
+  },
+  {
+    "id": 8,
+    "slug_id": "scheme-education-girl",
+    "scheme_name": "Girl Child School Education Grant & Scholarship",
+    "category": "Education & Learning",
+    "who_is_it_for": "Girl students studying in government or aided schools from 1st to 12th standard",
+    "main_benefit": "Annual educational cash grant, free uniforms, textbooks, bicycles, and bonus cash upon passing 10th and 12th standards.",
+    "documents_needed": "Girl's Aadhaar Card, School Bonafide Certificate, Mother/Student Bank Passbook, Passport Photos",
+    "how_to_apply": "Apply through your school headmaster or principal, or online on the National Scholarship Portal (NSP).",
+    "keywords": [
+      "education",
+      "school",
+      "scholarship",
+      "uniform",
+      "books",
+      "bicycle",
+      "daughter",
+      "girl child",
+      "fees",
+      "student",
+      "study",
+      "padhai",
+      "shiksha",
+      "chhatravritti",
+      "கல்வி",
+      "படிப்பு",
+      "பள்ளி",
+      "உதவித்தொகை",
+      "மாணவி",
+      "చదువు",
+      "పాఠశాల",
+      "విద్యార్థి",
+      "స్కాలర్‌షిప్"
+    ]
+  },
+  {
+    "id": 9,
+    "slug_id": "scheme-lakhpati-didi",
+    "scheme_name": "Lakhpati Didi Scheme (Women Self-Help Group Loan & Training)",
+    "category": "Jobs & Business",
+    "who_is_it_for": "Women members of rural and urban Self-Help Groups (SHGs / Bachat Gat)",
+    "main_benefit": "Collateral-free loans, business skill training, and market linkages to help women earn at least ₹1,00,000 per year.",
+    "documents_needed": "Aadhaar Card, SHG Membership Card/Passbook, Group Bank Account Details, Business Activity Plan",
+    "how_to_apply": "Contact your Village Organization (VO) leader, Gram Panchayat NRLM coordinator, or Block Development Office (BDO).",
+    "keywords": [
+      "lakhpati",
+      "didi",
+      "shg",
+      "self help group",
+      "loan",
+      "business",
+      "microfinance",
+      "women loan",
+      "bachat gat",
+      "sangham",
+      "training",
+      "earn",
+      "mahila loan",
+      "சுய உதவிக்குழு",
+      "மகளிர் கடன்",
+      "தொழில் கடன்",
+      "லக்பதி தீதி",
+      "స్వయం సహాయక సంఘం",
+      "డ్వాక్రా",
+      "మహిళా రుణం",
+      "లఖ్‌పతి దీదీ",
+      "बचत गट",
+      "महिला कर्ज"
+    ]
+  },
+  {
+    "id": 10,
     "scheme_name": "\"Immediate Relief Assistance\" under \"Welfare and Relief for Fishermen During Lean Seasons and Natural Calamities Scheme\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be the family (legal heir) of the missing fisherman. - The missing fisherman should have been a resident of the Union territory of Puducherry. - The missing ...",
@@ -160,7 +334,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ira-wrflsncs"
   },
   {
-    "id": 7,
+    "id": 11,
     "scheme_name": "AICTE SHORT TERM TRAINING PROGRAMME-SFURTI SCHEME",
     "category": "Education & Learning",
     "who_is_it_for": "- The institution should be AICTE approved.",
@@ -183,7 +357,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/astpss"
   },
   {
-    "id": 8,
+    "id": 12,
     "scheme_name": "Burial and Ex-gratia Payment Scheme in Case of Death of Unregistered Laborer During Work at Construction Site",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The deceased construction worker should have been registered with the Madhya Pradesh Building and Other Construction Workers Welfare Board (MPBOCWWB). 1. The deceased constructi...",
@@ -206,7 +380,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/baepsicodouldwact"
   },
   {
-    "id": 9,
+    "id": 13,
     "scheme_name": "Consortia & Tender Marketing Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- Micro & Small Enterprises registered with NSIC under its Single Point Registration Scheme (SPRS). Or, - Micro & Small Enterprises who apply to get themselves registered with NSIC...",
@@ -226,7 +400,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ctms"
   },
   {
-    "id": 10,
+    "id": 14,
     "scheme_name": "Fellowship for the Post-Graduate Students in Various Faculties Various Faculties of Sardarkrushinagar Dantiwada Agricultural University",
     "category": "Education & Learning",
     "who_is_it_for": "- The applicant must be a student. - The applicant must be enrolled in a Master’s or Ph.D. program at Sardarkrushinagar Dantiwada Agricultural University (SDAU). - The applicant mu...",
@@ -249,7 +423,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/fpgsdau"
   },
   {
-    "id": 11,
+    "id": 15,
     "scheme_name": "Freeship less than ₹1,00,000 (UG students only)",
     "category": "Education & Learning",
     "who_is_it_for": "- The applicant should be enrolled as an undergraduate student at Govind Ballabh Pant University. - The applicant’s annual family income should be less than ₹1,00,000. - The applic...",
@@ -270,7 +444,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/free-ug-students-only"
   },
   {
-    "id": 12,
+    "id": 16,
     "scheme_name": "Garuda Scheme for Funeral Expense",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a close relative of the deceased (Spouse/Son/Daughter/Parent/Brother/Grandson). 1. The applicant should provide a self-declaration that he/she is the leg...",
@@ -291,7 +465,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gsfe"
   },
   {
-    "id": 13,
+    "id": 17,
     "scheme_name": "Incentive For The Intra Caste Marriage within Scheduled Tribe Community",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The couple should be residing in Karnataka. 1. Both the partners should be from the Scheduled Tribe (ST) community but from different sub-castes. 1. The combined annual income o...",
@@ -314,7 +488,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ifticmwstc"
   },
   {
-    "id": 14,
+    "id": 18,
     "scheme_name": "Incentive Scheme for MSMEs in Powerloom Sector: State Capital Investment Subsidy",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The Scheme shall be generally applicable to all micro, small, and medium enterprises (MSMEs) in the powerloom sector. - Enterprises must have started production from 01.01.2022 t...",
@@ -337,7 +511,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ismpsscis"
   },
   {
-    "id": 15,
+    "id": 19,
     "scheme_name": "Indira Mahila Shakti Udyam Protsahan Yojana",
     "category": "Women and Child",
     "who_is_it_for": "1. The applicant&#39;s age should be 18 years or more. 1. The applicant should be a permanent resident of Rajasthan. 1. The women&#39;s self-help group or group of these groups (cl...",
@@ -359,7 +533,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/imspesy"
   },
   {
-    "id": 16,
+    "id": 20,
     "scheme_name": "Khadi Gramodyog Vikas Yojana: Khadi Vikas Yojana",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. The applicant must be a Khadi artisan or Khadi Institution registered with KVIC or KVIB. 1. The applicant must be between 18 to 55 years of age. 1. The applicant must have a val...",
@@ -380,7 +554,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/kvyoj"
   },
   {
-    "id": 17,
+    "id": 21,
     "scheme_name": "Krishak Utpadak Kshati Sahayata Yojana",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand. 1. The applicant must be a minimum of 18 years of age to submit and receive a claim.",
@@ -402,7 +576,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/kuksy"
   },
   {
-    "id": 18,
+    "id": 22,
     "scheme_name": "Mukhyamantri Shramik Aujaar Sahayata Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The Applicant must be a native of Chhattisgarh. 1. The beneficiary should be a construction worker. 1. The beneficiary should be registered under the Building and Construction W...",
@@ -424,7 +598,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/msasy"
   },
   {
-    "id": 19,
+    "id": 23,
     "scheme_name": "Nirman Shramik Jeevan va Bhavishya Suraksha Yojana",
     "category": "Health & Wellness",
     "who_is_it_for": "1. The applicant must be registered as a beneficiary with the Building and Other Construction Workers Welfare Board. 2. The applicant must have a savings bank account in their name...",
@@ -446,7 +620,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/nsjbsy"
   },
   {
-    "id": 20,
+    "id": 24,
     "scheme_name": "Operation/implementation of Vidhik Seva Rath",
     "category": "Public Safety",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand. 1. All residents of the areas visited by the van can benefit from these programs. The team members assigned to the tour inform t...",
@@ -467,7 +641,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/vsrksk"
   },
   {
-    "id": 21,
+    "id": 25,
     "scheme_name": "Pre-Matric Scholarship for Backward Class Students",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a student of classes 6th to 10th. 1. The parents/guardians of the applicant should not be income taxpayers. 1. The parents/guardians of the applicant sho...",
@@ -488,7 +662,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/pmsfbcs"
   },
   {
-    "id": 22,
+    "id": 26,
     "scheme_name": "Safai Karmakaar Ke Putr/Putri Hetu Vishesh Coaching Yojana",
     "category": "Education & Learning",
     "who_is_it_for": "1. Children of registered sanitation workers will qualify for benefits. 1. If a student is eligible for assistance from multiple government departments or institutions, they may ch...",
@@ -511,7 +685,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/skhvc"
   },
   {
-    "id": 23,
+    "id": 27,
     "scheme_name": "Self-Employment loan scheme for Minority Widows, Divorcees / Abandoned Women",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant must belong to a minority community (Muslim, Christian, Buddhist, Sikh, Parsi, Jain). - The applicant should be a widow, divorced woman, or abandoned woman. - The a...",
@@ -534,7 +708,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/seloanwomen"
   },
   {
-    "id": 24,
+    "id": 28,
     "scheme_name": "Supply of School Uniform , Shoes Socks to all Students for Std IX to XII",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a student. 2. The applicant should be studying in class 9th to 12th. 3. The applicant should be studying in a government school in UT of Dadra & Nagar Ha...",
@@ -556,7 +730,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/supply-of-uniform"
   },
   {
-    "id": 25,
+    "id": 29,
     "scheme_name": "Supply of Textbook to all Students for IX to XII",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a student. 2. The applicant should be studying in class 9th to 12th. 3. The applicant should be studying in a government school in UT of Dadra & Nagar Ha...",
@@ -575,7 +749,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/supply-of-textbook"
   },
   {
-    "id": 26,
+    "id": 30,
     "scheme_name": "The West Bengal Incentive Scheme: Additional Incentive for Adventure Tour Operators",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The Scheme shall be generally applicable to all eligible tourism projects/units/expansion projects of existing units set up on or after the effective date (i.e. 22nd February, 20...",
@@ -598,7 +772,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/wbisaito"
   },
   {
-    "id": 27,
+    "id": 31,
     "scheme_name": "West Bengal Textile Incentive Scheme: Incentive for Energy Efficiency",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- Industries in the manufacturing and processing of textiles, apparel and technical textiles products. - The unit should have started production on or after 1st April 2022. - The u...",
@@ -621,7 +795,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/wbtisiee"
   },
   {
-    "id": 28,
+    "id": 32,
     "scheme_name": "Workers In Case Of His Partial Permanent Disablement-JKBOCWWB",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "> **For Registration as a Building/ Construction Worker:** 1. The applicant should be a resident of Jammu & Kashmir. 1. The applicant should be a Building/ Construction Worker. 1. ...",
@@ -644,7 +818,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/wicohppdjkbocwwb"
   },
   {
-    "id": 29,
+    "id": 33,
     "scheme_name": "'Financial Assistance for Setting Up of Sales Emporia by Industrial Associations, Handicrafts Societies and Recognized Institutions' under 'Marketing And Publicity'",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should be an artisan/unit industrialist from Puducherry.",
@@ -667,7 +841,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/fasuseiahsri-mp"
   },
   {
-    "id": 30,
+    "id": 34,
     "scheme_name": "'Grant-in-Aid to Industrial Association, CII, Industrial NGOs for Promotion of SME Clusters' under 'Marketing And Publicity'",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should be an Industrial Association/ CII/ Industrial NGO.",
@@ -690,7 +864,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/giaiacinpsc"
   },
   {
-    "id": 31,
+    "id": 35,
     "scheme_name": "'Organizing/ Participation in Exhibitions /Trade Fairs /Expo /Seminars /Investors Meets, etc' under 'Marketing And Publicity'",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should be an artisan/unit industrialist from Puducherry.",
@@ -713,7 +887,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/opetfesime-mp"
   },
   {
-    "id": 32,
+    "id": 36,
     "scheme_name": "'Rent Subsidy for Sales Emporia Established by Handicrafts / Micro & Small Industries Emporium' under 'Marketing And Publicity'",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should own a Sales Emporium/Showroom in Puducherry.",
@@ -736,7 +910,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/rsseehmsie-mp"
   },
   {
-    "id": 33,
+    "id": 37,
     "scheme_name": "\"Advance / High Skill Training\" Component of the \"Development of Industries\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be between 18 and 35 years of age. - The applicant should possess the educational qualification as prescribed by the Training Units/ Institutions. - The appl...",
@@ -759,7 +933,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ahst"
   },
   {
-    "id": 34,
+    "id": 38,
     "scheme_name": "\"Advance/High Skill Training in Coir\" Component of the \"Development of Coir\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant must either be a native of Puducherry or have been a continuous resident for the past 3 years. - The age limit for applicants is between 18 to 35 years. - Education...",
@@ -782,7 +956,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ahstc-dc"
   },
   {
-    "id": 35,
+    "id": 39,
     "scheme_name": "\"Advanced Training in Handicrafts\" Component of the \"Development of Handicrafts\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be between 18 and 35 years of age. - The applicant should be a native of the Union Territory of Puducherry or a continuous resident for the past three years....",
@@ -804,7 +978,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atihcdohs"
   },
   {
-    "id": 36,
+    "id": 40,
     "scheme_name": "\"Agricultural Income Tax Holiday\" under the \"Assam Tea Industries Special Incentives Scheme\"",
     "category": "Banking",
     "who_is_it_for": "- The applicant must be a tea plantation across all sizes. - The applicant must be a tea manufacturing unit manufacturing Crush, Tear, Curl Tea, Orthodox Tea, or Speciality tea inc...",
@@ -827,7 +1001,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aith-atisis"
   },
   {
-    "id": 37,
+    "id": 41,
     "scheme_name": "\"Annual Insurance Premium for Boat Owners\" under \"Financial Assistance for Availing Subsidy Components for the Development of Marine Fisheries\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should either belong to the fishermen community or be one of those professionally engaged in fishing/fish trade occupation on a full-time basis/prospective entrepre...",
@@ -850,7 +1024,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aipbo-faascdmf"
   },
   {
-    "id": 38,
+    "id": 42,
     "scheme_name": "\"Assistance for Energy and Water Conservation\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -873,7 +1047,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aewc-mesifai-vi"
   },
   {
-    "id": 39,
+    "id": 43,
     "scheme_name": "\"Assistance for Intellectual Property Protection Support\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -896,7 +1070,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aipps-mesifai-vi"
   },
   {
-    "id": 40,
+    "id": 44,
     "scheme_name": "\"Assistance for Technology Acquisition\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Capital Intensive Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The assistance should have been sought to set up a new unit with new technology. - Existing units will also be eligible for new product or for improvement of production process. ...",
@@ -919,7 +1093,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ata-mesifa-cii"
   },
   {
-    "id": 41,
+    "id": 45,
     "scheme_name": "\"Back Ended Investment Subsidy to Paddy Growers\" component of the \"Crop Production Technology\" scheme",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be a resident/native of Puducherry. - The applicant should be residing in the Yanam region. - The applicant should be a Farmer. - The applicant should posses...",
@@ -942,7 +1116,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/beispgccpts"
   },
   {
-    "id": 42,
+    "id": 46,
     "scheme_name": "\"Capital Investment Subsidy (for New and Existing Industries)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Capital Intensive Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The scheme applies to the Micro, Small, Medium and Large Enterprises, and to the Women/SC/ST Entrepreneurs. - In the case of the SC/ST/Women category, the investments in respect ...",
@@ -965,7 +1139,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/cis-mesifa-cii"
   },
   {
-    "id": 43,
+    "id": 47,
     "scheme_name": "\"Conducting of Exhibitions\" Component of the \"Development of Coir\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- Participants receive a daily allowance of ₹150 during the exhibition. - Travel expenses, in 2nd sleeper class, are provided for the journey from production units to the exhibitio...",
@@ -987,7 +1161,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/cecdcs"
   },
   {
-    "id": 44,
+    "id": 48,
     "scheme_name": "\"Conversion/Modernisation of Mechanised Fishing Boats for Deep Sea Fishing\" under \"Financial Assistance for Availing Subsidy Components for the Development of Marine Fisheries\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should either belong to the fishermen community or be one of those professionally engaged in fishing/fish trade occupation on a full-time basis/prospective entrepre...",
@@ -1010,7 +1184,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/cmmfbdsf-faascdmf"
   },
   {
-    "id": 45,
+    "id": 49,
     "scheme_name": "\"Design Development Training For Master Crafts Persons\" Component of the \"Development of Handicrafts\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be a Craftsperson or Artisan. - The applicant should be literate. - The applicant should be from Puducherry. - The applicant should be carrying out the activ...",
@@ -1033,7 +1207,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ddtmcp"
   },
   {
-    "id": 46,
+    "id": 50,
     "scheme_name": "\"Employment Incentive\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -1056,7 +1230,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ei-mesifai-vi"
   },
   {
-    "id": 47,
+    "id": 51,
     "scheme_name": "\"Entrepreneureship Development Programme (EDP)\" Component of the \"Development of Industries\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be a native of the Union Territory of Puducherry (or) continuous resident of the area for the past three years.",
@@ -1079,7 +1253,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/edpedp"
   },
   {
-    "id": 48,
+    "id": 52,
     "scheme_name": "\"Entrepreneurship Development Programme\" Component of the \"Development of Coir\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be a prospective entrepreneur willing to start a coir industry. - The applicant should be an entrepreneur with a coir industry.",
@@ -1102,7 +1276,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/edp-dc"
   },
   {
-    "id": 49,
+    "id": 53,
     "scheme_name": "\"Exhibition\" Component of the \"Development Of Handicrafts\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be a resident of the Union Territory of Puducherry. - The scheme is open to all craftspersons with handicraft units.",
@@ -1123,7 +1297,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ecdhs"
   },
   {
-    "id": 50,
+    "id": 54,
     "scheme_name": "“Exposure Tour for the Coir Artisans” Component of the \"Development of Coir\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should be a Coir Artisan.",
@@ -1146,7 +1320,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/etftcacotdocs"
   },
   {
-    "id": 51,
+    "id": 55,
     "scheme_name": "“Family Counseling\" under Grant-in-Aid to Pondicherry State Social Welfare Board",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "The applicant should be a Native/Resident of the Union Territory of Puducherry.",
@@ -1169,7 +1343,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/fc-giapswb"
   },
   {
-    "id": 52,
+    "id": 56,
     "scheme_name": "\"Financial Grant for Reactivation of Mechanised Boats\" under \"Financial Assistance for Availing Subsidy Components for the Development of Marine Fisheries\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should either belong to the fishermen community or be one of those professionally engaged in fishing/fish trade occupation on a full-time basis/prospective entrepre...",
@@ -1192,7 +1366,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/fgrmb-faascdmf"
   },
   {
-    "id": 53,
+    "id": 57,
     "scheme_name": "\"Fishing Ban Period Assistance\" under \"Welfare and Relief for Fishermen During Lean Seasons and Natural Calamities Scheme\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be an ordinarily resident of the Union territory of Puducherry. - The applicant should be a fisherman. - The applicant should belong to a group designated to...",
@@ -1215,7 +1389,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/wrflsncs-fbps"
   },
   {
-    "id": 54,
+    "id": 58,
     "scheme_name": "\"Generator Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -1238,7 +1412,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gs-mesifai-vi"
   },
   {
-    "id": 55,
+    "id": 59,
     "scheme_name": "\"Grant of Margin Money for Availing Capital Loan\" Component of the \"Development of Coir\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The coir unit must be established in Puducherry.",
@@ -1261,7 +1435,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gmmacl-dc"
   },
   {
-    "id": 56,
+    "id": 60,
     "scheme_name": "\"Grant to Coir Cluster/Societies/Agency\" Component of the \"Development of Coir\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be a cluster/society/agency. - The applicant should be engaged in coir product activities. - The members of the organization should be coir artisans. - The a...",
@@ -1284,7 +1458,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gccsa-dc"
   },
   {
-    "id": 57,
+    "id": 61,
     "scheme_name": "\"Grant To Handicrafts Societies\" Component of the \"Development of Handicrafts\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The Handicrafts Society should be registered either as a Co-operative society or under the Societies Act. - Members of the society should be artisans approved either by the State...",
@@ -1307,7 +1481,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ghs-pudu"
   },
   {
-    "id": 58,
+    "id": 62,
     "scheme_name": "\"Grant to Silk Societies/Agency\" Component of the \"Development of Silk\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be a Society/Agency. - The Society/Agency should be registered under either the Co-operative Society Act or the Society Act. - The members of the Society/Age...",
@@ -1330,7 +1504,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gssa-ds"
   },
   {
-    "id": 59,
+    "id": 63,
     "scheme_name": "\"Grant to Subsidy for Raw Materials Procurement\" Component of the \"Development of Coir\" Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should possess a Coir Industry Unit in Puducherry.",
@@ -1353,7 +1527,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gsrmp-dc"
   },
   {
-    "id": 60,
+    "id": 64,
     "scheme_name": "\"Green and Eco-Friendly Measures\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The industry should be green and eco-friendly as per the DSTE standards. - The unit should provide at least 60% of employment to the people of UT of Puducherry of the total emplo...",
@@ -1376,7 +1550,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/gefm-mesifai-sa-msme"
   },
   {
-    "id": 61,
+    "id": 65,
     "scheme_name": "“Home for the Aged\" under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
     "category": "Housing & Shelter",
     "who_is_it_for": "- The applicant should be 60 years or above in age. - The applicant should be a Native/Resident of the Union Territory of Puducherry for at least 5 years.",
@@ -1399,7 +1573,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/hfta-giapsca"
   },
   {
-    "id": 62,
+    "id": 66,
     "scheme_name": "\"Immediate Death Relief Assistance\" under \"Welfare and Relief for Fishermen During Lean Seasons and Natural Calamities Scheme\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be the family (legal heir) of the deceased fisherman. - The deceased fisherman should have been a resident of the Union territory of Puducherry. - The deceas...",
@@ -1422,7 +1596,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/wrflsncs-idra"
   },
   {
-    "id": 63,
+    "id": 67,
     "scheme_name": "\"In-Plant Training\" Component of the \"Development of Industries\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be between 18 and 35 years of age. - The applicant should be unemployed. - The applicant should have passed Class 10th (SSLC). - The applicant should be a na...",
@@ -1444,7 +1618,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ipt"
   },
   {
-    "id": 64,
+    "id": 68,
     "scheme_name": "\"Infrastructure Development Subsidy (For IT/ITES)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Capital Intensive Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The investment should have been made on building with a minimum extent of 50,000 sq.ft. constructed area. - The investment should have been made by the infrastructure developers/...",
@@ -1467,7 +1641,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ids-mesifa-cii"
   },
   {
-    "id": 65,
+    "id": 69,
     "scheme_name": "\"Infrastructure Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant should be an infrastructure developer who has made investment on building with a minimum extent of 50,000 sq. ft. constructed area, for leasing out to IT industries. ...",
@@ -1490,7 +1664,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/infs-mesifai"
   },
   {
-    "id": 66,
+    "id": 70,
     "scheme_name": "\"Innovation in Technology [Product (or) Process]\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The unit shall have obtained a patent/applied for a patent for the innovation. - The unit shall be functioning profitably for 3 years before the date of application. - The unit s...",
@@ -1513,7 +1687,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/itpp-mesifai-sa-msme"
   },
   {
-    "id": 67,
+    "id": 71,
     "scheme_name": "\"Input Assistance to Farmers for Taking up Fish Farming in Farm Ponds\" Component of the \"Mukhyamantri Maschyajibi Kalyan Yojana\" Scheme",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a resident of Odisha. 1. The applicant must have a bank account in his/her name in Odisha. 1. The farm pond should have been excavated by the applicant. ...",
@@ -1536,7 +1710,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mmky-iaftufffp"
   },
   {
-    "id": 68,
+    "id": 72,
     "scheme_name": "\"Integrated Farming for Productivity Improvement Scheme\" by the Coconut Development Board",
     "category": "Agriculture",
     "who_is_it_for": "All categories of coconut farmers with farmer&#39;s identity cards/ authenticated land records/documents are eligible.",
@@ -1559,7 +1733,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ifpisbtcdb"
   },
   {
-    "id": 69,
+    "id": 73,
     "scheme_name": "\"Interest Subsidy (For Micro, Small, Medium and Large New Industries)\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -1582,7 +1756,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/is-mesifai-vi"
   },
   {
-    "id": 70,
+    "id": 74,
     "scheme_name": "\"Interest Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The industry should be set up by SC/ST/Women/ Entrepreneur OR The industry should be a \"Thrust Area Industry\" or an \"IT Sector Industry\". - The industrial unit should have availe...",
@@ -1605,7 +1779,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/is-mesifai"
   },
   {
-    "id": 71,
+    "id": 75,
     "scheme_name": "\"Interest Subvention on Working Capital\" under the \"Assam Tea Industries Special Incentives Scheme\"",
     "category": "Agriculture",
     "who_is_it_for": "**General Eligibility** - The applicant must be a tea plantation across all sizes - The applicant must be a tea manufacturing unit manufacturing Crush, Tear, Curl Tea, Orthodox Tea...",
@@ -1628,7 +1802,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/iswc-atisis"
   },
   {
-    "id": 72,
+    "id": 76,
     "scheme_name": "“Ishan Uday” Special Scholarship Scheme For North Eastern Region",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a domicile of NER. 1. The parental annual income of the applicant should not exceed ₹4,50,000/- per annum from all sources. 1. The applicant should have pa...",
@@ -1651,7 +1825,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/iu-sss-ner"
   },
   {
-    "id": 73,
+    "id": 77,
     "scheme_name": "\"Management Training\" Component of the \"Development of Industries\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "Entrepreneurs/Industrialists or their representatives are eligible.",
@@ -1673,7 +1847,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mt-pudu"
   },
   {
-    "id": 74,
+    "id": 78,
     "scheme_name": "\"Market Development Support Assistance\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various Incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -1696,7 +1870,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mdsa-mesifai-vi"
   },
   {
-    "id": 75,
+    "id": 79,
     "scheme_name": "\"Marketing Incentive\" under the \"Handloom Marketing Assistance\" Component of the National Handloom Development Programme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "The applicant must be one of the following: - Handloom agencies including State level organizations such as Handloom Corporations, Apex Cooperative Societies and National Level Han...",
@@ -1719,7 +1893,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mi-hma-nhdp"
   },
   {
-    "id": 76,
+    "id": 80,
     "scheme_name": "“Medical Camps (Allopathy and Indian systems of Medicine)\" under Grant-in-Aid to Pondicherry Society for the Care of the Aged (PONCARE)",
     "category": "Health & Wellness",
     "who_is_it_for": "- The applicant should be 60 years or above in age. - The applicant should be a Native/Resident of the Union Territory of Puducherry for at least 5 years.",
@@ -1742,7 +1916,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mcacism-giapsca"
   },
   {
-    "id": 77,
+    "id": 81,
     "scheme_name": "\"Monthly Grant To Old Crafts Persons (Pension)\" Component of the \"Development of Handicrafts\" Scheme",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant should be an artisan who has attained the age of 60 years. - The artisan should be a native or resident of the Union Territory of Puducherry for at least 5 years. -...",
@@ -1765,7 +1939,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mgtocpp"
   },
   {
-    "id": 78,
+    "id": 82,
     "scheme_name": "\"Orthodox or Specialty Tea Production Subsidy\" under the \"Assam Tea Industries Special Incentives Scheme\"",
     "category": "Agriculture",
     "who_is_it_for": "**General Eligibility** - The applicant must be a tea plantation across all sizes - The applicant must be a tea manufacturing unit manufacturing Crush, Tear, Curl Tea, Orthodox Tea...",
@@ -1788,7 +1962,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ostps-atisis"
   },
   {
-    "id": 79,
+    "id": 83,
     "scheme_name": "\"Outstanding Artisan of the Year\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be an Artisan. - The applicant should have been a participant for 3 years in National / International handicraft exhibitions/fairs.",
@@ -1811,7 +1985,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/oay-mesifai-sa-msme"
   },
   {
-    "id": 80,
+    "id": 84,
     "scheme_name": "\"Outstanding Entrepreneur\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The unit shall be functioning profitably for 3 years before the date of application. - The unit should provide atleast 60% of employment to the people of UT of Puducherry of the ...",
@@ -1834,7 +2008,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/oe-mesifai-sa-msme"
   },
   {
-    "id": 81,
+    "id": 85,
     "scheme_name": "\"Outstanding Exporter\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The unit should be functioning profitably and exporting for 3 years. - The exporting industry should be a direct manufacture exporter. - The unit should provide at least 60% of e...",
@@ -1857,7 +2031,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/oexp-mesifai-sa-msme"
   },
   {
-    "id": 82,
+    "id": 86,
     "scheme_name": "\"Outstanding SC/ST Entrepreneur\" under “Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - State Awards to Micro, Small and Medium Enterprises”",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The unit shall be functioning profitably for 3 years before the date of application. - The entrepreneur should be from the Scheduled Caste/ Scheduled Tribe community. - The unit ...",
@@ -1880,7 +2054,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/oscste-mesifai-sa-msme"
   },
   {
-    "id": 83,
+    "id": 87,
     "scheme_name": "\"Protected Cultivation\" Component of \"Establishment of New Gardens (Area Expansion)\" Scheme",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be a resident/native of Puducherry. - The applicant should be a Farmer.",
@@ -1903,7 +2077,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/pccengaes"
   },
   {
-    "id": 84,
+    "id": 88,
     "scheme_name": "“RAKSHAK PURASKARS’’ Award",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should have shown exceptional courage, especially in adverse circumstances or otherwise in coming to aid, protecting or helping beyond the call of duty, the victim...",
@@ -1926,7 +2100,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/rpa"
   },
   {
-    "id": 85,
+    "id": 89,
     "scheme_name": "\"Reactivation Of Fisheries Cooperative Societies\" Component of the \"Mukhyamantri Maschyajibi Kalyan Yojana\" Scheme",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be an active Primary Fisherman Cooperative Society (PFCS). - The PFCS should have completed at least 1 year from the date of its registration under \"The Odis...",
@@ -1949,7 +2123,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/mmky-rfcs"
   },
   {
-    "id": 86,
+    "id": 90,
     "scheme_name": "\"Rent Subsidy\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The applicant should be an Entrepreneur. - The applicant should be a Woman or should be from a Scheduled Caste/ Scheduled Tribe. - The applicant should have started production on...",
@@ -1972,7 +2146,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/rs-mesifai"
   },
   {
-    "id": 87,
+    "id": 91,
     "scheme_name": "\"Subsidy for Cultivation of Fodder Crops\" Component of the \"Crop Production Technology\" Scheme",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be a resident/native of Puducherry. - The applicant should be residing in the Puducherry region. - The applicant should be a Farmer. - The applicant should b...",
@@ -1995,7 +2169,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/scfc-cpt"
   },
   {
-    "id": 88,
+    "id": 92,
     "scheme_name": "\"Subsidy for Orthodox & Speciality Tea Unit for Plant & Machinery\" under the \"Assam Tea Industries Special Incentives Scheme\"",
     "category": "Agriculture",
     "who_is_it_for": "**General Eligibility** - The applicant must be a tea plantation across all sizes. - The applicant must be a tea manufacturing unit manufacturing Crush, Tear, Curl Tea, Orthodox Te...",
@@ -2018,7 +2192,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/sostupm-atisis"
   },
   {
-    "id": 89,
+    "id": 93,
     "scheme_name": "\"Subsidy for Quality Certification\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Industries - Various incentives\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- All the Micro, Small, Medium and Large Industries are eligible. - The Unit should have made the investment on or after 1st April 2017. - The unit should provide at least 60% of e...",
@@ -2041,7 +2215,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/sqc-mesifai-vi"
   },
   {
-    "id": 90,
+    "id": 94,
     "scheme_name": "\"Subsidy for the Purchase of Fiber-reinforced Plastic Cattamaran/ Vallam/ Wooden Nava/ Marine Plywood Canoe With Nets\" under \"Financial Assistance for Availing Subsidy Components for the Development of Marine Fisheries\"",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should either belong to the fishermen community or be one of those professionally engaged in fishing/fish trade occupation on a full-time basis/prospective entrepre...",
@@ -2064,7 +2238,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/spfrpcvwnmpcn-faascdmf"
   },
   {
-    "id": 91,
+    "id": 95,
     "scheme_name": "\"Subsidy to Pollution Control Equipment\" under \"Motivation of Entrepreneurs to Start Industries and Fiscal Assistance to Capital Intensive Industries\"",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "- The unit should have installed pollution control equipment. - The assistance will be allowed only on the basis of expenditure incurred and eligible assets created towards install...",
@@ -2087,7 +2261,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/spce-mesifa-cii"
   },
   {
-    "id": 92,
+    "id": 96,
     "scheme_name": "\"Sugarcane Nursery Premium\" Sub-Scheme of the \"Crop Production Technology\" Scheme",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant should be a resident/native of Puducherry. - The applicant should be a Farmer.",
@@ -2110,7 +2284,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/snpsscpts"
   },
   {
-    "id": 93,
+    "id": 97,
     "scheme_name": "\"SUPER 30\" Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a resident of Tripura. 1. The applicant should be a student. 1. The applicant should belong to the Scheduled Tribe (ST)/ Scheduled Caste (SC)/ Person wit...",
@@ -2128,7 +2302,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/s30s"
   },
   {
-    "id": 94,
+    "id": 98,
     "scheme_name": "“Training in Coir” Component of the \"Development of Coir\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be a native of Puducherry Union Territory or a continuous resident for the past three years. - The applicant should be between 18 to 35 years of age. - The a...",
@@ -2150,7 +2324,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ticcotdocs"
   },
   {
-    "id": 95,
+    "id": 99,
     "scheme_name": "\"Training in Handicrafts\" Component of the \"Development Of Handicrafts\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be a native of the Union Territory of Puducherry or a continuous resident for the past three years. - The applicant should be between 18 and 35 years of age.",
@@ -2171,7 +2345,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/tihcdohs"
   },
   {
-    "id": 96,
+    "id": 100,
     "scheme_name": "\"Training in Silk\" Component of the \"Development of Silk\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The age of the applicant should be between 18 and 35 years. - The applicant should be literate. - The applicant should be a native of Puducherry or a continuous resident of Puduc...",
@@ -2194,7 +2368,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ts-ds"
   },
   {
-    "id": 97,
+    "id": 101,
     "scheme_name": "\"Vocational Training\" Component of the \"Development of Industries\" Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be between 18 and 35 years of age. - The applicant should be unemployed. - The applicant should have passed Class 10th (SSLC) passed. - The applicant should ...",
@@ -2216,7 +2390,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/vt-pudu"
   },
   {
-    "id": 98,
+    "id": 102,
     "scheme_name": "₹ 5 Lakh Insurance Cover To Farmers",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a resident farmer of Telangana. 1. The applicant should be aged between 18 and 60 years.",
@@ -2239,7 +2413,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/farmer-insurance"
   },
   {
-    "id": 99,
+    "id": 103,
     "scheme_name": "100% Penalty Mafi Yojana",
     "category": "Housing & Shelter",
     "who_is_it_for": "- The applicant must be a resident of Gujarat. - The applicant must be a beneficiary of the Gujarat Housing Board or Slum Clearance Cell. - The applicant must have pending installm...",
@@ -2261,7 +2435,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/1pmy"
   },
   {
-    "id": 100,
+    "id": 104,
     "scheme_name": "100% State Government Divyangjan Term Loan Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant must be a resident of Gujarat. - The applicant must be differently abled. - The percentage of the disability must be 40% or above. - The disability and its percenta...",
@@ -2284,7 +2458,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/sgdtly"
   },
   {
-    "id": 101,
+    "id": 105,
     "scheme_name": "108, Emergency Ambulance Service - Uttarakhand",
     "category": "Health & Wellness",
     "who_is_it_for": "1. The beneficiary must be a resident of Uttarakhand. 1. The benefit is provided to accident victims and individuals requiring emergency services.",
@@ -2303,7 +2477,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/108easuk"
   },
   {
-    "id": 102,
+    "id": 106,
     "scheme_name": "15 Days Skill Up-gradation Training",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be a registered construction worker under the Andhra Pradesh Building and Other Construction Workers Welfare Board.",
@@ -2323,7 +2497,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/15dsugt"
   },
   {
-    "id": 103,
+    "id": 107,
     "scheme_name": "25% Capital Investment Subsidy Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. Any individual above 18 years of age including Women, ex-servicemen &amp; physically handicapped is eligible to apply under the scheme. 1. New Micro or Small units engaged in ma...",
@@ -2343,7 +2517,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/25-ciss"
   },
   {
-    "id": 104,
+    "id": 108,
     "scheme_name": "40% Subsidy On Hank Yarn, Dyes & Chemicals Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. The subsidy will be available only on purchase / procurement of yarn from NHDC, Yarn Deports sanctioned by NHDC and APCO for self-consumption of Handloom Weaver Cooperative Soci...",
@@ -2365,7 +2539,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/40shydcs"
   },
   {
-    "id": 105,
+    "id": 109,
     "scheme_name": "6 Varsh Se Adhik Aayu Ke Bahuviklang Aur Mansik Roop Se Aviksit Nisaktjan Ke Liye Sahayata Anudan Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant should be a native of Madhya Pradesh. - The applicant should have a Certificate of 40 percent or more disability. - The applicant&#39;s name should be mentioned on ...",
@@ -2388,7 +2562,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/cvsaakbamrsanklsay"
   },
   {
-    "id": 106,
+    "id": 110,
     "scheme_name": "6% Interest Subsidy on Loans taken for Vehicle Purchase through Banks",
     "category": "Banking",
     "who_is_it_for": "1. The applicant must be a resident of tribal areas in Gujarat. 1. The applicant must belong to the Scheduled Tribe (ST) category. 1. The applicant must have taken a bank loan spec...",
@@ -2411,7 +2585,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/6isltvpb"
   },
   {
-    "id": 107,
+    "id": 111,
     "scheme_name": "60% and above Disability Allowances",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a resident of Tripura. 1. The applicant should be a Person with Disability. 1. The percentage of disability should be 60% and above. 1. The applicant&#39...",
@@ -2431,7 +2605,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/da-60ada"
   },
   {
-    "id": 108,
+    "id": 112,
     "scheme_name": "A Program to Provide 90 Percent Assistance in Planting Material of Horticultural Fruit Crops",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant must be a farmer. 1. The applicant must be a resident of Gujarat. 1. The applicant must purchase planting materials from approved/accredited sources.",
@@ -2454,7 +2628,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ptpapmh"
   },
   {
-    "id": 109,
+    "id": 113,
     "scheme_name": "A Scheme to Provide Assistance for Building E-Market Facilities in Market Committees",
     "category": "Agriculture",
     "who_is_it_for": "1. Co-operative Market Committees shall be eligible under this scheme. 1. The committee must operate within Gujarat.",
@@ -2477,7 +2651,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/spabem"
   },
   {
-    "id": 110,
+    "id": 114,
     "scheme_name": "Aahar Anudan Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a native of Madhya Pradesh. 1. The applicant should be a woman. 1. The applicant should be from the Baiga, Bharia or Saharia tribe. 1. The applicant or a...",
@@ -2497,7 +2671,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aaymp"
   },
   {
-    "id": 111,
+    "id": 115,
     "scheme_name": "Aaloo Ke Kufri Chipsona-1 Prabhed Ke Kshetra Vistaar Yojana",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a resident of Bihar. 1. The applicant should be a farmer. 1. The applicant must have agricultural land a minimum of 0.25 acres (0.1 ha) and a maximum of ...",
@@ -2520,7 +2694,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/akckvy"
   },
   {
-    "id": 112,
+    "id": 116,
     "scheme_name": "Aam Aadmi Bima Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant should be aged between 18 and 59 years. - The applicant should normally be the head of the family or an earning member. - The applicant’s family should be categoriz...",
@@ -2540,7 +2714,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aaby"
   },
   {
-    "id": 113,
+    "id": 117,
     "scheme_name": "Aama Kuni Pilaa",
     "category": "Women and Child",
     "who_is_it_for": "1. The beneficiary must be a child aged 0 to 3 years, residing in Odisha. 1. All children in the 0–3 years age group who are enrolled in the Poshan Tracker shall be considered as t...",
@@ -2561,7 +2735,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/akpod"
   },
   {
-    "id": 114,
+    "id": 118,
     "scheme_name": "Aamar Dukan On Wheels",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "**Eligibility** 1. The applicant should be educated unemployed youth. 1. The applicant should be a permanent resident of Assam. 1. He should attain the age of 18 years and above. 1...",
@@ -2580,7 +2754,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adow"
   },
   {
-    "id": 115,
+    "id": 119,
     "scheme_name": "Aapki Beti Hamari Beti",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "The following will be the eligibility criteria for beneficiaries under the scheme:- 1. All Scheduled Caste families whose first girl child is born on or after 22nd January 2015 sha...",
@@ -2600,7 +2774,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/abhb"
   },
   {
-    "id": 116,
+    "id": 120,
     "scheme_name": "Aapki Beti Yojana",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a native of Rajasthan. 1. The applicant should be a girl student 1. The applicant should be studying in a government school in Rajasthan. 1. The applican...",
@@ -2621,7 +2795,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aby"
   },
   {
-    "id": 117,
+    "id": 121,
     "scheme_name": "AASRA Scheme",
     "category": "Banking",
     "who_is_it_for": "- The applicant should be a permanent resident of the Union Territory of Jammu &amp; Kashmir. - All breadwinners of families whose total annual income is less than ₹75000/- are eli...",
@@ -2644,7 +2818,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aasra"
   },
   {
-    "id": 118,
+    "id": 122,
     "scheme_name": "Aastha Yojana",
     "category": "Health & Wellness",
     "who_is_it_for": "1. The applicant should be a native of Rajasthan. 1. The two or more members should be specially abled from the same family. 1. The applicant must have a disability of 40%. 1. The ...",
@@ -2665,7 +2839,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asr"
   },
   {
-    "id": 119,
+    "id": 123,
     "scheme_name": "Aatmanirbhar Gujarat Scheme for assistance to Large Industries and Thrust Sector: Assistance of Interest Subsidy",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. A new large industrial undertaking, or an existing one that undertakes expansion and/or diversification, is eligible for this scheme. 1. The large industrial undertaking must ha...",
@@ -2688,7 +2862,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agslitsis"
   },
   {
-    "id": 120,
+    "id": 124,
     "scheme_name": "Aawaas Sahayata",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a native of Madhya Pradesh. 1. The applicant should be a student. 1. The student should have passed 12th grade from a Government or Non-Government colleg...",
@@ -2707,7 +2881,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/as"
   },
   {
-    "id": 121,
+    "id": 125,
     "scheme_name": "Aawasiy Suvidha 1 – Indralok Aawasiy Yojana (Group Housing)",
     "category": "Housing & Shelter",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand.",
@@ -2728,7 +2902,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aaiay"
   },
   {
-    "id": 122,
+    "id": 126,
     "scheme_name": "Aaws Bhatta Sahayata Yojana",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must belong to the Scheduled Caste category. 1. The applicant must be admitted as a regular student in a government or recognized non-government college. 1. The ap...",
@@ -2748,7 +2922,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/absy"
   },
   {
-    "id": 123,
+    "id": 127,
     "scheme_name": "Abdul Kalam Technology Innovation National Fellowship",
     "category": "Science",
     "who_is_it_for": "1. The scheme is applicable to Indian nationals working in India in various capacities of engineering profession in publicly funded institutions. 1. The scheme is also applicable t...",
@@ -2770,7 +2944,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aktinf"
   },
   {
-    "id": 124,
+    "id": 128,
     "scheme_name": "Abhayakiranam Scheme-Financial Assistance To Destitute Widows",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a resident of Kerala State. 1. The age limit of the applicant (destitute widow) must be above 50 years. 1. The annual family income should be below ₹1,00...",
@@ -2793,7 +2967,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/as-fadw"
   },
   {
-    "id": 125,
+    "id": 129,
     "scheme_name": "Abhinandan Education Loan Subsidy Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. It is mandatory for the student to be a permanent resident of the state of Assam. 1. The student must have taken a loan from a commercial or rural bank, otherwise, he cannot ava...",
@@ -2815,7 +2989,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aelss"
   },
   {
-    "id": 126,
+    "id": 130,
     "scheme_name": "Abua Awas Yojana",
     "category": "Housing & Shelter",
     "who_is_it_for": "1. The families living in kutcha houses or without permanent housing. 1. The specially vulnerable tribal groups (PVTG), victims of natural calamities, and released bonded laborers ...",
@@ -2834,7 +3008,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aay"
   },
   {
-    "id": 127,
+    "id": 131,
     "scheme_name": "Academic Education (JKBOCWWB)",
     "category": "Education & Learning",
     "who_is_it_for": "> **For Registration as a Building/ Construction Worker -** 1. The applicant should be a resident of Jammu & Kashmir. 1. The applicant should be a Building/ Construction Worker. 1....",
@@ -2852,7 +3026,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aejkbocwwb"
   },
   {
-    "id": 128,
+    "id": 132,
     "scheme_name": "Academic Scholarship Scheme (Labor Welfare Board Madhya Pradesh)",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a child of a worker employed in an industrial institution/establishment covered under the M.P. Labour Welfare Fund Act 1982. 1. The applicant should be s...",
@@ -2875,7 +3049,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asslwbmp"
   },
   {
-    "id": 129,
+    "id": 133,
     "scheme_name": "Access to Knowledge for Technology Development and Dissemination (A2K+)",
     "category": "Education & Learning",
     "who_is_it_for": "> **For Agencies** 1. Industry Associations including Sectoral Industry Associations, Export Promotion Councils and Chambers of Commerce and Industry. 1. Central and State Governme...",
@@ -2897,7 +3071,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/a2ks"
   },
   {
-    "id": 130,
+    "id": 134,
     "scheme_name": "Accident Assistance (K.B.O.C.W.W.B)",
     "category": "Health & Wellness",
     "who_is_it_for": "&gt; ***For Registration as a Building/ Construction Worker:*** - The applicant should be a Building/ Construction Worker (Unorganised Worker). - The applicant should be a minimum ...",
@@ -2916,7 +3090,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/kaabocwwb"
   },
   {
-    "id": 131,
+    "id": 135,
     "scheme_name": "Accident Medical Assistance Scheme (PBAOCWWB)",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant should be a citizen of India. - The applicant should be registered as a Construction Worker with the Puducherry Building and Other Construction Workers Welfare Boar...",
@@ -2938,7 +3112,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/amas-pbaocwwb"
   },
   {
-    "id": 132,
+    "id": 136,
     "scheme_name": "Accident Relief Scheme",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The breadwinner of the family, whether male or female, must be an earning member. 1. The breadwinner&#39;s death was caused by an accident. 1. The family should belong to the BP...",
@@ -2958,7 +3132,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ars"
   },
   {
-    "id": 133,
+    "id": 137,
     "scheme_name": "Accidental Benefit",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "&gt; **For Registration as a Building/ Construction Worker:** - The applicant should be a resident of West Bengal. - The applicant should be a Building/ Construction Worker. - The ...",
@@ -2977,7 +3151,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adwb"
   },
   {
-    "id": 134,
+    "id": 138,
     "scheme_name": "Accidental Death Assistance for the Construction Workers",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "> **For Registration** - The applicant should be a resident of Delhi. - The applicant should be a Building/Construction Worker. - The applicant should be between 18 and 60 years. -...",
@@ -2999,7 +3173,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adacw"
   },
   {
-    "id": 135,
+    "id": 139,
     "scheme_name": "Accidental Death Benefit Scheme (PBAOCWWB)",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant should be the nominee/dependent of the deceased Construction Worker. - The Construction Worker should have been a citizen of India. - The Construction Worker should...",
@@ -3021,7 +3195,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adbs-pbaocwwb"
   },
   {
-    "id": 136,
+    "id": 140,
     "scheme_name": "Acharya Vidyasagar Gau Samvardhan Yojana",
     "category": "Agriculture",
     "who_is_it_for": "- The scheme is applicable to all the registered cow shelters, non-governmental organizations, and individuals who own cows. - The scheme is only applicable to the indigenous cows ...",
@@ -3042,7 +3216,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/avgsy"
   },
   {
-    "id": 137,
+    "id": 141,
     "scheme_name": "Additional Financial Assistance for the Children of Persons Engaged in the Cleaning Profession",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a student. 1. The applicant should be eligible for or currently receiving a scholarship under the Post-Matric Scholarship Scheme. 1. The applicant should...",
@@ -3065,7 +3239,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/pmsscpecp"
   },
   {
-    "id": 138,
+    "id": 142,
     "scheme_name": "Additional Pension to 100% Disabled Ex-Serviceman having Children",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a permanent resident of Haryana. 1. The applicant should be an Ex-serviceman. An ex-serviceman means a member of the Armed Forces who is released from se...",
@@ -3088,7 +3262,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apdesmc"
   },
   {
-    "id": 139,
+    "id": 143,
     "scheme_name": "Additional Subsidy to Establish Tourism Projects in Distant and New Ulterior Areas",
     "category": "Travel & Tourism",
     "who_is_it_for": "- The applicant must establish a Tourism Project (e.g., Hotel, Resort, etc.) as defined in the Tourism Policy. - The applicant must locate the project in an area classified as \"dis...",
@@ -3111,7 +3285,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asetpdnua"
   },
   {
-    "id": 140,
+    "id": 144,
     "scheme_name": "Adi Dravidar and Tribal Welfare Department-Hostels: Special Guides",
     "category": "Education & Learning",
     "who_is_it_for": "- The beneficiary should be a Student. - The beneficiary should be a resident of Tamil Nadu. - The beneficiary should belong to the Adi Dravidar/ Tribal community. - The beneficiar...",
@@ -3134,7 +3308,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adthsg"
   },
   {
-    "id": 141,
+    "id": 145,
     "scheme_name": "Adivasi Sanskriti Evam Kala Kendra/Majhi Bhavan, Manki Munda Bhavan, Parha Bhavan, Pargana Bhavan, Dumkuria Bhavan Evam Gosade Nirman Tatha Majhi Than Shed Nirman Yojana",
     "category": "Sports & Culture",
     "who_is_it_for": "1. The applicant should represent a village with a significant tribal population. 1. The applicant village must have recognized traditional tribal leaders, such as Manki, Munda, or...",
@@ -3157,7 +3331,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asekkmbmtsny"
   },
   {
-    "id": 142,
+    "id": 146,
     "scheme_name": "Admission in Post Matric Hostel",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should belong to the Backward Class. 1. The applicant should be studying in an educational institution located near the hostel. 1. The applicant should not be a re...",
@@ -3177,7 +3351,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aipmh"
   },
   {
-    "id": 143,
+    "id": 147,
     "scheme_name": "Admission of Adi Dravidar/Tribal Students in Plus One at Reputed Schools",
     "category": "Education & Learning",
     "who_is_it_for": "- The beneficiary should be a Student. - The beneficiary should be currently enrolled in school. - The beneficiary should be a resident of Tamil Nadu. - The beneficiary should belo...",
@@ -3199,7 +3373,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aadtsrs"
   },
   {
-    "id": 144,
+    "id": 148,
     "scheme_name": "Admission Process in All Government and Non-Government Schools of the State",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand. 1. The applicant (child) must be 6 years old to get admission in Class 1. 1. The applicant (student) must be currently registere...",
@@ -3220,7 +3394,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apiaguk"
   },
   {
-    "id": 145,
+    "id": 149,
     "scheme_name": "Advance Authorisation(AA)",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. Advance Authorisation can be issued either to a manufacturer exporter or merchant exporter tied to supporting manufacturer,. 1. Advance Authorisation for pharmaceutical products...",
@@ -3238,7 +3412,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aa"
   },
   {
-    "id": 146,
+    "id": 150,
     "scheme_name": "Advance For Purchase Or Construction Of House (APB&OCWWB)",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a permanent resident of Arunachal Pradesh. 2. The applicant must be employed in the Building and Other Construction works. 3. The applicant should be reg...",
@@ -3260,7 +3434,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apchapbandocwwb"
   },
   {
-    "id": 147,
+    "id": 151,
     "scheme_name": "Advanced Animal Breeding Scheme (Supply of Breedable Pedigree Murrah Bull on Subsidy)",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a progressive cattle breeder or a trained cow-helper. 1. The applicant should be a resident of Madhya Pradesh. 1. The applicant should be willing to main...",
@@ -3283,7 +3457,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aabssobpmbos"
   },
   {
-    "id": 148,
+    "id": 152,
     "scheme_name": "Advanced Vocational Training Scheme",
     "category": "Skills & Employment",
     "who_is_it_for": "1. The applicant should have a minimum qualification of ITI, Diploma, or Engineering in the relevant trade or branch. 1. The applicant who is currently appearing in ITI/Diploma/Eng...",
@@ -3303,7 +3477,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/avts"
   },
   {
-    "id": 149,
+    "id": 153,
     "scheme_name": "Adventure Training for Youth",
     "category": "Skills & Employment",
     "who_is_it_for": "1. The applicant must be a permanent resident of Uttarakhand. 1. The applicant must be a male or female. 1. The applicant must be between 15 to 30 years of age as on 1st March, 202...",
@@ -3322,7 +3496,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atfy"
   },
   {
-    "id": 150,
+    "id": 154,
     "scheme_name": "Advocate Graduate Stipend Gujarat",
     "category": "Public Safety",
     "who_is_it_for": "1. The applicant should be a Scheduled Tribe (ST) youth. 1. The applicant should have completed LLB degree. 1. The applicant should have obtained a charter within two years of grad...",
@@ -3344,7 +3518,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agsg"
   },
   {
-    "id": 151,
+    "id": 155,
     "scheme_name": "Advocate Grant",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a permanent resident of the Kerala State. 2. The applicant should belong to the State Backward Community of Kerala State. 3. The applicant should be a La...",
@@ -3364,7 +3538,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ag"
   },
   {
-    "id": 152,
+    "id": 156,
     "scheme_name": "AFFDF-Financial Assistance For Treatment Of Serious Diseases To Non Pensioner Ex-Servicemen (All Ranks)/Widows",
     "category": "Health & Wellness",
     "who_is_it_for": "- Applicant must be a non-pensioner ESM or his widow. - Should not be a member of ECHS (Ex-Servicemen Contributory Health Scheme) or availing AFMS (Armed Forces Medical Services) f...",
@@ -3387,7 +3561,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/affdf-serious-disease-treatment"
   },
   {
-    "id": 153,
+    "id": 157,
     "scheme_name": "Affordable Housing Component in Partnership of Pradhan Mantri Awas Yojana (Urban) under Uttarakhand Housing Policy Rules, 2024",
     "category": "Housing & Shelter",
     "who_is_it_for": "1. The beneficiary must have an annual income of less than ₹3 lakh. 1. The beneficiary must be a citizen of India. 1. The beneficiary must have been residing in Uttarakhand prior t...",
@@ -3410,7 +3584,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ahcppmay"
   },
   {
-    "id": 154,
+    "id": 158,
     "scheme_name": "Afforestation Schemes Providing Incentives And Employment To Tribals In Forest",
     "category": "Skills & Employment",
     "who_is_it_for": "- The beneficiary should be a resident of Tamil Nadu. - The beneficiary should belong to the Tribal community. - The beneficiary should be Unemployed.",
@@ -3433,7 +3607,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aspie"
   },
   {
-    "id": 155,
+    "id": 159,
     "scheme_name": "Agnipath Yojana",
     "category": "Skills & Employment",
     "who_is_it_for": "1. The applicant must be a citizen of India. 1. For the 2022 intake, the age of the applicant should be between 17.5 to 23 years. For the subsequent intakes, the age of the applica...",
@@ -3451,7 +3625,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ay"
   },
   {
-    "id": 156,
+    "id": 160,
     "scheme_name": "AGR 2 (Farm Mechanization) Scheme Of Farmers Other Than SC/ST",
     "category": "Agriculture",
     "who_is_it_for": "- The beneficiary should be a permanent resident of Gujarat State. - Any farmer of Gujarat state other than SC/ST (in 208 talukas where the Submissions on Agricultural Mechanizatio...",
@@ -3474,7 +3648,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agr2fmsfotscst"
   },
   {
-    "id": 157,
+    "id": 161,
     "scheme_name": "AGR 3 (Farm Mechanization) Scheme For ST Farmers",
     "category": "Agriculture",
     "who_is_it_for": "- The beneficiary should be a permanent resident of Gujarat State. - Any farmer of Gujarat State who belongs to the Scheduled Tribe category (in 208 talukas where the SMAM scheme i...",
@@ -3495,7 +3669,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agr3fmsstf"
   },
   {
-    "id": 158,
+    "id": 162,
     "scheme_name": "AGR 4 (Farm Mechanization) Scheme For SC Farmers",
     "category": "Agriculture",
     "who_is_it_for": "- The beneficiary should be a permanent resident of Gujarat State. - Any farmer of the state belonging to the Scheduled Caste category (in 208 talukas where the SMAM scheme is not ...",
@@ -3516,7 +3690,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agr4fmsscf"
   },
   {
-    "id": 159,
+    "id": 163,
     "scheme_name": "AGR-4 Scheduled Castes Sub-Plan for Distribution of Seeds and Fertilizers Input Kits at Subsidised Rates to Scheduled Caste Cultivators",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant must be a farmer. - The applicant must be a resident of Gujarat. - The applicant must belong to the Scheduled Caste category.",
@@ -3539,7 +3713,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/scspdsfik"
   },
   {
-    "id": 160,
+    "id": 164,
     "scheme_name": "AGR-50 Scheme-Assistance To Purchase Tractors",
     "category": "Agriculture",
     "who_is_it_for": "1. The beneficiary should be a permanent resident of Gujarat State. 1. Any farmer of Gujarat state is eligible under this scheme. 1. The beneficiary farmer has to purchase the empa...",
@@ -3560,7 +3734,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agr50s-apt"
   },
   {
-    "id": 161,
+    "id": 165,
     "scheme_name": "AGR-61 Agro Service Providers for the Purpose of Making Farming More Profitable With the Help of Farm Mechanization",
     "category": "Agriculture",
     "who_is_it_for": "> **Eligible entities:** - Primary Agricultural Cooperative Society (PACS) - Farmer Groups - Farmer Producer Companies - Cooperative Institutions - Self-Help Groups (SHGs) and Sakh...",
@@ -3583,7 +3757,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agrasp"
   },
   {
-    "id": 162,
+    "id": 166,
     "scheme_name": "Agri-Clinics And Agri-Business Centres Scheme",
     "category": "Agriculture",
     "who_is_it_for": "1. The age of the applicant must be between 18 and 60 years. 1. The applicant must qualify as one of the following - - Graduates in agriculture and allied subjects from SAUs/ Centr...",
@@ -3606,7 +3780,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/acandabc"
   },
   {
-    "id": 163,
+    "id": 167,
     "scheme_name": "Agricultural Activities for Persons with Disabilities",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a permanent resident of Haryana. 1. The applicant should have a disability of at least 40%. 1. The applicant should be above 18 years old. For persons wi...",
@@ -3629,7 +3803,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aapd"
   },
   {
-    "id": 164,
+    "id": 168,
     "scheme_name": "Agricultural Extension",
     "category": "Agriculture",
     "who_is_it_for": "1. The scheme is open to the following categories of candidates of the age group of 18 to 60 years. 1. Graduates in agriculture and allied subjects like Horticulture, Sericulture, ...",
@@ -3648,7 +3822,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ae"
   },
   {
-    "id": 165,
+    "id": 169,
     "scheme_name": "Agricultural Investment Grant (in Case of Crop Damage of 33% or More)",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant must be a resident farmer of Uttarakhand engaged in agricultural activities within the state. 1. The financial assistance will be applicable only for the area actu...",
@@ -3671,7 +3845,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aiguk"
   },
   {
-    "id": 166,
+    "id": 170,
     "scheme_name": "Agricultural Marketing Infrastructure",
     "category": "Agriculture",
     "who_is_it_for": "Anyone can apply for the scheme.",
@@ -3692,7 +3866,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ami"
   },
   {
-    "id": 167,
+    "id": 171,
     "scheme_name": "Agricultural Skill Development Training Programme For Women Farmers And Farmers",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a permanent resident of Gujarat State. 1. The farm families of women farmers, male farmers, and youth are eligible to apply.",
@@ -3715,7 +3889,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asdtpwff"
   },
   {
-    "id": 168,
+    "id": 172,
     "scheme_name": "Agriculture Academic Studies Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant/student should be a permanent resident of Meghalaya. 1. Students interested in pursuing a four-year degree course in Agriculture/Horticulture can apply under the s...",
@@ -3735,7 +3909,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aass"
   },
   {
-    "id": 169,
+    "id": 173,
     "scheme_name": "Agriculture And Processed Foods Export Promotion Scheme Of APEDA For The 15th Finance Commission Cycle (2021-22 To 2025-26)",
     "category": "Agriculture",
     "who_is_it_for": "1. APEDA registered Exporters are eligible to apply for assistance under 1(a)-(e) Central and state government institutions and public sector enterprises are eligible to apply for ...",
@@ -3758,7 +3932,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/financial-assistance-scheme"
   },
   {
-    "id": 170,
+    "id": 174,
     "scheme_name": "Agriculture Engineering (Mechanical) Scheme",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a resident of Meghalaya. 1. The applicant should be a bonafide farmer engaged in agriculture.",
@@ -3778,7 +3952,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aems"
   },
   {
-    "id": 171,
+    "id": 175,
     "scheme_name": "Agriculture Information Unit Scheme",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a resident of Meghalaya. 1. The applicant should be a bonafide farmer engaged in agriculture.",
@@ -3798,7 +3972,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aius"
   },
   {
-    "id": 172,
+    "id": 176,
     "scheme_name": "Agriculture Research Stations and Laboratories Scheme",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a permanent resident of Meghalaya. 1. The applicant should be a bonafide farmer engaged in agriculture.",
@@ -3819,7 +3993,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/arsls"
   },
   {
-    "id": 173,
+    "id": 177,
     "scheme_name": "Agro Tourism Villa Scheme",
     "category": "Travel & Tourism",
     "who_is_it_for": "**Individuals should:** 1. The applicant should be a resident of Meghalaya. 1. The applicant must be between 18 and 58 years of age. 1. The applicant should not be a defaulter at a...",
@@ -3838,7 +4012,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atvs"
   },
   {
-    "id": 174,
+    "id": 178,
     "scheme_name": "AICTE - Distinguished Chair Professor Fellowship",
     "category": "Education & Learning",
     "who_is_it_for": "1. The awardee must be a highly qualified superannuated Professional in his/her field. 1. The awardee should be an acknowledged leader (expert) in that particular field of speciali...",
@@ -3859,7 +4033,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/dcpf"
   },
   {
-    "id": 175,
+    "id": 179,
     "scheme_name": "AICTE - Grant For Augmenting Infrastructure In North Eastern Region",
     "category": "Education & Learning",
     "who_is_it_for": "- a. Government/ Government-aided technical/ engineering colleges/University Departments including Polytechnic Institutes of North East are entitled to the grant. - b. The institut...",
@@ -3882,7 +4056,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/a-gainer"
   },
   {
-    "id": 176,
+    "id": 180,
     "scheme_name": "AICTE - Scheme For Promoting Interests, Creativity And Ethics Among Students",
     "category": "Education & Learning",
     "who_is_it_for": "(a) AICTE-approved institutes with a minimum of 5 years of existence. (b) Only one proposal per institute for a club (with a minimum of student members 50) will be admissible. Inst...",
@@ -3905,7 +4079,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aicte-spices"
   },
   {
-    "id": 177,
+    "id": 181,
     "scheme_name": "AICTE - YOUTH UNDERTAKING VISIT FOR ACQUIRING KNOWLEDGE (YUVAK): STUDY TOUR OF ATAL TUNNEL, HIMACHAL PRADESH",
     "category": "Education & Learning",
     "who_is_it_for": "1. AICTE approved Institutions in the field of Technical Education having latest NIRF ranking between 001 to 500 are eligible for the grant. 1. Team of 10 Students + 1 Faculty memb...",
@@ -3928,7 +4102,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ayuvfak"
   },
   {
-    "id": 178,
+    "id": 182,
     "scheme_name": "AICTE – Mitacs Globalink Research Internship (GRI) Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a 3rd-year full-time student of an undergraduate program (B.E / B.Tech) in an AICTE-approved institution in the year of application. 1. The applicant must ...",
@@ -3950,7 +4124,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/am-gris"
   },
   {
-    "id": 179,
+    "id": 183,
     "scheme_name": "AICTE – Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
     "category": "Education & Learning",
     "who_is_it_for": "1. The candidate should be admitted to the first year of the degree-level course or the second year of the degree-level course through lateral entry in any of the AICTE-approved in...",
@@ -3973,7 +4147,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/sak-deg"
   },
   {
-    "id": 180,
+    "id": 184,
     "scheme_name": "AICTE e-Shodh Sindhu Scheme (eSS)",
     "category": "Education & Learning",
     "who_is_it_for": "1. AICTE approved Government/ Government-aided institutes. 1. The institute must have a digital library network having internet bandwidth (32 Mbps) and Wi-Fi connectivity with one ...",
@@ -3993,7 +4167,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/essstj"
   },
   {
-    "id": 181,
+    "id": 185,
     "scheme_name": "AICTE Grant for Organizing Conference",
     "category": "Education & Learning",
     "who_is_it_for": "**General Eligibility** 1. The applicant institution should be approved by the All India Council for Technical Education (AICTE). 1. The applicant institution should have at least ...",
@@ -4015,7 +4189,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/goc"
   },
   {
-    "id": 182,
+    "id": 186,
     "scheme_name": "AICTE- Technical University Joint Training Programs for Librarians",
     "category": "Education & Learning",
     "who_is_it_for": "1. AICTE approved institutions.",
@@ -4038,7 +4212,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atujtfl"
   },
   {
-    "id": 183,
+    "id": 187,
     "scheme_name": "AICTE-IDEA (Idea Development, Evaluation & Application) LAB SCHEME",
     "category": "Education & Learning",
     "who_is_it_for": "- AICTE-approved engineering colleges/ university departments in existence for having at least 10 years and at least one course with live [NBA accreditation.](https://www.nbaind.or...",
@@ -4060,7 +4234,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aiideals"
   },
   {
-    "id": 184,
+    "id": 188,
     "scheme_name": "AICTE-INAE Distinguished Visiting Professorship Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The Industry Experts should have a minimum graduate degree in engineering or an equivalent qualification. 1. The Age of a Distinguished Visiting Professor shall be in the range ...",
@@ -4082,7 +4256,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/dvps"
   },
   {
-    "id": 185,
+    "id": 189,
     "scheme_name": "AICTE-ISTE INDUCTION/REFRESHER PROGRAMME SCHEME",
     "category": "Education & Learning",
     "who_is_it_for": "1. AICTE approved institutions/University departments imparting technical education. 1. Coordinator must be a full time regular faculty with adequate experience in teaching and res...",
@@ -4103,7 +4277,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/iirps"
   },
   {
-    "id": 186,
+    "id": 190,
     "scheme_name": "AICTE-Margdarshan scheme",
     "category": "Education & Learning",
     "who_is_it_for": "> **For Margdarshan Institute or Mentor Institute(MI):** - The institution, i.e. university, institute, college should have been approved by AICTE. AICTE approval is not mandatory ...",
@@ -4122,7 +4296,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ams"
   },
   {
-    "id": 187,
+    "id": 191,
     "scheme_name": "AICTE-National Initiative for Training of Technical Teachers (for Inductee Teachers) Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. All the teachers working in technical institutions/universities imparting technical education [(as defined in Section 2(h) of AICTE Act 1987).](https://www.aicte-india.org/downl...",
@@ -4145,7 +4319,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/nift"
   },
   {
-    "id": 188,
+    "id": 192,
     "scheme_name": "AICTE-PROFESSIONAL DEVELOPMENT SCHEME",
     "category": "Education & Learning",
     "who_is_it_for": "1. Full time regular faculty from the AICTE approved Institute/AICTE approved University Department (with at least 5 years of existence). 1. The officers of Assistant Director and ...",
@@ -4165,7 +4339,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/pds"
   },
   {
-    "id": 189,
+    "id": 193,
     "scheme_name": "AICTE-QUALITY IMPROVEMENT (FOREIGN UNIVERSITY) PROGRAMME",
     "category": "Education & Learning",
     "who_is_it_for": "1. A full time regular/permanent faculty members of AICTE recognized Degree Level Colleges. 1. The candidate should possess three years teaching experience at graduate level. 1. Sh...",
@@ -4187,7 +4361,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/qipfu"
   },
   {
-    "id": 190,
+    "id": 194,
     "scheme_name": "AICTE-SHORT TERM TRAINING PROGRAMME (STTP) (UT-J&K,LADAKH AND NER)",
     "category": "Education & Learning",
     "who_is_it_for": "- **For Institution:** AICTE approved institutions.- **For Faculty:** All teachers, supporting technical and administrative staff in areas of technical education. **Note:** Maximum...",
@@ -4210,7 +4384,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asttpsu"
   },
   {
-    "id": 191,
+    "id": 195,
     "scheme_name": "AICTE-Swanath Scholarship Scheme For Students",
     "category": "Education & Learning",
     "who_is_it_for": "1. The candidate should be one of the following: (i) an orphan, OR (ii) whose either or both parents died due to Covid 19, OR (iii) Ward of Armed Forces and Central Paramilitary Fo...",
@@ -4231,7 +4405,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aicte-ssss"
   },
   {
-    "id": 192,
+    "id": 196,
     "scheme_name": "AICTE-Technical Book Writing & Translation Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The Faculty- retired or working in AICTE approved institutions (Degree/Diploma/Pharmacy/Management/Architecture etc.) or researchers of suchinstitutions. 1. The proposed author(...",
@@ -4253,7 +4427,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atbwt"
   },
   {
-    "id": 193,
+    "id": 197,
     "scheme_name": "AICTE-Training programs for Physical Education Trainers/Sport-Games Teachers/Director of Sports",
     "category": "Education & Learning",
     "who_is_it_for": "1. AICTE approved technical institutions.",
@@ -4276,7 +4450,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atppe"
   },
   {
-    "id": 194,
+    "id": 198,
     "scheme_name": "Akanksha Housing Scheme",
     "category": "Housing & Shelter",
     "who_is_it_for": "All serving State Govt. employees as defined in West Bengal Service Rules, except those State Govt. employees who have their own housing scheme such as `Pratyasha’ for Policemen or...",
@@ -4294,7 +4468,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ahs"
   },
   {
-    "id": 195,
+    "id": 199,
     "scheme_name": "Akanksha Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "Prescribed Qualification:- - The applicant will have to register his profile in the website www.tribal.mp.gov.in/MPTAAS of the Sarvapatham Department. - The applicant should be a n...",
@@ -4312,7 +4486,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aks"
   },
   {
-    "id": 196,
+    "id": 200,
     "scheme_name": "Akhil Bharatiya Civil Services Pratiyogita",
     "category": "Sports & Culture",
     "who_is_it_for": "1. The applicant must be an employee of a government department in Uttarakhand.",
@@ -4333,7 +4507,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/abcsp"
   },
   {
-    "id": 197,
+    "id": 201,
     "scheme_name": "Akhil Bharatiya Samanvit Anusandhan Pariyojana - Veer Chandra Singh Garhwali Uttarakhand University of Horticulture and Forestry",
     "category": "Skills & Employment",
     "who_is_it_for": "1. All farmers in Uttarakhand are eligible to receive the benefits.",
@@ -4356,7 +4530,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/absap"
   },
   {
-    "id": 198,
+    "id": 202,
     "scheme_name": "Akhil Bhartiya Kisan Mela and Krishi Udyog Pradarshani",
     "category": "Agriculture",
     "who_is_it_for": "1. Participants should be farmers, farmer entrepreneurs, or agriculture-related firms interested in showcasing and promoting the latest agricultural technologies.",
@@ -4379,7 +4553,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aikmkue"
   },
   {
-    "id": 199,
+    "id": 203,
     "scheme_name": "Akhil Bhartiya Sanskrit Kavi Sammelan",
     "category": "Education & Learning",
     "who_is_it_for": "1. The fifteen Sanskrit poets from Uttarakhand and other states, who compose and recite poetry in Sanskrit, are invited.",
@@ -4400,7 +4574,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asksy"
   },
   {
-    "id": 200,
+    "id": 204,
     "scheme_name": "Akhil Bhartiya Veda Sammelan and Akhil Bhartiya Jyotish Vastu Sammelan",
     "category": "Education & Learning",
     "who_is_it_for": "1. Scholars engaged in the study, teaching, propagation, and research of the Vedas, Astrology, and Vastu Shastra will be eligible to participate in the respective conference.",
@@ -4422,7 +4596,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/abvsabjvs"
   },
   {
-    "id": 201,
+    "id": 205,
     "scheme_name": "AlCTE - Distinguished Professional Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must have made unparalleled technical or professional contributions to society in their respective fields. 1. The applicant should have acknowledged leader (Profes...",
@@ -4445,7 +4619,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adps"
   },
   {
-    "id": 202,
+    "id": 206,
     "scheme_name": "All Goa Classical Dance Competition",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant should be a local student. - The applicant should be between 12 and 20 years of age.",
@@ -4465,7 +4639,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agcdc"
   },
   {
-    "id": 203,
+    "id": 207,
     "scheme_name": "All Goa One-Act Play Competition in Konkani",
     "category": "Sports & Culture",
     "who_is_it_for": "- The applicant must be an individual, club, or association. - The applicant must present a One-Act Play in Konkani language. - The applicant must ensure the play duration is not l...",
@@ -4484,7 +4658,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agoapck"
   },
   {
-    "id": 204,
+    "id": 208,
     "scheme_name": "Allotment of Canteens",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand.",
@@ -4502,7 +4676,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/acuk"
   },
   {
-    "id": 205,
+    "id": 209,
     "scheme_name": "Allotment of Commercial Godown",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand. 1. The applicant must hold a valid trader’s license issued by the Mandi Committee.",
@@ -4521,7 +4695,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/acg"
   },
   {
-    "id": 206,
+    "id": 210,
     "scheme_name": "Allotment of Shops in Kisan Bazaar",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand.",
@@ -4544,7 +4718,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asfm"
   },
   {
-    "id": 207,
+    "id": 211,
     "scheme_name": "Allowance for 100% Blind",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a resident of Tripura. 1. The applicant should be 100% visually handicapped. 1. The applicant&#39;s age should be 10 years and above. 1. The annual incom...",
@@ -4564,7 +4738,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/tpsftbp"
   },
   {
-    "id": 208,
+    "id": 212,
     "scheme_name": "Allowance To Dwarf",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "**Eligibility Criteria** 1. The applicant should be a Domicile of Haryana State and should have been residing in Haryana State for the last year at the time of submission of the ap...",
@@ -4583,7 +4757,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atd"
   },
   {
-    "id": 209,
+    "id": 213,
     "scheme_name": "Allowance To Eunuchs Scheme",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a permanent resident/domicile of Haryana State and has been residing in Haryana State for the last 5 years at the time of submission of the application. ...",
@@ -4603,7 +4777,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aes"
   },
   {
-    "id": 210,
+    "id": 214,
     "scheme_name": "Alpasankhyak Post-Maitrik Chhaatravrtti Yojana",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a native of the minority category of Madhya Pradesh. 1. The total annual income of the applicant&#39;s parents and guardian should not exceed ₹2,00,000/-...",
@@ -4624,7 +4798,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apmcy"
   },
   {
-    "id": 211,
+    "id": 215,
     "scheme_name": "Alpsankhyak Merit-Cum-Means Chatravriti Yojana",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a native of the minority category of Madhya Pradesh. 1. The total annual income of the parents and guardians of the applicant should not exceed ₹2,50,000...",
@@ -4645,7 +4819,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/amcmcy"
   },
   {
-    "id": 212,
+    "id": 216,
     "scheme_name": "Alpsankhyak Muslim Parityaqta/Talaqshuda Mahila Sahayata Yojana",
     "category": "Women and Child",
     "who_is_it_for": "1. The applicant should be a resident of Bihar. 2. The applicant should be a Muslim woman from a minority community. 3. The Muslim woman should fall under one of the following cate...",
@@ -4668,7 +4842,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/amptmsy"
   },
   {
-    "id": 213,
+    "id": 217,
     "scheme_name": "Alpshankhyak Vikas Nidhi",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The project must benefit notified religious/linguistic minority communities in Uttarakhand. - The project must address critical gaps in education, livelihoods, or social welfare....",
@@ -4690,7 +4864,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/avn"
   },
   {
-    "id": 214,
+    "id": 218,
     "scheme_name": "Ambedkar DBT Voucher Scheme",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a resident of Rajasthan. 1. The applicant should belong to Scheduled Caste (SC), Scheduled Tribe (ST), Other Backward Class (OBC), Most Backward Class (M...",
@@ -4712,7 +4886,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/adbtvs"
   },
   {
-    "id": 215,
+    "id": 219,
     "scheme_name": "Ambedkar Fellowship Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant should be a native of Rajasthan. 1. The applicant should belong to the Scheduled Caste (SC) category. 1. The applicant should have completed a postgraduate degree ...",
@@ -4731,7 +4905,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/afs-sc"
   },
   {
-    "id": 216,
+    "id": 220,
     "scheme_name": "Ambedkar International Scholarship - SC",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a resident of Rajasthan. 1. The applicant must belong to the Scheduled Caste (SC) category. 1. The applicant must have completed a postgraduate degree from...",
@@ -4750,7 +4924,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ais-sc"
   },
   {
-    "id": 217,
+    "id": 221,
     "scheme_name": "Ambedkar Social Innovation and Incubation Mission (ASIIM)",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "***The following SC / SC Divyang youth would be eligible for support under ASIIM:*** - Youth who have been identified by the TBIs, Atal Incubation Centers (AICs), Technology / Indu...",
@@ -4773,7 +4947,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asiim"
   },
   {
-    "id": 218,
+    "id": 222,
     "scheme_name": "Ambubhai Purani Award",
     "category": "Sports & Culture",
     "who_is_it_for": "1. The applicant should be a male individual. 1. The applicant should have performed excellent work in the field of Gymnasiums (Akhadas).",
@@ -4792,7 +4966,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apyg"
   },
   {
-    "id": 219,
+    "id": 223,
     "scheme_name": "Amended Technology Upgradation Fund",
     "category": "Banking",
     "who_is_it_for": "> **Eligible Entities** - Units must be registered under the Companies Act or as per MSME definitions. - Units must have an acknowledgment of IEM (Industrial Entrepreneur Memorandu...",
@@ -4815,7 +4989,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atuf"
   },
   {
-    "id": 220,
+    "id": 224,
     "scheme_name": "Amit Gautam Memorial Scholarship (B.Tech in Electronics Engineering – 4th Year)",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a student. 1. The applicant must be enrolled in the 4th year of the B.Tech (Electronics Engineering) course at Govind Ballabh Pant University of Agricultur...",
@@ -4838,7 +5012,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agmsbtechuk"
   },
   {
-    "id": 221,
+    "id": 225,
     "scheme_name": "Amma Two Wheeler Scheme for Working Women",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a native of and residing in Tamil Nadu. 1. The applicant should be in the age group of 18 to 40 years. 1. The applicant should know how to drive and poss...",
@@ -4861,7 +5035,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atwsfww"
   },
   {
-    "id": 222,
+    "id": 226,
     "scheme_name": "Andaman & Nicobar Bed & Breakfast / Home Stay Establishment Scheme",
     "category": "Travel & Tourism",
     "who_is_it_for": "1. A person holding property in A & N and willing to use a part of it to provide accommodation for Guests (Tourists) can Register the same under the Bed and Breakfast (B & B) Schem...",
@@ -4884,7 +5058,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/acbbhses"
   },
   {
-    "id": 223,
+    "id": 227,
     "scheme_name": "Andaman & Nicobar Islands Scheme for Health Insurance",
     "category": "Health & Wellness",
     "who_is_it_for": "The persons/patients of the following categories are eligible to avail the benefits under the scheme: 1. The person who belongs to the BPL category settled in the A&amp;N Islands c...",
@@ -4905,7 +5079,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/anishi"
   },
   {
-    "id": 224,
+    "id": 228,
     "scheme_name": "Anganwadi Workers Welfare Fund",
     "category": "Women and Child",
     "who_is_it_for": "1. The applicant must be a resident of Uttarakhand. 1. The applicant must be an Anganwadi woman worker/mini worker/assistant working on an honorarium basis. 1. The applicant must h...",
@@ -4928,7 +5102,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/awwfu"
   },
   {
-    "id": 225,
+    "id": 229,
     "scheme_name": "Animal Husbandry",
     "category": "Agriculture",
     "who_is_it_for": "- The beneficiary should be a resident of Tamil Nadu. - The beneficiary should be a Farmer. - The beneficiary should belong to the Adi Dravidar/Tribal community.",
@@ -4947,7 +5121,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ahtn"
   },
   {
-    "id": 226,
+    "id": 230,
     "scheme_name": "Animal Husbandry: Assistance to Small and Marginal Farmers",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant must be a Small or Marginal Farmer from Uttarakhand who has lost their milk, agricultural, or haulage animals due to a notified natural disaster.",
@@ -4970,7 +5144,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ahsmfuk"
   },
   {
-    "id": 227,
+    "id": 231,
     "scheme_name": "Annai Teresa Ninaivu Marriage Assistance Scheme for Orphan Girls-I",
     "category": "Women and Child",
     "who_is_it_for": "1. The applicant should be a girl. 1. The applicant should be an orphan. 1. The bride should be 18 years or above at the time of marriage.",
@@ -4993,7 +5167,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atnmasfogi"
   },
   {
-    "id": 228,
+    "id": 232,
     "scheme_name": "Annal Ambedkar Business Champions Scheme",
     "category": "Business & Entrepreneurship",
     "who_is_it_for": "1. The applicant should be a resident of the State of Tamil Nadu. 1. The beneficiaries shall be persons belonging to SC/ST communities. Enterprises supported under the scheme shall...",
@@ -5013,7 +5187,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aabcs"
   },
   {
-    "id": 229,
+    "id": 233,
     "scheme_name": "Annal Gandhi Memorial Award",
     "category": "Education & Learning",
     "who_is_it_for": "- The beneficiary should be a resident of Tamil Nadu. - The beneficiary should be a Student. - The beneficiary should belong to the SC/ST (Hindu Adi Dravidar) community. - The bene...",
@@ -5033,7 +5207,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agma"
   },
   {
-    "id": 230,
+    "id": 234,
     "scheme_name": "Annapurna Scheme: Seed Exchange Programme",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant must belong to the Scheduled Caste or Scheduled Tribe category. - The applicant must be a small or marginal farmer. - The applicant must be unable to afford the pur...",
@@ -5055,7 +5229,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/as-sep"
   },
   {
-    "id": 231,
+    "id": 235,
     "scheme_name": "Annapurna Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "- The applicant must be a woman. - The applicant must be aged between 25 to 60 years, - The applicant must not be in any permanent government employment getting regular salary/ pen...",
@@ -5074,7 +5248,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aywb"
   },
   {
-    "id": 232,
+    "id": 236,
     "scheme_name": "Annath Pension Yojana (JBOCWWB)",
     "category": "Banking",
     "who_is_it_for": "1. The deceased should have been domiciled in the state of Jharkhand. 1. The deceased should have been a Registered Worker with the &#39;Jharkhand Building and Other Construction W...",
@@ -5097,7 +5271,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apy-jbocwwb"
   },
   {
-    "id": 233,
+    "id": 237,
     "scheme_name": "Annual Medical Assistance Scheme (BBOCWWB)",
     "category": "Skills & Employment",
     "who_is_it_for": "- The applicant should be a worker. - The worker should be engaged in building or construction work. - The worker should be registered with the \"Bihar Building & Other Construction...",
@@ -5120,7 +5294,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/amapbbocwwb"
   },
   {
-    "id": 234,
+    "id": 238,
     "scheme_name": "Annual Tour to the Differently Abled Persons",
     "category": "Transport & Infrastructure",
     "who_is_it_for": "- The applicant should be a Native/Resident of the Union Territory of Puducherry for at least 5 years. - The annual income of the applicant should not exceed ₹ 75,000/-. - The appl...",
@@ -5143,7 +5317,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/atdap"
   },
   {
-    "id": 235,
+    "id": 239,
     "scheme_name": "Antarjatiye Vivah Protsahan Anudan Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The bride and groom should be residents of Bihar. 1. The marriage should be an inter-caste marriage. 1. At the time of marriage, the bride should be at least 18 years old, and t...",
@@ -5165,7 +5339,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/avpay"
   },
   {
-    "id": 236,
+    "id": 240,
     "scheme_name": "Antayoshti Sahayata Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The deceased should have been a domicile in the state of Jharkhand. 1. The deceased should have been a worker registered with the &#39;Jharkhand Building and Other Construction ...",
@@ -5185,7 +5359,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asy"
   },
   {
-    "id": 237,
+    "id": 241,
     "scheme_name": "Antheyesthi Anudan Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be a voluntary organization recognized by the state government. 1. The voluntary organization should be registered under the Societies Act. 1. The voluntary...",
@@ -5205,7 +5379,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aayr"
   },
   {
-    "id": 238,
+    "id": 242,
     "scheme_name": "Anti Bird Net",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant should be a native of Rajasthan. 1. The applicant must have ownership of cultivable land, his own fruit orchard, and an irrigation source.",
@@ -5224,7 +5398,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/abn"
   },
   {
-    "id": 239,
+    "id": 243,
     "scheme_name": "Antim Sans‍kar Yojana ​",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. Construction worker must be registered with labor department. 1. Beneficiary must not be received assistance for last rites from any other department.",
@@ -5244,7 +5418,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asymp"
   },
   {
-    "id": 240,
+    "id": 244,
     "scheme_name": "Antya Sanskar Sahay Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The deceased or the applicant should be from a Scheduled Tribe Family. 1. The annual family income of the deceased or the applicant shall not exceed ₹ 3,00,000. > **Special Case...",
@@ -5265,7 +5439,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/assy-goa"
   },
   {
-    "id": 241,
+    "id": 245,
     "scheme_name": "Antyeshthi Sahay Yojana",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant must be a resident of Gujarat. 1. The applicant must be the heir of a deceased senior citizen. 1. The deceased must have been a beneficiary of old-age assistance.",
@@ -5285,7 +5459,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/asygsw"
   },
   {
-    "id": 242,
+    "id": 246,
     "scheme_name": "Antyodaya Gruha Yojana: Construction of New House",
     "category": "Agriculture",
     "who_is_it_for": "1. The applicant household must be residing in rural Odisha and must be houseless or living in a kutcha house. 1. The applicant household should belong to at least one of the follo...",
@@ -5308,7 +5482,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/agy"
   },
   {
-    "id": 243,
+    "id": 247,
     "scheme_name": "Anya Pichhda Varg Kalyan Chhatravaas",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a resident of Bihar. 1. The applicant’s age should be between 11 to 40 years. 1. The applicant should belong to the Backward Class (BC) or Extremely Backwa...",
@@ -5331,7 +5505,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apvkc"
   },
   {
-    "id": 244,
+    "id": 248,
     "scheme_name": "APJ Abdul Kalam Scholarship",
     "category": "Education & Learning",
     "who_is_it_for": "1. The applicant must be a permanent resident of Kerala. 1. The applicant must be a regular/scheduled student. 1. The applicant should belong to a religious minority community (Mus...",
@@ -5350,7 +5524,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/apjkrl"
   },
   {
-    "id": 245,
+    "id": 249,
     "scheme_name": "Aponar Apon Ghar",
     "category": "Banking",
     "who_is_it_for": "1. The applicants must be permanent residents of Assam state. 1. The applicants must avail the housing loan from any Scheduled Commercial Bank, Regional Rural Banks, Assam Cooperat...",
@@ -5371,7 +5545,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aag"
   },
   {
-    "id": 246,
+    "id": 250,
     "scheme_name": "Appointment of Contract Sports Coaches",
     "category": "Sports & Culture",
     "who_is_it_for": "1. The applicant must be a sportsperson or a coach from Uttarakhand. 1. The applicant must be between 21 and 70 years of age. 1. The applicant must possess the relevant educational...",
@@ -5392,7 +5566,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/ckpkn"
   },
   {
-    "id": 247,
+    "id": 251,
     "scheme_name": "ARAVANAIPPU",
     "category": "Women and Child",
     "who_is_it_for": "- The applicant should be a citizen of India. - The applicant should be a native of Puducherry by virtue of birth or continuous residence of not less than five years. - The applica...",
@@ -5412,7 +5586,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/a-pudu"
   },
   {
-    "id": 248,
+    "id": 252,
     "scheme_name": "Aravanaippu Illam",
     "category": "Social welfare & Empowerment",
     "who_is_it_for": "1. The applicant should be lacking basic needs and proper care in society. 1. The applicant should be 20 years or above in age. 1. The applicant should not be suffering from commun...",
@@ -5433,7 +5607,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aillam"
   },
   {
-    "id": 249,
+    "id": 253,
     "scheme_name": "Arivu Education Loan Scheme",
     "category": "Education & Learning",
     "who_is_it_for": "1. The student should belong to the State Religious Minority Community. 1. The student should be a permanent resident of the State. 1. The annual income of the family should not ex...",
@@ -5456,7 +5630,7 @@ export const SCHEMES_DATABASE: SchemeDatabaseRecord[] = [
     "official_url": "https://www.myscheme.gov.in/schemes/aels"
   },
   {
-    "id": 250,
+    "id": 254,
     "scheme_name": "Arka Vertical Garden",
     "category": "Agriculture",
     "who_is_it_for": "- The applicant must be a resident of Kerala. - The applicant must not have availed Arka Vertical Garden structure during the previous year.",

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { LanguageCode, SchemeInfo, UserState } from './types';
 import { storageService } from './services/storageService';
 import { schemeDatabaseService } from './services/schemeDatabaseService';
+import { schemeSearchService } from './services/schemeSearchService';
 import { SCHEMES_DATA, getLocalizedScheme } from './data/schemes';
 import { SUPPORTED_LANGUAGES } from './data/languages';
 import { TRANSLATIONS } from './data/translations';
@@ -131,18 +132,30 @@ export const App: React.FC = () => {
   const handleVoiceSearchQuery = (query: string) => {
     analyticsService.trackNeedChosen('voice_search', query, userState.selectedLanguage);
     setCurrentVoiceQuery(query);
-    // Find relevant scheme
-    const lower = query.toLowerCase();
-    if (lower.includes('pregnancy') || lower.includes('mother') && lower.includes('baby')) {
-      setSelectedSchemeId('scheme-maternity-care');
-    } else if (lower.includes('pension') || lower.includes('old age') || lower.includes('widow')) {
-      setSelectedSchemeId('scheme-elderly-pension');
-    } else if (lower.includes('health') || lower.includes('hospital') || lower.includes('doctor')) {
-      setSelectedSchemeId('scheme-health-care');
+    // Find best matching scheme using multilingual search
+    const matches = schemeSearchService.search(query, { limit: 1 });
+    if (matches && matches.length > 0) {
+      setSelectedSchemeId(matches[0].slug_id || String(matches[0].id));
     } else {
-      setSelectedSchemeId('scheme-education-girl');
+      const lower = query.toLowerCase();
+      if (lower.includes('pregnancy') || (lower.includes('mother') && lower.includes('baby'))) {
+        setSelectedSchemeId('scheme-maternity-care');
+      } else if (lower.includes('pension') || lower.includes('old age') || lower.includes('widow')) {
+        setSelectedSchemeId('scheme-elderly-pension');
+      } else if (lower.includes('health') || lower.includes('hospital') || lower.includes('doctor')) {
+        setSelectedSchemeId('scheme-health-care');
+      } else {
+        setSelectedSchemeId('scheme-education-girl');
+      }
     }
     setCurrentScreen('chat');
+  };
+
+  // Home Screen: Individual Scheme Card Clicked
+  const handleSelectSchemeId = (schemeId: string) => {
+    analyticsService.trackNeedChosen('scheme_click', schemeId, userState.selectedLanguage);
+    setSelectedSchemeId(schemeId);
+    setCurrentScreen('scheme-detail');
   };
 
   // Chat Screen -> Scheme Detail
@@ -291,6 +304,7 @@ export const App: React.FC = () => {
             currentLanguage={userState.selectedLanguage}
             userName={userState.phoneNumber}
             onSelectService={handleSelectService}
+            onSelectSchemeId={handleSelectSchemeId}
             onVoiceSearchQuery={handleVoiceSearchQuery}
             onOpenPointAndAsk={() => setCurrentScreen('point-and-ask')}
             onOpenTrustedHelper={() => setCurrentScreen('trusted-helper')}
@@ -386,7 +400,11 @@ export const App: React.FC = () => {
         onClose={() => setIsLanguageModalOpen(false)}
         selectedLanguage={userState.selectedLanguage}
         onSelectLanguage={(newLang) => {
-          updateState({ selectedLanguage: newLang });
+          if (currentScreen === 'detective') {
+            handleConfirmLanguage(newLang);
+          } else {
+            updateState({ selectedLanguage: newLang });
+          }
         }}
       />
 

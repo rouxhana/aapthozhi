@@ -7,12 +7,35 @@ export interface DetectionResult {
   transcript: string;
   isRealMicrophone: boolean;
   scriptName: string;
+  /** Top 3 acoustic/classifier language candidates (ordered most likely first) for low-confidence recovery */
+  topCandidates?: LanguageCode[];
+  /** Optional custom language name when user speaks/types a language outside the 14 built-in UI languages (e.g. Nepali, Bhojpuri, French, Spanish, Arabic) */
+  customLanguageName?: string;
+  /** Optional BCP-47 speech code (e.g. 'fr-FR', 'ne-NP', 'es-ES') for TTS */
+  customSpeechLang?: string;
 }
+
+export const SCRIPT_NAMES: Record<LanguageCode, string> = {
+  ta: 'Tamil (தமிழ்)',
+  hi: 'Hindi (हिन्दी)',
+  bn: 'Bengali (বাংলা)',
+  te: 'Telugu (తెలుగు)',
+  mr: 'Marathi (मराठी)',
+  kn: 'Kannada (ಕನ್ನಡ)',
+  gu: 'Gujarati (ગુજરાતી)',
+  ml: 'Malayalam (മലയാളം)',
+  pa: 'Punjabi (ਪੰਜਾਬੀ)',
+  od: 'Odia (ଓଡ଼ିଆ)',
+  as: 'Assamese (অসমীয়া)',
+  ur: 'Urdu (اردو)',
+  hinglish: 'Hinglish',
+  en: 'English',
+};
 
 // Regex ranges for Indian scripts
 const SCRIPT_RANGES = {
   ta: /[\u0B80-\u0BFF]/g, // Tamil
-  hi_mr: /[\u0900-\u097F]/g, // Devanagari (Hindi, Marathi)
+  hi_mr: /[\u0900-\u0963\u0966-\u097F]/g, // Devanagari (excluding shared danda U+0964/U+0965)
   bn_as: /[\u0980-\u09FF]/g, // Bengali, Assamese
   te: /[\u0C00-\u0C7F]/g, // Telugu
   kn: /[\u0C80-\u0CFF]/g, // Kannada
@@ -20,295 +43,218 @@ const SCRIPT_RANGES = {
   ml: /[\u0D00-\u0D7F]/g, // Malayalam
   pa: /[\u0A00-\u0A7F]/g, // Gurmukhi (Punjabi)
   od: /[\u0B00-\u0B7F]/g, // Odia
-  ur: /[\u0600-\u06FF]/g, // Perso-Arabic (Urdu)
+  ur: /[\u0600-\u06FF]/g, // Perso-Arabic (Urdu, Arabic, Kashmiri, Sindhi, Persian)
 };
 
-// Marathi distinctive Devanagari vocabulary
-const MARATHI_DEVANAGARI_WORDS = new Set([
-  'नमस्कार',
-  'मदत',
-  'हवी',
-  'मुलगी',
-  'मुलीच्या',
-  'मुलीसाठी',
-  'शिक्षणासाठी',
-  'कागदपत्रे',
-  'केंद्रात',
-  'ताई',
-  'आहे',
-  'आहेत',
-  'काय',
-  'कसे',
-  'योजना',
-  'शासकीय',
-  'पाहिजे',
-  'करा',
-  'माहिती',
-  'अर्ज',
-  'मिळेल',
-  'गावात',
-  'शाळा',
-  'आरोग्य',
-  'पेन्शन',
-  'माझ्या',
-  'सरकारी',
-  'दाखला',
-  'रेशन',
-  'आधार',
-  'फॉर्म',
+// Non-Indic, non-Latin scripts (Chinese, Japanese, Korean, Cyrillic, Greek, Thai, Hebrew)
+const OTHER_WORLD_SCRIPT_REGEX = /[\u0370-\u03FF\u0400-\u04FF\u0590-\u05FF\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/;
+
+// Truly distinctive Marathi Devanagari words (NEVER include shared Hindi words like सरकारी, योजना, आधार, फॉर्म, नमस्कार!)
+const MARATHI_DISTINCTIVE_WORDS = new Set([
+  'आहे', 'आहेत', 'नाही', 'नाहीत', 'मला', 'माझ्या', 'माझी', 'माझा', 'माझे',
+  'तुम्ही', 'तुम्हाला', 'तुमच्या', 'तुमची', 'तुमचा', 'आमच्या', 'आम्हाला',
+  'मुलगी', 'मुलीच्या', 'मुलीसाठी', 'मुलीला', 'मुलासाठी', 'बहिणीसाठी',
+  'शिक्षणासाठी', 'हवी', 'हवे', 'हवा', 'पाहिजे', 'पाहिजेत', 'नको',
+  'काय', 'कसे', 'कशी', 'कसा', 'कोणत्या', 'कोणती', 'कोणते', 'कुठे', 'केव्हा', 'किती',
+  'ताई', 'करा', 'करावे', 'करायचे', 'मिळेल', 'मिळते', 'मिळतात', 'सांगा', 'सांगाल',
+  'दाखला', 'कागदपत्रे', 'गावात', 'शिलाई', 'गरोदर', 'शासकीय', 'शिष्यवृत्ती',
+  'केंद्रात', 'बँकेत', 'शाळेत', 'दवाखाना', 'शेगडी', 'लग्न', 'पैसे', 'धान्य',
+  'आणि', 'पण', 'किंवा', 'अर्जदार', 'येथे', 'तिथे', 'इथे', 'असते', 'होते', 'झाले',
+  'माहितीसाठी', 'मदतीसाठी', 'योजनेची', 'योजनेसाठी', 'काढायचे', 'भरायचा',
 ]);
 
-// Multilingual Romanized Phonetic Keywords Dictionaries
-const ROMAN_VOCABULARY: Record<LanguageCode, string[]> = {
+// Truly distinctive Hindi Devanagari words
+const HINDI_DISTINCTIVE_WORDS = new Set([
+  'हूँ', 'हूं', 'है', 'हैं', 'था', 'थी', 'थे', 'होगा', 'होगी', 'होंगे',
+  'मुझे', 'मेरा', 'मेरी', 'मेरे', 'हमारा', 'हमारी', 'हमें', 'आपको', 'आपका', 'आपकी', 'आपके',
+  'चाहिए', 'चाहिये', 'कैसे', 'क्या', 'कहाँ', 'कहां', 'क्यों', 'कब', 'कौन', 'कितना', 'कितनी',
+  'बेटी', 'बेटियों', 'बेटा', 'पढ़ाई', 'दीदी', 'बहन', 'भैया',
+  'बताइए', 'बताइये', 'बताओ', 'बताएं', 'बताये', 'सकती', 'सकता', 'सकते',
+  'मिलेगा', 'मिलेगी', 'मिलता', 'मिलती', 'मिलते', 'करना', 'करें', 'करूँ', 'करवा', 'खुलवा', 'बनवा',
+  'के', 'लिए', 'की', 'का', 'को', 'में', 'से', 'पर', 'नहीं', 'और', 'या', 'यह', 'वह',
+  'अपना', 'अपनी', 'अपने', 'यहाँ', 'वहाँ', 'कृपया', 'नमस्ते', 'सवाल', 'जवाब', 'दस्तावेज़',
+  'चूल्हा', 'गर्भवती', 'सिलाई', 'पक्का', 'मकान', 'बचत', 'खाता', 'छूट', 'मुफ़्त', 'मुफ्त',
+]);
+
+// Distinctive Nepali Devanagari markers
+const NEPALI_DISTINCTIVE_WORDS = new Set([
+  'छ', 'छु', 'छन्', 'छैन', 'तपाईं', 'तपाईंको', 'मेरो', 'हाम्रो', 'कसरी', 'केही', 'गर्न', 'चाहन्छु', 'नेपाल', 'नेपाली',
+]);
+
+// Distinctive Assamese words (beyond unique letters ৰ and ৱ)
+const ASSAMESE_DISTINCTIVE_WORDS = new Set([
+  'আঁচনি', 'ছোৱালী', 'ছোৱালীৰ', 'বাইদেউ', 'মই', 'মোৰ', 'আপোনাৰ', 'আপোনাক', 'আপুনি',
+  'লাগে', 'পোৱা', 'কৰিব', 'পাৰিব', 'পাৰে', 'সোধক', 'কওক', 'হয়', 'নহয়', 'কেনেদৰে',
+  'পঢ়াশুনা', 'বিনামূলীয়া', 'চৰকাৰী', 'ওচৰৰ', 'নমস্কাৰ', 'সাহায্য', 'বেংকত', 'পইচা',
+  'চিলাই', 'চৌকা', 'দিয়ক', 'দিয়ে', 'থাকে', 'যাব', 'যাওক', 'আছে', 'নেকি', 'কেনেকৈ',
+]);
+
+// Distinctive Bengali words
+const BENGALI_DISTINCTIVE_WORDS = new Set([
+  'প্রকল্প', 'মেয়ে', 'মেয়ের', 'মেয়েদের', 'দিদি', 'আমি', 'আমার', 'আপনার', 'আপনাকে', 'আপনি',
+  'চাই', 'দরকার', 'কিভাবে', 'কীভাবে', 'পড়াশোনা', 'পড়াশোনা', 'বিনামূল্যে', 'সরকারি',
+  'কাছের', 'নমস্কার', 'সাহায্য', 'হবে', 'পাওয়া', 'পাওয়া', 'যায়', 'যায়', 'যাবে',
+  'বলুন', 'জানতে', 'করতে', 'পারি', 'পারেন', 'নেই', 'টাকা', 'সেলাই', 'উনুন', 'রান্না',
+  'কন্যাশ্রী', 'স্বাস্থ্যসাথী', 'করে', 'করুন', 'দেওয়া', 'দেওয়া', 'জন্য', 'কী',
+]);
+
+// Distinctive Urdu characters (not used in standard Arabic) and common Urdu words
+const URDU_SPECIFIC_CHARS = /[ٹڈڑںےہھپچژگ]/;
+const URDU_COMMON_WORDS = new Set([
+  'ہے', 'ہیں', 'تھا', 'تھی', 'تھے', 'کا', 'کی', 'کے', 'کو', 'میں', 'سے', 'پر', 'نہیں',
+  'مجھے', 'میرا', 'میری', 'آپ', 'اپنی', 'اپنا', 'چاہیے', 'کیسے', 'کیا', 'کہاں', 'کون',
+  'مدد', 'تعلیم', 'سرکاری', 'بیٹی', 'بہن', 'پنشن', 'راشن', 'گیس', 'بینک', 'آدھار',
+  'اسکیم', 'امداد', 'مفت', 'سلائی', 'حمل', 'علاج', 'قرض', 'مکان', 'بتائیں', 'کریں',
+]);
+
+// Multilingual Romanized Phonetic Vocabulary Dictionaries (distinctive words per language)
+const ROMAN_VOCABULARY: Record<Exclude<LanguageCode, 'en'>, string[]> = {
   te: [
-    'namaskaram',
-    'namaskaramu',
-    'sahayam',
-    'sahayamu',
-    'kavali',
-    'ammaayi',
-    'ammayi',
-    'chaduvu',
-    'pathakam',
-    'pathakalu',
-    'darakhasthu',
-    'darakhastu',
-    'meeseva',
-    'sachivalayam',
-    'vidya',
-    'aarogya',
-    'pinchanu',
-    'pension',
-    'pedalu',
-    'illu',
-    'pelli',
-    'thalli',
-    'pillalu',
-    'yojana',
-    'telugu',
-    'cheppandi',
-    'andi',
-    'kavale',
-    'naaku',
-    'biddalu',
-    'sarkari',
-    'prabhutva',
-    'kendra',
+    'namaskaram', 'namaskaramu', 'sahayam', 'sahayamu', 'kavali', 'kavale', 'kavalante',
+    'ammaayi', 'ammayi', 'kumarte', 'kuthuru', 'kosam', 'chaduvu', 'pathakam', 'pathakalu',
+    'darakhasthu', 'darakhastu', 'meeseva', 'sachivalayam', 'aarogya', 'pinchanu', 'pedalu',
+    'illu', 'pelli', 'thalli', 'pillalu', 'telugu', 'cheppandi', 'andi', 'naaku', 'naku', 'naa',
+    'biddalu', 'prabhutva', 'ela', 'enti', 'emiti', 'ekkadiki', 'vellali', 'akka', 'kuttumashinu',
+    'poyyi', 'biyyam', 'runam', 'dabbu', 'podupu', 'garbhavathi', 'vaidyam', 'asupathri', 'unnadi',
   ],
   ta: [
-    'vanakkam',
-    'thozhi',
-    'udavi',
-    'udhavi',
-    'vendum',
-    'vendume',
-    'magal',
-    'magalin',
-    'padipu',
-    'palli',
-    'thittam',
-    'thittangal',
-    'kalvi',
-    'maruthuva',
-    'pengal',
-    'maniyum',
-    'arangu',
-    'vinnappam',
-    'tamil',
-    'solunga',
-    'sollungko',
-    'kudumbam',
-    'kidaikuma',
-    'enakku',
-    'arasiyal',
-    'sarkaar',
-    'seva',
-    'aadhaar',
+    'vanakkam', 'thozhi', 'udavi', 'udhavi', 'vendum', 'venum', 'vendume',
+    'magal', 'magalin', 'magalukku', 'padipu', 'padippu', 'palli', 'kalluri',
+    'thittam', 'thittangal', 'kalvi', 'maruthuva', 'maruthuvamanai', 'pengal',
+    'vinnappam', 'tamil', 'solunga', 'sollunga', 'sollungo', 'kudumbam', 'kidaikuma',
+    'enakku', 'enaku', 'epdi', 'eppadi', 'enna', 'enge', 'yaar', 'akka', 'thayyal',
+    'aduppu', 'samayal', 'panam', 'semipu', 'kadan', 'veedu', 'oivuthiyam', 'muthiyor',
+    'kaimpen', 'karppam', 'thaai', 'kuzhandhai', 'arisi', 'udavithogai', 'irukku', 'irukkira',
   ],
   kn: [
-    'namaskara',
-    'sahaya',
-    'beku',
-    'bekagide',
-    'magalu',
-    'shaale',
-    'shikshana',
-    'yojane',
-    'mahile',
-    'aarogya',
-    'dakhale',
-    'kendra',
-    'kannada',
-    'heli',
-    'dayavittu',
-    'sarakara',
-    'yavudu',
-    'nanna',
-    'madat',
-    'karnatak',
-    'sahayavu',
+    'namaskara', 'sahaya', 'beku', 'bekagide', 'magalu', 'shaale', 'shikshana',
+    'yojane', 'mahile', 'dakhale', 'kannada', 'heli', 'dayavittu', 'sarakara',
+    'yavudu', 'nanna', 'nanage', 'hege', 'yenu', 'enu', 'yelli', 'elli', 'karnataka',
+    'holige', 'aduge', 'ulithaya', 'maduve', 'hana', 'saala', 'mane', 'aaspathre',
+    'garbhini', 'taayi', 'magu', 'akki', 'paditara', 'vidyarthivethana', 'sigutte',
   ],
   mr: [
-    'namaskar',
-    'madat',
-    'havi',
-    'mulgi',
-    'mulisathi',
-    'shikshan',
-    'shikshanasathi',
-    'aahe',
-    'kaay',
-    'tai',
-    'dakhla',
-    'yojana',
-    'mahila',
-    'arogya',
-    'kam',
-    'shasan',
-    'marathi',
-    'kasa',
-    'kashi',
-    'pahije',
-    'sanga',
-    'gav',
-    'mazya',
-    'shaskiya',
-    'sarkari',
-    'kagadpatre',
+    'madat', 'havi', 'have', 'mulgi', 'mulisathi', 'mulichya', 'shikshan', 'shikshanasathi',
+    'aahe', 'aahet', 'nahi', 'kaay', 'kay', 'tai', 'dakhla', 'shasan', 'marathi',
+    'kasa', 'kashi', 'kase', 'pahije', 'sanga', 'mala', 'mazya', 'mazi', 'maza',
+    'shaskiya', 'kagadpatre', 'tumhi', 'tumhala', 'kuthe', 'shivan', 'shegdi',
+    'lagna', 'garbhodar', 'aai', 'baal', 'rugnalaya', 'dhanya', 'tandul', 'karja',
+    'vyavasay', 'bachat', 'gat', 'shishyavrutti', 'milate', 'milel',
   ],
   hi: [
-    'namaste',
-    'madad',
-    'chahiye',
-    'beti',
-    'padhai',
-    'shiksha',
-    'kendra',
-    'bataiye',
-    'dastavej',
-    'mahila',
-    'kripya',
-    'kaise',
-    'hoga',
-    'swasthya',
-    'hindi',
-    'mujhe',
+    // Romanized Hindi is classified as 'hinglish' below; keep minimal unique markers only if needed
   ],
   bn: [
-    'nomoshkar',
-    'namaskar',
-    'sahajjo',
-    'chaye',
-    'meye',
-    'meyeder',
-    'porashona',
-    'prakalpa',
-    'bangla',
-    'janan',
-    'amar',
-    'dorkar',
+    'nomoshkar', 'sahajjo', 'shahajjo', 'chaye', 'chai', 'meye', 'meyeder', 'meyer',
+    'porashona', 'prakalpa', 'prokolpo', 'bangla', 'bengali', 'janan', 'amar', 'amake',
+    'apnar', 'dorkar', 'kibhabe', 'kivabe', 'kothay', 'kemon', 'bolun', 'taka', 'selai',
+    'unun', 'ranna', 'kanyashree', 'swasthyasathi', 'sonchoy', 'biye', 'chikitsha',
+    'shastho', 'bhatta', 'bidhoba', 'bari', 'chaal', 'gom', 'pabo', 'korbo', 'hobe',
   ],
   gu: [
-    'namaste',
-    'madad',
-    'joiye',
-    'dikri',
-    'bhanatar',
-    'gujarati',
-    'sahay',
-    'kaho',
-    'mane',
+    'joiye', 'joie', 'dikri', 'dikari', 'bhanatar', 'bhantar', 'gujarati', 'sahay',
+    'kaho', 'mane', 'mari', 'maate', 'mate', 'tamne', 'kevi', 'rite', 'kyathi', 'shu', 'chhe', 'che', 'behen',
+    'chulo', 'rasoi', 'silai', 'garbhvati', 'lagna', 'rupiya', 'dava', 'sarvar',
+    'anaj', 'chokha', 'dhiran', 'vepar', 'makan', 'malse', 'karvu', 'kem', 'cho',
   ],
   ml: [
-    'namaskaram',
-    'sahayam',
-    'venam',
-    'makal',
-    'makalude',
-    'padanam',
-    'paditham',
-    'padhathi',
-    'malayalam',
-    'sahayikumo',
-    'enikku',
+    'venam', 'vendath', 'makal', 'makalude', 'ente', 'njan', 'ningal', 'aanu', 'undu', 'illa',
+    'avashyamundu', 'avashyam', 'thudarpadanam', 'thudarpadanathinu', 'padanam', 'paditham', 'padhathi',
+    'malayalam', 'sahayikumo', 'enikku', 'eniku', 'engane', 'entha', 'enthu', 'evide',
+    'chechi', 'thayyal', 'aduppu', 'sampadyam', 'kalyanam', 'panam', 'garbhini',
+    'prasavam', 'amma', 'kunju', 'chikitsa', 'ashupathri', 'ari', 'vaypa', 'kudumbashree',
+    'veedu', 'kittum', 'cheyyanam', 'parayu', 'akshaya', 'namaskaram', 'sahayam',
   ],
   pa: [
-    'sat',
-    'sri',
-    'akal',
-    'madad',
-    'chahidi',
-    'dhee',
-    'parhai',
-    'yojna',
-    'punjabi',
-    'dasso',
+    'sat', 'sri', 'akal', 'chahidi', 'chahida', 'dhee', 'parhai', 'punjabi', 'dasso',
+    'daso', 'mainu', 'menu', 'kive', 'kiven', 'kithe', 'ki', 'hai', 'bhenji', 'bhain',
+    'chulha', 'rasoi', 'kapde', 'darzi', 'bacht', 'vyah', 'paise', 'garbhvati',
+    'janepa', 'ilaj', 'dawai', 'kanak', 'chaul', 'karza', 'vapar', 'makan', 'milegi',
   ],
   ur: [
-    'assalam',
-    'alaikum',
-    'madad',
-    'chahiye',
-    'beti',
-    'taleem',
-    'imdad',
-    'urdu',
-    'hukumat',
+    'assalam', 'alaikum', 'salam', 'salaam', 'walaikum', 'adaab', 'taleem', 'imdad',
+    'urdu', 'hukumat', 'wazifa', 'behan', 'shukriya', 'meherbani', 'hamal', 'zachgi',
+    'qarz', 'karobar', 'bewa', 'buzurg', 'dawa', 'aspatal', 'chahiye',
   ],
   od: [
-    'namaskar',
-    'sahajya',
-    'darkar',
-    'jhia',
-    'pathapadhara',
-    'odia',
-    'kuha',
+    'sahajya', 'darkar', 'darakar', 'jhia', 'jhiara', 'pathapadhara', 'pathapadha',
+    'odia', 'oriya', 'kuha', 'kuhantu', 'mote', 'mora', 'apana', 'kemiti', 'kouthi',
+    'kana', 'bhauni', 'chuli', 'rosei', 'silei', 'luga', 'bahaghara', 'tanka',
+    'garbhabati', 'prasaba', 'chikitsa', 'chaula', 'runa', 'ghara', 'miliba', 'karibi',
   ],
   as: [
-    'namaskar',
-    'sahay',
-    'lage',
-    'suwali',
-    'shikshar',
-    'achoni',
-    'asomiya',
+    'lage', 'suwali', 'sowali', 'shikshar', 'achoni', 'asoni', 'asomiya', 'assamese',
+    'mok', 'mur', 'apunar', 'kenekoi', 'kene', 'kot', 'ki', 'baideu', 'koak', 'kobo',
+    'choka', 'silai', 'kapor', 'biya', 'poisa', 'chikitsha', 'saul', 'ghar', 'pam', 'koribo',
   ],
   hinglish: [
-    'namaste',
-    'madad',
-    'chahiye',
-    'beti',
-    'padhai',
-    'batao',
-    'karo',
-    'mujhe',
-  ],
-  en: [
-    'hello',
-    'daughter',
-    'education',
-    'government',
-    'scheme',
-    'assistance',
-    'pension',
-    'hospital',
-    'card',
-    'scholarship',
-    'school',
-    'college',
-    'money',
-    'child',
-    'children',
-    'mother',
-    'apply',
-    'application',
-    'need',
-    'help',
-    'tell',
-    'want',
-    'give',
+    'namaste', 'madad', 'chahiye', 'chahie', 'beti', 'padhai', 'padhaai', 'batao', 'bataiye',
+    'karo', 'karna', 'karein', 'mujhe', 'meri', 'mera', 'mere', 'apni', 'apna', 'apne',
+    'kaise', 'kya', 'kahan', 'kaha', 'kab', 'kyun', 'kaun', 'kitna', 'kitni', 'didi',
+    'behen', 'sarkari', 'yojana', 'yojna', 'milega', 'milegi', 'milta', 'milti', 'sakti',
+    'sakta', 'hai', 'hain', 'hoon', 'hun', 'nahi', 'nahin', 'k liye', 'liye', 'ke', 'ki',
+    'mein', 'me', 'se', 'ko', 'aur', 'ya', 'bahut', 'chulha', 'silai', 'garbhvati',
+    'shadi', 'shaadi', 'paise', 'bachat', 'khata', 'vidhwa', 'vriddha', 'buzurg',
+    'ilaj', 'dawai', 'aspatal', 'anaj', 'chawal', 'gehun', 'karz', 'vyapar', 'makan',
+    'ghar', 'pakka', 'dastavej', 'kagaz', 'form', 'banwana', 'banwayein', 'khulwana',
+    'chhatravritti', 'poshan', 'shukriya', 'dhanyawad', 'kripya', 'plz', 'btao', 'bta',
   ],
 };
+
+// Direct local detection for popular world Latin languages (0ms, works even if Gemini detector is rate-limited)
+const WORLD_LATIN_LANGS: { name: string; speechLang: string; words: Set<string> }[] = [
+  {
+    name: 'French',
+    speechLang: 'fr-FR',
+    words: new Set(['bonjour', 'bonsoir', 'merci', 'comment', 'pourquoi', 'pouvez', 'vous', 'voudrais', 'besoin', 'aide', 'fille', 'gouvernement', 'quelle', 'quelles', 'puis', 'obtenir', 'pour', 'les', 'des', 'une']),
+  },
+  {
+    name: 'Spanish',
+    speechLang: 'es-ES',
+    words: new Set(['hola', 'gracias', 'como', 'puedo', 'quiero', 'necesito', 'ayuda', 'para', 'gobierno', 'beca', 'hija', 'donde', 'cuales', 'buenos', 'dias', 'documentos', 'solicitar', 'una', 'que']),
+  },
+  {
+    name: 'German',
+    speechLang: 'de-DE',
+    words: new Set(['hallo', 'danke', 'bitte', 'wie', 'kann', 'ich', 'brauche', 'hilfe', 'regierung', 'tochter', 'wo', 'welche', 'guten', 'tag', 'fuer', 'mein', 'meine']),
+  },
+  {
+    name: 'Portuguese',
+    speechLang: 'pt-BR',
+    words: new Set(['ola', 'obrigado', 'obrigada', 'posso', 'preciso', 'ajuda', 'governo', 'filha', 'onde', 'quais', 'bom', 'dia', 'como', 'documentos']),
+  },
+  {
+    name: 'Italian',
+    speechLang: 'it-IT',
+    words: new Set(['ciao', 'grazie', 'come', 'posso', 'vorrei', 'aiuto', 'governo', 'figlia', 'dove', 'quali', 'buongiorno']),
+  },
+];
+
+// Neutral domain words commonly typed in Latin script by speakers of ANY Indian language
+const NEUTRAL_DOMAIN_WORDS = new Set([
+  'gas', 'cylinder', 'lpg', 'ujjwala', 'pmuy', 'sukanya', 'ssy', 'pragati', 'aicte', 'nsp',
+  'pmmvy', 'matru', 'vandana', 'vishwakarma', 'silai', 'sewing', 'machine', 'ayushman',
+  'pmjay', 'ration', 'card', 'nfsa', 'mudra', 'loan', 'shg', 'lakhpati', 'didi', 'awas',
+  'pmay', 'pension', 'aadhaar', 'aadhar', 'pan', 'bank', 'account', 'passbook', 'csc',
+  'anganwadi', 'asha', 'sakhi', 'otp', 'helpline', 'scholarship', 'education', 'health',
+  'maternity', 'housing', 'savings', 'hospital', 'doctor', 'school', 'college', 'fees',
+  'scheme', 'schemes', 'free', 'form', 'apply', 'status', 'online', 'offline', 'ok', 'yes',
+  'no', 'hi', 'hello', 'hey', 'thanks', 'thank',
+]);
+
+// Strong English grammar/function words that indicate an actual English sentence
+const ENGLISH_GRAMMAR_WORDS = new Set([
+  'the', 'is', 'are', 'was', 'were', 'am', 'be', 'been', 'being',
+  'what', 'how', 'where', 'when', 'why', 'who', 'which', 'whose',
+  'can', 'could', 'would', 'should', 'will', 'shall', 'may', 'might', 'must',
+  'do', 'does', 'did', 'have', 'has', 'had',
+  'this', 'that', 'these', 'those', 'there', 'here',
+  'with', 'from', 'about', 'into', 'under', 'through', 'between', 'during', 'before', 'after',
+  'please', 'want', 'need', 'tell', 'explain', 'show', 'give', 'find', 'know', 'understand',
+  'daughter', 'mother', 'father', 'husband', 'wife', 'family', 'woman', 'women', 'girl', 'girls', 'child', 'children', 'pregnant', 'elderly', 'widow',
+  'government', 'eligibility', 'eligible', 'documents', 'document', 'required', 'needed', 'benefits', 'benefit', 'process', 'steps', 'details', 'information', 'support', 'assistance', 'guidance',
+  'my', 'our', 'your', 'her', 'his', 'their', 'they', 'we', 'she', 'he', 'you', 'for', 'and', 'but', 'not', 'all', 'any', 'some', 'much', 'many',
+]);
 
 class VoiceDetectionService {
   private recognition: any = null;
@@ -316,6 +262,11 @@ class VoiceDetectionService {
   private mediaStream: MediaStream | null = null;
   private audioContext: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
+  private mediaRecorder: MediaRecorder | null = null;
+  private vadTimer: number | null = null;
+  private maxRecordTimer: number | null = null;
+  private acousticSessionId = 0;
+  private acousticStoppedManually = false;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -333,6 +284,338 @@ class VoiceDetectionService {
   public isSpeechRecognitionSupported(): boolean {
     if (typeof window === 'undefined') return false;
     return !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
+  }
+
+  public isAcousticDetectionSupported(): boolean {
+    if (typeof window === 'undefined') return false;
+    return !!(
+      navigator.mediaDevices &&
+      typeof navigator.mediaDevices.getUserMedia === 'function' &&
+      typeof (window as any).MediaRecorder !== 'undefined' &&
+      geminiService.isAvailable()
+    );
+  }
+
+  private blobToBase64(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const dataUrl = String(reader.result || '');
+        const idx = dataUrl.indexOf(',');
+        resolve(idx >= 0 ? dataUrl.slice(idx + 1) : dataUrl);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  /**
+   * FAST & ULTRA-PRECISE INITIAL ACOUSTIC LANGUAGE DETECTION (Step 1)
+   * Uses a single shared MediaStream for:
+   *  1. Real-time waveform volume callback
+   *  2. Smart Voice Activity Detection (VAD) — auto-stops ~1.0s after user finishes speaking
+   *  3. Native raw-audio Gemini multimodal language ID + transcription (NO en-IN Web Speech garbling!)
+   *  4. Deterministic Unicode script cross-verification for zero mistakes
+   */
+  public async startAcousticAutoDetection(callbacks: {
+    onStage: (stage: 'listening' | 'hearing' | 'analyzing') => void;
+    onVolume: (level: number) => void;
+    onInterim?: (text: string) => void;
+    onResult: (result: DetectionResult) => void;
+    onError: (error: string) => void;
+    preferredLangCode?: LanguageCode | 'auto';
+  }): Promise<void> {
+    const { onStage, onVolume, onInterim, onResult, onError, preferredLangCode } = callbacks;
+
+    // If raw-audio multimodal detection isn't available (offline or unsupported), fall back seamlessly to Web Speech API
+    if (!this.isAcousticDetectionSupported()) {
+      onStage('listening');
+      this.startAudioVisualizer(onVolume);
+      await this.startListening(
+        (interim) => onInterim?.(interim),
+        onResult,
+        onError,
+        preferredLangCode === 'auto' ? undefined : preferredLangCode
+      );
+      return;
+    }
+
+    // Stop any previous recording/recognition cleanly
+    this.stopListening();
+    const mySession = ++this.acousticSessionId;
+    this.acousticStoppedManually = false;
+    this.isListening = true;
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+
+      if (this.acousticSessionId !== mySession) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      this.mediaStream = stream;
+      onStage('listening');
+
+      // Pick fastest compact audio MIME type supported by browser
+      const preferredTypes = [
+        'audio/webm;codecs=opus',
+        'audio/webm',
+        'audio/mp4',
+        'audio/ogg;codecs=opus',
+      ];
+      const chosenMime =
+        preferredTypes.find((t) => (window as any).MediaRecorder.isTypeSupported?.(t)) || '';
+
+      const chunks: Blob[] = [];
+      const recorder = chosenMime
+        ? new MediaRecorder(stream, { mimeType: chosenMime, audioBitsPerSecond: 32000 })
+        : new MediaRecorder(stream);
+      this.mediaRecorder = recorder;
+
+      recorder.ondataavailable = (ev: BlobEvent) => {
+        if (ev.data && ev.data.size > 0) {
+          chunks.push(ev.data);
+        }
+      };
+
+      // Set up single shared AudioContext + AnalyserNode for BOTH visualizer and fast VAD
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      let hasHeardSpeech = false;
+      let speechStartMs = 0;
+      let lastSpeechMs = 0;
+      let consecutiveSpeechFrames = 0;
+      const startMs = Date.now();
+      let stopTriggered = false;
+
+      const triggerStop = () => {
+        if (stopTriggered || this.acousticSessionId !== mySession) return;
+        stopTriggered = true;
+        if (this.vadTimer) {
+          clearInterval(this.vadTimer);
+          this.vadTimer = null;
+        }
+        if (this.maxRecordTimer) {
+          clearTimeout(this.maxRecordTimer);
+          this.maxRecordTimer = null;
+        }
+        if (recorder.state !== 'inactive') {
+          try {
+            recorder.stop();
+          } catch {
+            // ignore
+          }
+        }
+      };
+
+      if (AudioCtx) {
+        this.audioContext = new AudioCtx();
+        const source = this.audioContext.createMediaStreamSource(stream);
+        this.analyser = this.audioContext.createAnalyser();
+        this.analyser.fftSize = 256;
+        source.connect(this.analyser);
+
+        const timeData = new Uint8Array(this.analyser.fftSize);
+        const freqData = new Uint8Array(this.analyser.frequencyBinCount);
+
+        // Adaptive noise floor calibration over first 250ms
+        let ambientNoiseSum = 0;
+        let ambientSamples = 0;
+
+        this.vadTimer = window.setInterval(() => {
+          if (this.acousticSessionId !== mySession || !this.analyser || stopTriggered) return;
+
+          this.analyser.getByteTimeDomainData(timeData);
+          this.analyser.getByteFrequencyData(freqData);
+
+          // Calculate normalized RMS amplitude (0..100)
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const centered = (timeData[i] - 128) / 128;
+            sumSq += centered * centered;
+          }
+          const rms = Math.sqrt(sumSq / timeData.length) * 100;
+
+          // Visual wave bar level
+          let fSum = 0;
+          for (let i = 0; i < freqData.length; i++) fSum += freqData[i];
+          const avgFreq = fSum / freqData.length;
+          onVolume(Math.min(100, Math.round((avgFreq / 96) * 100)));
+
+          const now = Date.now();
+          const elapsed = now - startMs;
+
+          // Calibrate ambient noise floor briefly at start
+          if (elapsed < 280) {
+            ambientNoiseSum += rms;
+            ambientSamples++;
+            return;
+          }
+
+          const noiseFloor = ambientSamples > 0 ? ambientNoiseSum / ambientSamples : 1.5;
+          const speechThreshold = Math.max(2.6, noiseFloor * 2.1);
+
+          if (rms >= speechThreshold) {
+            consecutiveSpeechFrames++;
+            lastSpeechMs = now;
+            if (!hasHeardSpeech && consecutiveSpeechFrames >= 3) {
+              hasHeardSpeech = true;
+              speechStartMs = now;
+              onStage('hearing');
+            }
+          } else {
+            consecutiveSpeechFrames = 0;
+            // Auto-stop quickly (~950ms of silence) once user has spoken at least 550ms
+            if (hasHeardSpeech && now - speechStartMs >= 550 && now - lastSpeechMs >= 950) {
+              triggerStop();
+            } else if (!hasHeardSpeech && elapsed >= 4200) {
+              // No speech heard after 4.2s — stop cleanly
+              triggerStop();
+            }
+          }
+        }, 60);
+      }
+
+      // Hard upper cap of 5.0 seconds so detection is ALWAYS fast
+      this.maxRecordTimer = window.setTimeout(() => {
+        triggerStop();
+      }, 5000);
+
+      recorder.onstop = async () => {
+        // Release microphone tracks immediately once recording stops!
+        this.cleanupAcousticResources();
+        this.isListening = false;
+
+        if (this.acousticSessionId !== mySession) return;
+
+        // If user cancelled or never spoke (and didn't manually finish)
+        if (!hasHeardSpeech && !this.acousticStoppedManually) {
+          onError('no-speech');
+          return;
+        }
+
+        const audioBlob = new Blob(chunks, { type: chosenMime || 'audio/webm' });
+        if (audioBlob.size < 1200) {
+          onError('no-speech');
+          return;
+        }
+
+        onStage('analyzing');
+
+        try {
+          const base64 = await this.blobToBase64(audioBlob);
+          if (this.acousticSessionId !== mySession) return;
+
+          const audioRes = await geminiService.detectLanguageFromAudio(
+            base64,
+            audioBlob.type || 'audio/webm'
+          );
+
+          if (this.acousticSessionId !== mySession) return;
+
+          if (!audioRes || audioRes.isSilenceOrNoise || !audioRes.transcript) {
+            onError('no-speech');
+            return;
+          }
+
+          // Double cross-verification: verify BOTH spokenPhonetics (lexical words) AND native transcript!
+          // Prevents close sister-language confusion (e.g. Telugu vs Kannada, Gujarati vs Marathi)
+          let finalLang: LanguageCode = audioRes.languageCode;
+          let finalConfidence = audioRes.confidence;
+
+          if (audioRes.spokenPhonetics) {
+            const phoneticCheck = this.classifyLanguageFromText(
+              audioRes.spokenPhonetics,
+              audioRes.languageCode
+            );
+            if (phoneticCheck.detectedLang === audioRes.languageCode) {
+              finalConfidence = Math.max(finalConfidence, 98);
+            } else if (
+              audioRes.confidence < 95 &&
+              phoneticCheck.confidence >= 95 &&
+              phoneticCheck.detectedLang !== 'en' &&
+              phoneticCheck.detectedLang !== 'hinglish'
+            ) {
+              // Only override when acoustic confidence is below 95% and lexical vocabulary decisively identifies a sister language
+              finalLang = phoneticCheck.detectedLang;
+              finalConfidence = Math.max(finalConfidence, 95);
+            }
+          } else {
+            const scriptCheck = this.classifyLanguageFromText(
+              audioRes.transcript,
+              audioRes.languageCode
+            );
+            const hasNativeIndicScript =
+              /[\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F\u0A80-\u0AFF\u0A00-\u0A7F\u0B00-\u0B7F\u0600-\u06FF\u0980-\u09FF\u0900-\u0963\u0966-\u097F]/.test(
+                audioRes.transcript
+              );
+            if (hasNativeIndicScript && scriptCheck.confidence >= 96 && scriptCheck.detectedLang === audioRes.languageCode) {
+              finalConfidence = Math.max(finalConfidence, 98);
+            }
+          }
+
+          onResult({
+            detectedLang: finalLang,
+            confidence: finalConfidence,
+            transcript: audioRes.transcript,
+            isRealMicrophone: true,
+            scriptName: SCRIPT_NAMES[finalLang] || audioRes.languageName,
+            topCandidates: audioRes.topCandidates,
+          });
+        } catch (err: any) {
+          console.warn('[VoiceDetectionService] Acoustic detection failed:', err);
+          onError(err?.message || 'Acoustic language detection failed.');
+        }
+      };
+
+      recorder.start(150);
+    } catch (err: any) {
+      this.cleanupAcousticResources();
+      this.isListening = false;
+      console.warn('[VoiceDetectionService] Microphone access failed:', err);
+      onError(err?.name === 'NotAllowedError' ? 'not-allowed' : err?.message || 'Microphone unavailable.');
+    }
+  }
+
+  /**
+   * Immediately finish an in-progress acoustic recording and analyze what the user just spoke (zero wait!).
+   */
+  public finishAcousticDetectionNow(): void {
+    this.acousticStoppedManually = true;
+    if (this.vadTimer) {
+      clearInterval(this.vadTimer);
+      this.vadTimer = null;
+    }
+    if (this.maxRecordTimer) {
+      clearTimeout(this.maxRecordTimer);
+      this.maxRecordTimer = null;
+    }
+    if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
+      try {
+        this.mediaRecorder.stop();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  private cleanupAcousticResources(): void {
+    if (this.vadTimer) {
+      clearInterval(this.vadTimer);
+      this.vadTimer = null;
+    }
+    if (this.maxRecordTimer) {
+      clearTimeout(this.maxRecordTimer);
+      this.maxRecordTimer = null;
+    }
+    this.mediaRecorder = null;
+    this.stopAudioVisualizer();
   }
 
   /**
@@ -365,7 +648,6 @@ class VoiceDetectionService {
     }
 
     try {
-      // Abort any existing recognition instance to prevent "already started" errors
       if (this.recognition) {
         try {
           this.recognition.abort();
@@ -381,7 +663,6 @@ class VoiceDetectionService {
       this.recognition.maxAlternatives = 3;
       this.isListening = true;
 
-      // Locale mapping for Web Speech API
       const localeMap: Record<string, string> = {
         ta: 'ta-IN',
         hi: 'hi-IN',
@@ -394,6 +675,7 @@ class VoiceDetectionService {
         pa: 'pa-IN',
         ur: 'ur-IN',
         od: 'or-IN',
+        or: 'or-IN',
         as: 'as-IN',
         hinglish: 'hi-IN',
         en: 'en-IN',
@@ -402,16 +684,9 @@ class VoiceDetectionService {
       if (preferredLangCode && preferredLangCode !== 'auto' && localeMap[preferredLangCode]) {
         this.recognition.lang = localeMap[preferredLangCode];
       } else {
-        // Multi-accent neutral recognition: use browser locale or Indian English (en-IN)
-        // NEVER hardcode 'hi-IN' which forcibly translates all non-Hindi languages into Devanagari Hindi!
-        const navLang = typeof navigator !== 'undefined' ? (navigator.language || '') : '';
-        if (navLang.startsWith('ta')) this.recognition.lang = 'ta-IN';
-        else if (navLang.startsWith('te')) this.recognition.lang = 'te-IN';
-        else if (navLang.startsWith('kn')) this.recognition.lang = 'kn-IN';
-        else if (navLang.startsWith('mr')) this.recognition.lang = 'mr-IN';
-        else if (navLang.startsWith('bn')) this.recognition.lang = 'bn-IN';
-        else if (navLang.startsWith('hi')) this.recognition.lang = 'hi-IN';
-        else this.recognition.lang = 'en-IN';
+        const navLang = typeof navigator !== 'undefined' ? (navigator.language || '').toLowerCase() : '';
+        const prefix = navLang.split('-')[0];
+        this.recognition.lang = localeMap[prefix] || 'en-IN';
       }
 
       this.recognition.onresult = (event: any) => {
@@ -430,52 +705,27 @@ class VoiceDetectionService {
         onInterim(currentTranscript);
 
         if (finalTranscript) {
-          const classified = this.classifyLanguageFromText(
-            finalTranscript,
-            preferredLangCode as LanguageCode
-          );
-
-          // Check if native script was recognized (e.g. Tamil தமிழ், Telugu తెలుగు, Kannada ಕನ್ನಡ, etc.)
-          const hasNativeScript = finalTranscript.match(
-            /[\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F\u0A80-\u0AFF\u0A00-\u0A7F\u0B00-\u0B7F\u0600-\u06FF\u0980-\u09FF\u0900-\u097F]/
-          );
-
-          // If native script or English is detected, it's 100% conclusive
-          if (hasNativeScript || classified.detectedLang === 'en' || !geminiService.isAvailable()) {
-            onResult({
-              ...classified,
-              transcript: finalTranscript,
-              isRealMicrophone: true,
-            });
-          } else {
-            // For Romanized speech without native script, verify with Gemini in background for perfection
-            geminiService
-              .detectLanguageWithGemini(finalTranscript)
-              .then((geminiRes) => {
-                if (geminiRes && geminiRes.languageCode) {
-                  onResult({
-                    detectedLang: geminiRes.languageCode,
-                    confidence: geminiRes.confidence || 98,
-                    transcript: finalTranscript,
-                    isRealMicrophone: true,
-                    scriptName: geminiRes.languageName,
-                  });
-                } else {
-                  onResult({
-                    ...classified,
-                    transcript: finalTranscript,
-                    isRealMicrophone: true,
-                  });
-                }
-              })
-              .catch(() => {
-                onResult({
-                  ...classified,
-                  transcript: finalTranscript,
-                  isRealMicrophone: true,
-                });
+          this.detectLanguageAsync(finalTranscript, preferredLangCode as LanguageCode | 'auto')
+            .then((result) => {
+              onResult({
+                ...result,
+                transcript: finalTranscript,
+                isRealMicrophone: true,
               });
-          }
+            })
+            .catch(() => {
+              const classified = this.classifyLanguageFromText(
+                finalTranscript,
+                preferredLangCode as LanguageCode | 'auto'
+              );
+              onResult({
+                detectedLang: classified.detectedLang,
+                confidence: classified.confidence,
+                scriptName: classified.scriptName,
+                transcript: finalTranscript,
+                isRealMicrophone: true,
+              });
+            });
         }
       };
 
@@ -498,6 +748,16 @@ class VoiceDetectionService {
   }
 
   public stopListening(): void {
+    this.acousticSessionId++; // Invalidate any in-flight acoustic analysis
+    if (this.mediaRecorder && this.mediaRecorder.state !== 'inactive') {
+      try {
+        this.mediaRecorder.onstop = null;
+        this.mediaRecorder.stop();
+      } catch {
+        // ignore
+      }
+    }
+    this.cleanupAcousticResources();
     if (this.recognition) {
       try {
         this.recognition.abort();
@@ -507,12 +767,12 @@ class VoiceDetectionService {
       this.recognition = null;
     }
     this.isListening = false;
-    this.stopAudioVisualizer();
   }
 
   /**
-   * AI Language Classification from Spoken Transcript
-   * Evaluates Unicode Scripts, phonetic markers and vocabulary
+   * Synchronous AI Language Classification from text/transcript.
+   * Evaluates Unicode scripts, script-disambiguation vocabularies (Hindi vs Marathi, Bengali vs Assamese, Urdu vs Arabic),
+   * and Romanized Indian / English / World Latin heuristics.
    */
   public classifyLanguageFromText(
     text: string,
@@ -521,115 +781,208 @@ class VoiceDetectionService {
     detectedLang: LanguageCode;
     confidence: number;
     scriptName: string;
+    needsGeminiVerification?: boolean;
+    customLanguageName?: string;
+    customSpeechLang?: string;
   } {
+    const safePreferred: LanguageCode =
+      preferredLangCode && preferredLangCode !== 'auto' ? preferredLangCode : 'en';
+
     if (!text || text.trim() === '') {
-      const fallback = preferredLangCode && preferredLangCode !== 'auto' ? preferredLangCode : 'ta';
-      return { detectedLang: fallback as LanguageCode, confidence: 95, scriptName: 'Tamil' };
+      return {
+        detectedLang: safePreferred,
+        confidence: 95,
+        scriptName: SCRIPT_NAMES[safePreferred] || 'English',
+      };
     }
 
     const cleaned = text.trim();
 
-    // 1. Check Tamil Script
-    const tamilMatches = cleaned.match(SCRIPT_RANGES.ta);
-    if (tamilMatches && tamilMatches.length > 0) {
-      return { detectedLang: 'ta', confidence: 98, scriptName: 'Tamil (தமிழ்)' };
+    // 0. Non-Indic world scripts (Chinese, Japanese, Korean, Cyrillic, Greek, Thai, Hebrew)
+    if (OTHER_WORLD_SCRIPT_REGEX.test(cleaned)) {
+      return {
+        detectedLang: 'en',
+        confidence: 85,
+        scriptName: 'Auto-detected Language',
+        customLanguageName: "the exact same language and script as the user's message",
+        needsGeminiVerification: true,
+      };
     }
 
-    // 2. Check Telugu Script
-    const teluguMatches = cleaned.match(SCRIPT_RANGES.te);
-    if (teluguMatches && teluguMatches.length > 0) {
-      return { detectedLang: 'te', confidence: 98, scriptName: 'Telugu (తెలుగు)' };
+    // 1-7. Unique single-language Indian scripts (100% deterministic)
+    if (SCRIPT_RANGES.ta.test(cleaned)) {
+      SCRIPT_RANGES.ta.lastIndex = 0;
+      return { detectedLang: 'ta', confidence: 99, scriptName: SCRIPT_NAMES.ta };
+    }
+    if (SCRIPT_RANGES.te.test(cleaned)) {
+      SCRIPT_RANGES.te.lastIndex = 0;
+      return { detectedLang: 'te', confidence: 99, scriptName: SCRIPT_NAMES.te };
+    }
+    if (SCRIPT_RANGES.kn.test(cleaned)) {
+      SCRIPT_RANGES.kn.lastIndex = 0;
+      return { detectedLang: 'kn', confidence: 99, scriptName: SCRIPT_NAMES.kn };
+    }
+    if (SCRIPT_RANGES.ml.test(cleaned)) {
+      SCRIPT_RANGES.ml.lastIndex = 0;
+      return { detectedLang: 'ml', confidence: 99, scriptName: SCRIPT_NAMES.ml };
+    }
+    if (SCRIPT_RANGES.gu.test(cleaned)) {
+      SCRIPT_RANGES.gu.lastIndex = 0;
+      return { detectedLang: 'gu', confidence: 99, scriptName: SCRIPT_NAMES.gu };
+    }
+    if (SCRIPT_RANGES.pa.test(cleaned)) {
+      SCRIPT_RANGES.pa.lastIndex = 0;
+      return { detectedLang: 'pa', confidence: 99, scriptName: SCRIPT_NAMES.pa };
+    }
+    if (SCRIPT_RANGES.od.test(cleaned)) {
+      SCRIPT_RANGES.od.lastIndex = 0;
+      return { detectedLang: 'od', confidence: 99, scriptName: SCRIPT_NAMES.od };
     }
 
-    // 3. Check Kannada Script
-    const kannadaMatches = cleaned.match(SCRIPT_RANGES.kn);
-    if (kannadaMatches && kannadaMatches.length > 0) {
-      return { detectedLang: 'kn', confidence: 98, scriptName: 'Kannada (ಕನ್ನಡ)' };
-    }
-
-    // 4. Check Malayalam Script
-    const malayalamMatches = cleaned.match(SCRIPT_RANGES.ml);
-    if (malayalamMatches && malayalamMatches.length > 0) {
-      return { detectedLang: 'ml', confidence: 98, scriptName: 'Malayalam (മലയാളം)' };
-    }
-
-    // 5. Check Gujarati Script
-    const gujaratiMatches = cleaned.match(SCRIPT_RANGES.gu);
-    if (gujaratiMatches && gujaratiMatches.length > 0) {
-      return { detectedLang: 'gu', confidence: 98, scriptName: 'Gujarati (ગુજરાતી)' };
-    }
-
-    // 6. Check Punjabi (Gurmukhi) Script
-    const punjabiMatches = cleaned.match(SCRIPT_RANGES.pa);
-    if (punjabiMatches && punjabiMatches.length > 0) {
-      return { detectedLang: 'pa', confidence: 98, scriptName: 'Gurmukhi (ਪੰਜਾਬੀ)' };
-    }
-
-    // 7. Check Odia Script
-    const odiaMatches = cleaned.match(SCRIPT_RANGES.od);
-    if (odiaMatches && odiaMatches.length > 0) {
-      return { detectedLang: 'od', confidence: 98, scriptName: 'Odia (ଓଡ଼ିଆ)' };
-    }
-
-    // 8. Check Urdu (Perso-Arabic) Script
-    const urduMatches = cleaned.match(SCRIPT_RANGES.ur);
-    if (urduMatches && urduMatches.length > 0) {
-      return { detectedLang: 'ur', confidence: 98, scriptName: 'Nastaliq (اردو)' };
-    }
-
-    // 9. Check Bengali / Assamese Script
-    const bengaliMatches = cleaned.match(SCRIPT_RANGES.bn_as);
-    if (bengaliMatches && bengaliMatches.length > 0) {
-      if (cleaned.includes('ৰ') || cleaned.includes('ৱ') || cleaned.includes('নমস্কাৰ')) {
-        return { detectedLang: 'as', confidence: 97, scriptName: 'Assamese (অসমীয়া)' };
+    // 8. Perso-Arabic script (Urdu vs Arabic/Persian/Kashmiri/Sindhi)
+    if (SCRIPT_RANGES.ur.test(cleaned)) {
+      SCRIPT_RANGES.ur.lastIndex = 0;
+      const tokens = cleaned.replace(/[؟،۔!?.,()]/g, ' ').split(/\s+/).filter(Boolean);
+      const hasUrduChar = URDU_SPECIFIC_CHARS.test(cleaned);
+      const urduHits = tokens.filter((w) => URDU_COMMON_WORDS.has(w)).length;
+      if (hasUrduChar || urduHits > 0 || preferredLangCode === 'ur') {
+        return { detectedLang: 'ur', confidence: 98, scriptName: SCRIPT_NAMES.ur };
       }
-      return { detectedLang: 'bn', confidence: 98, scriptName: 'Bengali (বাংলা)' };
+      // Might be Arabic / Persian / Kashmiri — verify with Gemini
+      return {
+        detectedLang: 'ur',
+        confidence: 70,
+        scriptName: SCRIPT_NAMES.ur,
+        needsGeminiVerification: true,
+      };
     }
 
-    // 10. Check Devanagari Script (Hindi vs Marathi)
-    const devanagariMatches = cleaned.match(SCRIPT_RANGES.hi_mr);
-    if (devanagariMatches && devanagariMatches.length > 0) {
-      const words = cleaned.split(/\s+/);
-      let isMarathi = false;
-      for (const w of words) {
-        if (MARATHI_DEVANAGARI_WORDS.has(w)) {
-          isMarathi = true;
-          break;
+    // 9. Bengali vs Assamese script disambiguation
+    if (SCRIPT_RANGES.bn_as.test(cleaned)) {
+      SCRIPT_RANGES.bn_as.lastIndex = 0;
+      const tokens = cleaned.replace(/[।?!,.;:()]/g, ' ').split(/\s+/).filter(Boolean);
+      let asScore = 0;
+      let bnScore = 0;
+
+      // Assamese-exclusive letters ৰ (U+09F0) and ৱ (U+09F1)
+      const asChars = cleaned.match(/[ৰৱ]/g);
+      if (asChars) asScore += asChars.length * 5;
+      // Bengali-exclusive letter র (U+09B0)
+      const bnChars = cleaned.match(/র/g);
+      if (bnChars) bnScore += bnChars.length * 5;
+
+      for (const w of tokens) {
+        if (ASSAMESE_DISTINCTIVE_WORDS.has(w)) asScore += 3;
+        if (BENGALI_DISTINCTIVE_WORDS.has(w)) bnScore += 3;
+      }
+
+      if (asScore > bnScore) {
+        return { detectedLang: 'as', confidence: 98, scriptName: SCRIPT_NAMES.as };
+      }
+      if (bnScore > asScore) {
+        return { detectedLang: 'bn', confidence: 98, scriptName: SCRIPT_NAMES.bn };
+      }
+      // Tie-breaker: respect user's preferred language if it's Assamese or Bengali
+      if (preferredLangCode === 'as') {
+        return { detectedLang: 'as', confidence: 96, scriptName: SCRIPT_NAMES.as };
+      }
+      return { detectedLang: 'bn', confidence: 96, scriptName: SCRIPT_NAMES.bn };
+    }
+
+    // 10. Devanagari script disambiguation (Hindi vs Marathi vs Nepali)
+    if (SCRIPT_RANGES.hi_mr.test(cleaned)) {
+      SCRIPT_RANGES.hi_mr.lastIndex = 0;
+      const tokens = cleaned.replace(/[।?!,.;:()]/g, ' ').split(/\s+/).filter(Boolean);
+      let mrScore = 0;
+      let hiScore = 0;
+      let neScore = 0;
+
+      // Marathi uses 'ळ' (retroflex lateral flap) extensively; standard Hindi rarely does
+      const marathiLa = cleaned.match(/ळ/g);
+      if (marathiLa) mrScore += marathiLa.length * 4;
+
+      for (const w of tokens) {
+        if (MARATHI_DISTINCTIVE_WORDS.has(w)) mrScore += 3;
+        if (HINDI_DISTINCTIVE_WORDS.has(w)) hiScore += 3;
+        if (NEPALI_DISTINCTIVE_WORDS.has(w)) neScore += 4;
+
+        // Marathi postposition suffixes
+        if (w.length > 4 && (w.endsWith('साठी') || w.endsWith('मध्ये') || w.endsWith('पासून') || w.endsWith('करिता'))) {
+          mrScore += 3;
         }
       }
-      if (isMarathi || (preferredLangCode === 'mr')) {
-        return { detectedLang: 'mr', confidence: 98, scriptName: 'Marathi (मराठी)' };
+
+      if (neScore > hiScore && neScore > mrScore && neScore >= 4) {
+        return {
+          detectedLang: 'hi',
+          confidence: 94,
+          scriptName: 'Nepali (नेपाली)',
+          customLanguageName: 'Nepali (नेपाली)',
+          customSpeechLang: 'ne-NP',
+          needsGeminiVerification: false,
+        };
       }
-      return { detectedLang: 'hi', confidence: 98, scriptName: 'Hindi (हिन्दी)' };
+      if (mrScore > hiScore) {
+        return { detectedLang: 'mr', confidence: 98, scriptName: SCRIPT_NAMES.mr };
+      }
+      if (hiScore > mrScore) {
+        return { detectedLang: 'hi', confidence: 98, scriptName: SCRIPT_NAMES.hi };
+      }
+      // Tie-breaker: respect user's preferred language if Marathi, else Hindi
+      if (preferredLangCode === 'mr') {
+        return { detectedLang: 'mr', confidence: 96, scriptName: SCRIPT_NAMES.mr };
+      }
+      return { detectedLang: 'hi', confidence: 96, scriptName: SCRIPT_NAMES.hi };
     }
 
-    // 11. Roman Script / Phonetic Word Classifier
-    const cleanWords = cleaned.toLowerCase().replace(/[^a-z\s]/g, '').split(/\s+/).filter(Boolean);
+    // 11. Latin script classification (Romanized Indian languages vs Hinglish vs English vs World languages)
+    const cleanWords = cleaned
+      .toLowerCase()
+      .replace(/[^a-z\s']/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
 
-    // Check English words directly
-    const ENGLISH_COMMON = new Set([
-      'i', 'me', 'my', 'we', 'our', 'you', 'your', 'she', 'her', 'he', 'his', 'they',
-      'want', 'need', 'help', 'assistance', 'support', 'guidance', 'for', 'about', 'to',
-      'daughter', 'girl', 'girls', 'child', 'children', 'mother', 'father', 'family', 'women', 'woman',
-      'education', 'school', 'college', 'scholarship', 'study', 'studies', 'fees',
-      'scheme', 'schemes', 'pension', 'card', 'hospital', 'doctor', 'treatment',
-      'free', 'gas', 'cylinder', 'sewing', 'machine', 'money', 'financial', 'fund', 'grant',
-      'how', 'what', 'where', 'when', 'who', 'which', 'can', 'is', 'are', 'am', 'was', 'were',
-      'tell', 'explain', 'show', 'give', 'apply', 'application', 'office', 'center',
-      'government', 'state', 'national', 'portal', 'form', 'documents', 'needed',
-      'hello', 'please', 'thanks', 'thank'
-    ]);
-
-    let englishWordCount = 0;
-    for (const w of cleanWords) {
-      if (ENGLISH_COMMON.has(w)) englishWordCount++;
-    }
-    if (englishWordCount >= 2 || (cleanWords.length <= 2 && englishWordCount >= 1)) {
-      return { detectedLang: 'en', confidence: 98, scriptName: 'English (Indian English)' };
+    if (cleanWords.length === 0) {
+      return {
+        detectedLang: safePreferred,
+        confidence: 92,
+        scriptName: SCRIPT_NAMES[safePreferred] || 'English',
+      };
     }
 
-    // Score all regional languages against their phonetic dictionaries
-    const scores: Record<LanguageCode, number> = {
+    // Check for non-English world Latin languages (French, Spanish, German, Portuguese, Italian) directly!
+    // Normalize accents (e.g. qué -> que, dónde -> donde, olá -> ola)
+    const normalizedLatinWords = cleaned
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z\s']/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean);
+
+    let bestWorldLang: { name: string; speechLang: string; score: number } | null = null;
+    for (const wl of WORLD_LATIN_LANGS) {
+      let score = 0;
+      for (const w of normalizedLatinWords) {
+        if (wl.words.has(w)) score++;
+      }
+      if (score >= 2 && (!bestWorldLang || score > bestWorldLang.score)) {
+        bestWorldLang = { name: wl.name, speechLang: wl.speechLang, score };
+      }
+    }
+    if (bestWorldLang) {
+      return {
+        detectedLang: 'en',
+        confidence: 96,
+        scriptName: bestWorldLang.name,
+        customLanguageName: bestWorldLang.name,
+        customSpeechLang: bestWorldLang.speechLang,
+        needsGeminiVerification: false,
+      };
+    }
+
+    // Score all regional Romanized languages + Hinglish
+    const regionalScores: Record<Exclude<LanguageCode, 'en'>, number> = {
       te: 0,
       ta: 0,
       kn: 0,
@@ -643,23 +996,20 @@ class VoiceDetectionService {
       as: 0,
       ur: 0,
       hinglish: 0,
-      en: 0,
     };
 
-    // If user explicitly spoke in a preferred language, add gentle prior
-    if (preferredLangCode && preferredLangCode !== 'auto' && scores[preferredLangCode] !== undefined) {
-      scores[preferredLangCode] += 1;
-    }
-
-    for (const [langCode, vocabList] of Object.entries(ROMAN_VOCABULARY) as [LanguageCode, string[]][]) {
+    for (const [langCode, vocabList] of Object.entries(ROMAN_VOCABULARY) as [
+      Exclude<LanguageCode, 'en'>,
+      string[],
+    ][]) {
+      if (!vocabList.length) continue;
       for (const word of cleanWords) {
         if (vocabList.includes(word)) {
-          scores[langCode] += 3;
-        } else if (word.length >= 4) {
-          // Check prefix match (require word.length >= 4 and marker.length >= 4)
+          regionalScores[langCode] += 3;
+        } else if (word.length >= 5) {
           for (const marker of vocabList) {
-            if (marker.length >= 4 && (word.startsWith(marker) || marker.startsWith(word))) {
-              scores[langCode] += 1;
+            if (marker.length >= 5 && (word.startsWith(marker) || marker.startsWith(word))) {
+              regionalScores[langCode] += 1;
               break;
             }
           }
@@ -667,100 +1017,187 @@ class VoiceDetectionService {
       }
     }
 
-    // Find the highest scoring language
-    let bestLang: LanguageCode = preferredLangCode && preferredLangCode !== 'auto' ? preferredLangCode : 'ta';
-    let highestScore = 0;
-
-    for (const [lang, score] of Object.entries(scores) as [LanguageCode, number][]) {
-      if (score > highestScore) {
-        highestScore = score;
-        bestLang = lang;
+    // Find top regional Romanized language
+    let bestRegionalLang: Exclude<LanguageCode, 'en'> | null = null;
+    let bestRegionalScore = 0;
+    for (const [lang, score] of Object.entries(regionalScores) as [
+      Exclude<LanguageCode, 'en'>,
+      number,
+    ][]) {
+      if (score > bestRegionalScore) {
+        bestRegionalScore = score;
+        bestRegionalLang = lang;
+      } else if (
+        score === bestRegionalScore &&
+        score > 0 &&
+        preferredLangCode &&
+        preferredLangCode === lang
+      ) {
+        bestRegionalLang = lang;
       }
     }
 
-    if (highestScore > 0) {
-      const scriptNames: Record<LanguageCode, string> = {
-        te: 'Telugu (తెలుగు)',
-        ta: 'Tamil (தமிழ்)',
-        kn: 'Kannada (ಕನ್ನಡ)',
-        mr: 'Marathi (मराठी)',
-        hi: 'Hindi (हिन्दी)',
-        bn: 'Bengali (বাংলা)',
-        gu: 'Gujarati (ગુજરાતી)',
-        ml: 'Malayalam (മലയാളം)',
-        pa: 'Punjabi (ਪੰਜਾਬੀ)',
-        od: 'Odia (ଓଡ଼ିଆ)',
-        as: 'Assamese (অসমীয়া)',
-        ur: 'Urdu (اردو)',
-        hinglish: 'Romanized Hindi (Hinglish)',
-        en: 'English (Indian English)',
-      };
+    // Score English grammar words (distinct from neutral domain nouns like "gas", "card", "pension")
+    let englishGrammarCount = 0;
+    let neutralCount = 0;
+    for (const w of cleanWords) {
+      if (ENGLISH_GRAMMAR_WORDS.has(w)) englishGrammarCount++;
+      if (NEUTRAL_DOMAIN_WORDS.has(w)) neutralCount++;
+    }
+
+    // Case A: Clear regional / Hinglish markers present!
+    // Even if user mixes English loanwords like "education", "government", "help", "gas", "cylinder", "card":
+    // e.g. "Namaste, mujhe meri beti ki education ke liye government help chahiye" -> Hinglish!
+    // e.g. "enakku college scholarship help venum" -> Tamil!
+    if (bestRegionalLang && bestRegionalScore >= 3) {
+      // If user typed Romanized Hindi while UI is set to 'hi', still detect 'hinglish' so response matches their Roman script
+      // (unless they have zero Latin preference, Hinglish is natural Roman Hindi)
+      const isMixedOrAmbiguous = bestRegionalScore <= 4 && englishGrammarCount >= 2;
       return {
-        detectedLang: bestLang,
-        confidence: Math.min(99, 88 + highestScore * 3),
-        scriptName: scriptNames[bestLang] || 'Regional Language',
+        detectedLang: bestRegionalLang,
+        confidence: Math.min(98, 86 + bestRegionalScore * 2),
+        scriptName: SCRIPT_NAMES[bestRegionalLang],
+        needsGeminiVerification: isMixedOrAmbiguous,
       };
     }
 
-    // If preferred language was set and no markers conflicted, respect it
+    // Case B: Short neutral keyword query (e.g., "gas", "ration card", "pension", "sukanya", "hello")
+    // Preserve the user's selected UI language so Tamil/Hindi/Bengali/etc. users typing a quick English keyword
+    // STILL get answered in their chosen language!
+    const allNeutralOrShort =
+      cleanWords.length <= 3 &&
+      neutralCount >= cleanWords.length - 1 &&
+      englishGrammarCount === 0;
+
+    if (allNeutralOrShort && preferredLangCode && preferredLangCode !== 'auto') {
+      return {
+        detectedLang: preferredLangCode,
+        confidence: 95,
+        scriptName: SCRIPT_NAMES[preferredLangCode],
+      };
+    }
+
+    // Case C: Clear English sentence (strong English grammar, zero regional words)
+    if (englishGrammarCount >= 2 && bestRegionalScore === 0) {
+      return {
+        detectedLang: 'en',
+        confidence: 98,
+        scriptName: SCRIPT_NAMES.en,
+      };
+    }
+
+    // Case D: Single English word / short phrase when user's preferred language is English or auto
+    if (englishGrammarCount >= 1 && bestRegionalScore === 0) {
+      if (!preferredLangCode || preferredLangCode === 'auto' || preferredLangCode === 'en') {
+        return {
+          detectedLang: 'en',
+          confidence: 95,
+          scriptName: SCRIPT_NAMES.en,
+        };
+      }
+      // If preferred language is regional and query is short/ambiguous, let Gemini check or respect preferred
+      return {
+        detectedLang: preferredLangCode,
+        confidence: 80,
+        scriptName: SCRIPT_NAMES[preferredLangCode],
+        needsGeminiVerification: cleanWords.length >= 2,
+      };
+    }
+
+    // Case E: Unknown Latin text (could be Romanized Tamil/Malayalam/Odia/Assamese/Spanish/French/etc.)
     if (preferredLangCode && preferredLangCode !== 'auto') {
       return {
-        detectedLang: preferredLangCode as LanguageCode,
-        confidence: 94,
-        scriptName: preferredLangCode.toUpperCase(),
+        detectedLang: preferredLangCode,
+        confidence: 78,
+        scriptName: SCRIPT_NAMES[preferredLangCode],
+        needsGeminiVerification: true,
       };
     }
 
-    return { detectedLang: 'en', confidence: 96, scriptName: 'English (Indian English)' };
+    return {
+      detectedLang: 'en',
+      confidence: 70,
+      scriptName: SCRIPT_NAMES.en,
+      needsGeminiVerification: true,
+    };
   }
 
   /**
-   * Async neural detection combining script rules + Gemini API
+   * Async neural detection combining deterministic script/vocabulary rules + Gemini API
+   * when text is ambiguous, Romanized, or in a language outside the 14 built-in languages.
    */
   public async detectLanguageAsync(
     text: string,
     preferredLangCode?: LanguageCode | 'auto'
   ): Promise<DetectionResult> {
     const clean = (text || '').trim();
+    const safePreferred: LanguageCode =
+      preferredLangCode && preferredLangCode !== 'auto' ? preferredLangCode : 'en';
+
     if (!clean) {
-      const fallback = preferredLangCode && preferredLangCode !== 'auto' ? preferredLangCode : 'ta';
-      return { detectedLang: fallback as LanguageCode, confidence: 95, transcript: '', isRealMicrophone: true, scriptName: 'Tamil' };
+      return {
+        detectedLang: safePreferred,
+        confidence: 95,
+        transcript: '',
+        isRealMicrophone: true,
+        scriptName: SCRIPT_NAMES[safePreferred] || 'English',
+      };
     }
 
     const local = this.classifyLanguageFromText(clean, preferredLangCode);
 
-    // If native script or English is detected, it is 100% conclusive
-    const hasNativeScript = clean.match(
-      /[\u0B80-\u0BFF\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F\u0A80-\u0AFF\u0A00-\u0A7F\u0B00-\u0B7F\u0600-\u06FF\u0980-\u09FF\u0900-\u097F]/
-    );
-
-    if (hasNativeScript || local.detectedLang === 'en' || !geminiService.isAvailable()) {
+    // If local detection is deterministic and does NOT need Gemini verification, return immediately (0ms!)
+    if (!local.needsGeminiVerification || !geminiService.isAvailable()) {
       return {
-        ...local,
+        detectedLang: local.detectedLang,
+        confidence: local.confidence,
+        scriptName: local.scriptName,
         transcript: clean,
         isRealMicrophone: true,
+        customLanguageName: local.customLanguageName,
+        customSpeechLang: local.customSpeechLang,
       };
     }
 
+    // Verify ambiguous Romanized text or non-14 world/regional languages with Gemini
     try {
       const geminiRes = await geminiService.detectLanguageWithGemini(clean);
       if (geminiRes && geminiRes.languageCode) {
+        const knownCodes = new Set<string>(Object.keys(SCRIPT_NAMES));
+        if (knownCodes.has(geminiRes.languageCode)) {
+          const code = geminiRes.languageCode as LanguageCode;
+          return {
+            detectedLang: code,
+            confidence: geminiRes.confidence || 97,
+            transcript: clean,
+            isRealMicrophone: true,
+            scriptName: SCRIPT_NAMES[code] || geminiRes.languageName,
+          };
+        }
+
+        // Language outside the 14 built-in UI languages (e.g. Nepali, Bhojpuri, Konkani, French, Spanish, Arabic, etc.)
         return {
-          detectedLang: geminiRes.languageCode,
-          confidence: geminiRes.confidence || 98,
+          detectedLang: safePreferred,
+          confidence: geminiRes.confidence || 96,
           transcript: clean,
           isRealMicrophone: true,
-          scriptName: geminiRes.languageName,
+          scriptName: geminiRes.languageName || geminiRes.languageCode,
+          customLanguageName: geminiRes.languageName,
+          customSpeechLang: geminiRes.speechLang || geminiRes.languageCode,
         };
       }
     } catch {
-      // offline / fallback
+      // Offline / network error — fall back cleanly to local classification
     }
 
     return {
-      ...local,
+      detectedLang: local.detectedLang,
+      confidence: local.confidence,
+      scriptName: local.scriptName,
       transcript: clean,
       isRealMicrophone: true,
+      customLanguageName: local.customLanguageName,
+      customSpeechLang: local.customSpeechLang,
     };
   }
 

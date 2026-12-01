@@ -99,7 +99,7 @@ export const SUPPORTED_LANGUAGES: LanguageInfo[] = [
     tagline: 'ଆପଣଙ୍କ ଭାଷା। ଆପଣଙ୍କ ଅଧିକାର। ଆପଥୋଝି।',
     welcomeVoiceText: 'ନମସ୍କାର, ଆପଣଙ୍କ ସୁବିଧା ଅନୁସାରେ କଥାବାର୍ତ୍ତା କରନ୍ତୁ। ଆପଥୋଝି ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବ।',
     demoPhrase: 'ନମସ୍କାର, ମୋ ଝିଅର ପାଠପଢ଼ା ପାଇଁ ସରକାରୀ ଯୋଜନା ଜାଣିବାକୁ ଚାହୁଁଛି।',
-    speechLang: 'od-IN',
+    speechLang: 'or-IN',
   },
   {
     code: 'as',

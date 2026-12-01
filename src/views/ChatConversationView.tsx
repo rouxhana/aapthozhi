@@ -13,7 +13,7 @@ import {
   User,
   Volume2,
 } from 'lucide-react';
-import { LanguageCode, SchemeInfo } from '../types';
+import { LanguageCode } from '../types';
 import { TRANSLATIONS } from '../data/translations';
 import { SCHEMES_DATA, getLocalizedScheme } from '../data/schemes';
 import { SpeakerButton } from '../components/SpeakerButton';
@@ -22,6 +22,7 @@ import { speechService, playAapThozhiVoice } from '../services/speechService';
 import { aapThozhiAIService } from '../services/aapThozhiAIService';
 import { geminiService } from '../services/geminiService';
 import { voiceDetectionService } from '../services/voiceDetectionService';
+import { schemeDatabaseService } from '../services/schemeDatabaseService';
 
 export { playAapThozhiVoice };
 
@@ -82,6 +83,24 @@ const LISTENING_LABELS: Record<LanguageCode, string> = {
   en: '🎙️ Listening…',
 };
 
+// Localized input placeholder per language (all 14 languages)
+const INPUT_PLACEHOLDERS: Record<LanguageCode, string> = {
+  ta: 'உங்கள் கேள்வியை இங்கே தட்டச்சு செய்யுங்கள் அல்லது பேசுங்கள்...',
+  hi: 'यहाँ अपना सवाल टाइप करें या बोलें...',
+  te: 'మీ ప్రశ్నను ఇక్కడ టైప్ చేయండి లేదా మాట్లాడండి...',
+  bn: 'আপনার প্রশ্ন এখানে টাইপ করুন বা বলুন...',
+  mr: 'तुमचा प्रश्न येथे टाइप करा किंवा बोला...',
+  kn: 'ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಟೈప్ ಮಾಡಿ ಅಥವಾ ಮಾತನಾಡಿ...',
+  gu: 'તમારો પ્રશ્ન અહીં ટાઈપ કરો અથવા બોલો...',
+  ml: 'നിങ്ങളുടെ ചോദ്യം ഇവിടെ ടൈപ്പ് ചെയ്യൂ അല്ലെങ്കിൽ സംസാരിക്കൂ...',
+  pa: 'ਆਪਣਾ ਸਵਾਲ ਇੱਥੇ ਟਾਈਪ ਕਰੋ ਜਾਂ ਬੋਲੋ...',
+  od: 'ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଏଠାରେ ଟାଇପ୍ କରନ୍ତୁ ବା କୁହନ୍ତୁ...',
+  as: 'আপোনাৰ প্ৰশ্ন ইয়াত টাইপ কৰক বা কওক...',
+  ur: 'اپنا سوال یہاں ٹائپ کریں یا بولیں...',
+  hinglish: 'Apna sawaal yahan type karein ya bolein...',
+  en: 'Type or speak your question in any language…',
+};
+
 interface ChatMessage {
   id: string;
   sender: 'user' | 'assistant' | 'thinking';
@@ -89,7 +108,9 @@ interface ChatMessage {
   audioText: string;
   detectedLanguage?: LanguageCode;
   languageName?: string;
+  customSpeechLang?: string;
   schemeIdTarget?: string;
+  matchedSchemes?: { id: string; name: string }[];
   showSchemeAction?: boolean;
   source?: 'gemini-api' | 'local-dataset' | 'offline';
 }
@@ -117,9 +138,21 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textInputRef = useRef<HTMLInputElement>(null);
+  const handledInitialQueryRef = useRef<string>('');
+  const activeChatLangRef = useRef<LanguageCode>(currentLanguage);
+  const hasUserMessagesRef = useRef<boolean>(false);
+
+  // Sync activeChatLangRef when user explicitly switches app language
+  useEffect(() => {
+    activeChatLangRef.current = currentLanguage;
+  }, [currentLanguage]);
 
   const t = TRANSLATIONS[currentLanguage] || TRANSLATIONS.en;
-  const currentScheme = getLocalizedScheme(SCHEMES_DATA[0], currentLanguage);
+  const latestSchemeId = [...messages].reverse().find((m) => m.schemeIdTarget)?.schemeIdTarget;
+  const rawActiveScheme =
+    (latestSchemeId ? schemeDatabaseService.getSchemeById(latestSchemeId) : undefined) ||
+    SCHEMES_DATA[0];
+  const currentScheme = getLocalizedScheme(rawActiveScheme, currentLanguage);
 
   // Subscribe to speech service state
   useEffect(() => {
@@ -134,47 +167,80 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isThinking]);
 
-  // ── Initial load: clean opening greeting (NO canned/default questions) ─────
+  // ── Initial load: clean opening greeting or initialQuery (never wipes active chat on lang switch) ─────
   useEffect(() => {
-    // Reset conversation history when starting fresh
-    geminiService.clearHistory();
+    const trimmedInitial = (initialQuery || '').trim();
 
-    if (initialQuery && initialQuery.trim()) {
-      // User arrived with a query they spoke or searched on another screen
-      sendMessage(initialQuery.trim());
-    } else {
-      // Start clean: AapThozhi introduces herself and invites user to speak/ask
-      const welcomeText = ASSISTANT_WELCOME_MESSAGES[currentLanguage] || ASSISTANT_WELCOME_MESSAGES.en;
-      const welcomeMsg: ChatMessage = {
-        id: 'msg-welcome',
+    if (trimmedInitial) {
+      if (handledInitialQueryRef.current === trimmedInitial) return;
+      handledInitialQueryRef.current = trimmedInitial;
+      geminiService.clearHistory();
+      sendMessage(trimmedInitial);
+      return () => {
+        speechService.stop();
+      };
+    }
+
+    // If user already started chatting, do NOT wipe their messages when switching UI language
+    if (hasUserMessagesRef.current) return;
+
+    geminiService.clearHistory();
+    const welcomeText = ASSISTANT_WELCOME_MESSAGES[currentLanguage] || ASSISTANT_WELCOME_MESSAGES.en;
+    const welcomeMsg: ChatMessage = {
+      id: 'msg-welcome',
+      sender: 'assistant',
+      text: welcomeText,
+      audioText: welcomeText,
+      detectedLanguage: currentLanguage,
+      source: 'local-dataset',
+    };
+    setMessages([welcomeMsg]);
+    setIsThinking(false);
+
+    const timer = setTimeout(() => {
+      speechService.speak(welcomeText, currentLanguage, 1.0);
+    }, 450);
+
+    return () => {
+      clearTimeout(timer);
+      speechService.stop();
+    };
+  }, [initialQuery, currentLanguage]);
+
+  // ── Reset chat cleanly for a brand-new conversation ───────────────────────
+  const handleNewChat = () => {
+    speechService.stop();
+    geminiService.clearHistory();
+    hasUserMessagesRef.current = false;
+    handledInitialQueryRef.current = '';
+    activeChatLangRef.current = currentLanguage;
+    const welcomeText = ASSISTANT_WELCOME_MESSAGES[currentLanguage] || ASSISTANT_WELCOME_MESSAGES.en;
+    setMessages([
+      {
+        id: `msg-welcome-${Date.now()}`,
         sender: 'assistant',
         text: welcomeText,
         audioText: welcomeText,
         detectedLanguage: currentLanguage,
         source: 'local-dataset',
-      };
-      setMessages([welcomeMsg]);
-      setIsThinking(false);
+      },
+    ]);
+    setIsThinking(false);
+  };
 
-      const timer = setTimeout(() => {
-        speechService.speak(welcomeText, currentLanguage, 1.0);
-      }, 450);
-
-      return () => clearTimeout(timer);
-    }
-
-    return () => {
-      speechService.stop();
-    };
-  }, [initialQuery, currentLanguage]);
-
-  // ── Send any message (typed or voice): detects language & gets AI answer ────
+  // ── Send any message (typed or voice): detects language once & gets separate, accurate AI answer(s) ────
   const sendMessage = async (query: string) => {
     if (!query.trim() || isThinking) return;
 
-    // Detect language dynamically from the user's actual question!
-    const detection = await voiceDetectionService.detectLanguageAsync(query, currentLanguage);
+    hasUserMessagesRef.current = true;
+
+    // Detect language dynamically from the user's actual question (supports ALL 14+ languages)
+    const detection = await voiceDetectionService.detectLanguageAsync(
+      query,
+      activeChatLangRef.current || currentLanguage
+    );
     const detectedLang = detection.detectedLang;
+    activeChatLangRef.current = detectedLang;
 
     const userMsg: ChatMessage = {
       id: `msg-u-${Date.now()}`,
@@ -183,14 +249,22 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
       audioText: query,
       detectedLanguage: detectedLang,
       languageName: detection.scriptName,
+      customSpeechLang: detection.customSpeechLang,
     };
     setMessages((prev) => [...prev, userMsg]);
     setIsThinking(true);
     speechService.stop();
 
-    // Pass detected language to AI engine
-    const aiRes = await aapThozhiAIService.generateResponseAsync(query, detectedLang);
+    // Pass pre-computed detection to AI engine (no duplicate API call)
+    const aiRes = await aapThozhiAIService.generateResponseAsync(query, detectedLang, detection);
     setIsThinking(false);
+
+    const schemeActions = (aiRes.matchedSchemes || (aiRes.matchedScheme ? [aiRes.matchedScheme] : []))
+      .slice(0, 3)
+      .map((s) => ({
+        id: s.slug_id || String(s.id),
+        name: s.scheme_name,
+      }));
 
     const assistantMsg: ChatMessage = {
       id: `msg-a-${Date.now()}`,
@@ -199,12 +273,20 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
       audioText: aiRes.audioText,
       detectedLanguage: aiRes.detectedLanguage,
       languageName: aiRes.languageName,
-      schemeIdTarget: aiRes.matchedScheme ? String(aiRes.matchedScheme.id) : undefined,
-      showSchemeAction: !!aiRes.matchedScheme,
-      source: geminiService.isAvailable() ? 'gemini-api' : 'offline',
+      customSpeechLang: aiRes.customSpeechLang,
+      schemeIdTarget: schemeActions[0]?.id,
+      matchedSchemes: schemeActions.length > 0 ? schemeActions : undefined,
+      showSchemeAction: schemeActions.length > 0,
+      source: aiRes.source || (geminiService.isAvailable() ? 'gemini-api' : 'offline'),
     };
     setMessages((prev) => [...prev, assistantMsg]);
-    speechService.speak(assistantMsg.audioText, aiRes.detectedLanguage, 1.0);
+    speechService.speak(
+      assistantMsg.audioText,
+      aiRes.detectedLanguage,
+      1.0,
+      undefined,
+      aiRes.customSpeechLang
+    );
   };
 
   // ── Handle typed text submission ──────────────────────────────────────────
@@ -273,11 +355,17 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
     );
   };
 
-  // ── Replay last response ──────────────────────────────────────────────────
+  // ── Replay last response in its actual language ───────────────────────────
   const handleSayAgain = () => {
     const lastAssistant = [...messages].reverse().find((m) => m.sender === 'assistant');
     if (lastAssistant) {
-      speechService.speak(lastAssistant.audioText, currentLanguage, 0.85);
+      speechService.speak(
+        lastAssistant.audioText,
+        lastAssistant.detectedLanguage || currentLanguage,
+        0.85,
+        undefined,
+        lastAssistant.customSpeechLang
+      );
     }
   };
 
@@ -309,6 +397,18 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
             <Sparkles size={10} className="text-[#A5BCD6]" />
             {geminiService.isAvailable() ? 'Gemini AI' : 'Offline Mode'}
           </div>
+
+          {/* New Chat button */}
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="px-3 py-1.5 rounded-xl bg-[#36211C] hover:bg-[#4A2E27] border border-[#A5BCD6]/30 text-[#F5EFC6] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+            title="Start a fresh chat"
+            aria-label="Start a fresh chat"
+          >
+            <RotateCcw size={13} className="text-[#A5BCD6]" />
+            <span>New Chat</span>
+          </button>
 
           {/* Explain slowly */}
           <button
@@ -374,29 +474,63 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
                     )}
                   </div>
                   {!isUser && (
-                    <SpeakerButton textToSpeak={msg.audioText} langCode={msg.detectedLanguage || currentLanguage} size="sm" />
+                    <SpeakerButton
+                      textToSpeak={msg.audioText}
+                      langCode={msg.detectedLanguage || currentLanguage}
+                      customSpeechLang={msg.customSpeechLang}
+                      size="sm"
+                    />
                   )}
                 </div>
 
-                <p className="text-sm sm:text-[0.9375rem] leading-relaxed select-text m-0 whitespace-pre-wrap">
-                  {msg.text}
-                </p>
-
-                {/* Scheme action CTA */}
-                {msg.showSchemeAction && msg.schemeIdTarget && (
-                  <div className="mt-4 pt-3 border-t border-[#A5BCD6]/20">
-                    <button
-                      type="button"
-                      onClick={() => onOpenScheme(msg.schemeIdTarget!)}
-                      className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] font-bold text-xs sm:text-sm flex items-center justify-between shadow-lg hover:brightness-110 transition-all cursor-pointer"
-                      aria-label="View scheme details and checklist"
-                    >
-                      <div className="flex items-center gap-2">
-                        <Sparkles size={16} className="text-[#A5BCD6]" />
-                        <span>📋 View Full Scheme Guide</span>
+                {(() => {
+                  const blocks = msg.text
+                    .split(/\n{2,}/)
+                    .map((b) => b.trim())
+                    .filter(Boolean);
+                  if (blocks.length > 1) {
+                    return (
+                      <div className="space-y-3 select-text">
+                        {blocks.map((block, bIdx) => (
+                          <div
+                            key={bIdx}
+                            className={
+                              bIdx > 0
+                                ? 'pt-2.5 border-t border-[#A5BCD6]/15 text-sm sm:text-[0.9375rem] leading-relaxed whitespace-pre-wrap'
+                                : 'text-sm sm:text-[0.9375rem] leading-relaxed whitespace-pre-wrap'
+                            }
+                          >
+                            {block}
+                          </div>
+                        ))}
                       </div>
-                      <ChevronRight size={18} strokeWidth={3} />
-                    </button>
+                    );
+                  }
+                  return (
+                    <p className="text-sm sm:text-[0.9375rem] leading-relaxed select-text m-0 whitespace-pre-wrap">
+                      {msg.text}
+                    </p>
+                  );
+                })()}
+
+                {/* Scheme action CTAs (supports multiple matched schemes when user asks multiple questions!) */}
+                {msg.showSchemeAction && (msg.matchedSchemes?.length || msg.schemeIdTarget) && (
+                  <div className="mt-4 pt-3 border-t border-[#A5BCD6]/20 space-y-2">
+                    {(msg.matchedSchemes || [{ id: msg.schemeIdTarget!, name: 'View Full Scheme Guide' }]).map((sc) => (
+                      <button
+                        key={sc.id}
+                        type="button"
+                        onClick={() => onOpenScheme(sc.id)}
+                        className="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-[#4D0E12] to-[#7A1921] border border-[#F5EFC6]/20 text-[#F5EFC6] font-bold text-xs sm:text-sm flex items-center justify-between shadow-lg hover:brightness-110 transition-all cursor-pointer text-left gap-2"
+                        aria-label={`View full scheme guide for ${sc.name}`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <Sparkles size={15} className="text-[#A5BCD6] shrink-0" />
+                          <span className="truncate">📋 {sc.name}</span>
+                        </div>
+                        <ChevronRight size={17} strokeWidth={3} className="shrink-0" />
+                      </button>
+                    ))}
                   </div>
                 )}
               </div>
@@ -502,12 +636,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
           placeholder={
             isListening
               ? (LISTENING_LABELS[currentLanguage] || '🎙️ Listening…')
-              : (currentLanguage === 'ta' ? 'உங்கள் கேள்வி இங்கே தட்டச்சு செய்யுங்கள்...'
-                : currentLanguage === 'hi' ? 'यहाँ अपना सवाल टाइप करें...'
-                : currentLanguage === 'te' ? 'మీ ప్రశ్న ఇక్కడ టైప్ చేయండి...'
-                : currentLanguage === 'kn' ? 'ನಿಮ್ಮ ಪ್ರಶ್ನೆ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ...'
-                : currentLanguage === 'mr' ? 'तुमचा प्रश्न येथे टाइप करा...'
-                : 'Type or speak your question…')
+              : (INPUT_PLACEHOLDERS[currentLanguage] || INPUT_PLACEHOLDERS.en)
           }
           disabled={isThinking || isListening}
           className="flex-1 bg-transparent text-[#F5EFC6] text-base sm:text-sm placeholder:text-[#D7CBBB]/60 focus:outline-none px-2"
