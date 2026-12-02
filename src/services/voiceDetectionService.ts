@@ -120,11 +120,15 @@ const URDU_COMMON_WORDS = new Set([
 const ROMAN_VOCABULARY: Record<Exclude<LanguageCode, 'en'>, string[]> = {
   te: [
     'namaskaram', 'namaskaramu', 'sahayam', 'sahayamu', 'kavali', 'kavale', 'kavalante',
-    'ammaayi', 'ammayi', 'kumarte', 'kuthuru', 'kosam', 'chaduvu', 'pathakam', 'pathakalu',
-    'darakhasthu', 'darakhastu', 'meeseva', 'sachivalayam', 'aarogya', 'pinchanu', 'pedalu',
-    'illu', 'pelli', 'thalli', 'pillalu', 'telugu', 'cheppandi', 'andi', 'naaku', 'naku', 'naa',
-    'biddalu', 'prabhutva', 'ela', 'enti', 'emiti', 'ekkadiki', 'vellali', 'akka', 'kuttumashinu',
-    'poyyi', 'biyyam', 'runam', 'dabbu', 'podupu', 'garbhavathi', 'vaidyam', 'asupathri', 'unnadi',
+    'ammaayi', 'ammayi', 'ammaayiki', 'kumarte', 'kuthuru', 'kuthuriki', 'kosam', 'chaduvu',
+    'pathakam', 'pathakalu', 'darakhasthu', 'darakhastu', 'meeseva', 'sachivalayam', 'aarogya',
+    'pinchanu', 'pedalu', 'illu', 'pelli', 'thalli', 'pillalu', 'pillalaki', 'telugu',
+    'cheppandi', 'andi', 'naaku', 'naku', 'naa', 'nenu', 'meeru', 'maaku', 'maa',
+    'biddalu', 'prabhutva', 'ela', 'enti', 'emiti', 'emi', 'ekkadiki', 'vellali', 'akka',
+    'kuttumashinu', 'poyyi', 'biyyam', 'runam', 'dabbu', 'podupu', 'garbhavathi', 'vaidyam',
+    'asupathri', 'unnadi', 'undi', 'unnayi', 'untundi', 'vastundi', 'vasthundi', 'ostundi',
+    'cheyali', 'cheyyali', 'mariyu', 'inka', 'ivvandi', 'telusukovali', 'thelusukovali',
+    'dorukutundi', 'entha', 'eppudu', 'enduku', 'evaru', 'avunu', 'ledu', 'kaadu', 'gurinchi',
   ],
   ta: [
     'vanakkam', 'thozhi', 'udavi', 'udhavi', 'vendum', 'venum', 'vendume',

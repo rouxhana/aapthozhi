@@ -64,7 +64,7 @@ export const MULTILINGUAL_SEARCH_MAP: Record<string, string[]> = {
     // Hindi & Hinglish
     'padhai', 'padhaai', 'shiksha', 'chhatravritti', 'vidyalaya', 'पढ़ाई', 'शिक्षा', 'छात्रवृत्ति', 'स्कूल', 'कॉलेज', 'फीस', 'प्रगति',
     // Telugu
-    'chaduvu', 'pathashala', 'vidyarthi', 'చదువు', 'పాఠశాల', 'విద్యార్థి', 'ఫీజు', 'స్కాలర్‌షిప్', 'ప్రగతి', 'విద్య',
+    'chaduvu', 'pathashala', 'vidyarthi', 'చదువు', 'పాఠశాల', 'విద్యార్థి', 'ఫీజు', 'స్కాలర్‌షిప్', 'ప్రగతి', 'విద్య', 'కూతురు', 'కూతురి', 'కళాశాల',
     // Tamil
     'kalvi', 'padipu', 'padippu', 'palli', 'kalluri', 'udavithogai', 'கல்வி', 'படிப்பு', 'பள்ளி', 'கல்லூரி', 'உதவித்தொகை', 'மாணவி', 'பிரகதி',
     // Kannada
@@ -146,7 +146,7 @@ export const MULTILINGUAL_SEARCH_MAP: Record<string, string[]> = {
     // Hindi & Hinglish
     'vriddha', 'vidhwa', 'buzurg', 'viklang', 'पेंशन', 'वृद्धावस्था', 'विधवा', 'बुजुर्ग', 'दिव्यांग',
     // Telugu
-    'pinchanu', 'vruddhulu', 'vidhava', 'పింఛను', 'వృద్ధులు', 'విధవ', 'వితంతువు', 'దివ్యాంగులు',
+    'pinchanu', 'vruddhulu', 'vidhava', 'పింఛను', 'పింఛన్', 'పెన్షన్', 'వృద్ధులు', 'విధవ', 'వితంతువు', 'దివ్యాంగులు',
     // Tamil
     'oivuthiyam', 'muthiyor', 'kaimpen', 'மாற்றுத்திறனாளி', 'ஓய்வூதியம்', 'முதியோர்', 'விதவை', 'பென்ஷன்',
     // Kannada
@@ -390,7 +390,7 @@ export function extractSubQuestions(userMessage: string): string[] {
 
   // 4. Check for explicit multi-question connectors ("Also, ...", "And also ...", "और यह भी बताएं ...")
   const connectorParts = raw
-    .split(/\s*(?:\.\s+|\s+)(?:also\s+(?:tell\s+me|what|how|where|when|who|can)|and\s+also\s+|secondly[,:\s]+|another\s+question[,:\s]+|और\s+साथ\s+ही\s+|மேலும்\s+|మరియు\s+కూడా\s+|এবং\s+আরও\s+)\s*/i)
+    .split(/\s*(?:\.\s+|\s+)(?:also\s+(?:tell\s+me|what|how|where|when|who|can)|and\s+also\s+|secondly[,:\s]+|another\s+question[,:\s]+|और\s+साथ\s+ही\s+|மேலும்\s+|మరియు\s+కూడా\s+|ఇంకా\s+|అలాగే\s+|এবং\s+আরও\s+)\s*/i)
     .map((s) => s.trim())
     .filter((s) => s.length >= 8);
   if (connectorParts.length >= 2) {

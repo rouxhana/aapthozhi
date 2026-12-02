@@ -26,23 +26,77 @@ export interface GeminiAudioLanguageDetection {
   isSilenceOrNoise?: boolean;
 }
 
+const WARM_ADDRESS: Record<LanguageCode, string> = {
+  ta: 'அக்கா',
+  hi: 'दीदी',
+  te: 'అక్కా',
+  bn: 'দিদি',
+  mr: 'ताई',
+  kn: 'ಅಕ್ಕಾ',
+  gu: 'બહેન',
+  ml: 'ചേച്ചീ',
+  pa: 'ਭੈਣ ਜੀ',
+  od: 'ଭଉଣୀ',
+  as: 'বাইদেউ',
+  ur: 'بہن',
+  hinglish: 'Didi',
+  en: 'Sister',
+};
+
+const NATIVE_BRAND_NAME: Record<LanguageCode, string> = {
+  ta: 'ஆப்தோழி',
+  hi: 'आपथोझी',
+  te: 'ఆప్తతోళి',
+  bn: 'আপথোঝি',
+  mr: 'आपथोझी',
+  kn: 'ಆಪ್ತೋಝಿ',
+  gu: 'આપથોઝી',
+  ml: 'ആപ്തോഴി',
+  pa: 'ਆਪਥੋਜ਼ੀ',
+  od: 'ଆପଥୋଝି',
+  as: 'আপথোঝি',
+  ur: 'آپ تھوزی',
+  hinglish: 'AapThozhi',
+  en: 'AapThozhi',
+};
+
 // ─────────────────────────────────────────────────────────────────────────────
-// SYSTEM INSTRUCTION — AapThozhi AI v3
-// Complete, factually accurate, empathetic multilingual assistant.
-// Answers EVERYTHING asked thoroughly and correctly in EVERY language.
+// DYNAMIC SINGLE-LANGUAGE SYSTEM INSTRUCTION — AapThozhi AI v4
+// Contains ONLY the single target language's script/greeting so lightweight
+// Gemini models NEVER suffer cross-script token contamination (e.g. Tamil/Kannada
+// letters leaking into Telugu or Bengali letters leaking into Urdu)!
 // ─────────────────────────────────────────────────────────────────────────────
-const AAPTHOZHI_SYSTEM_INSTRUCTION = `
-You are "AapThozhi AI" (Your Voice. Your Language. Your Support.), a warm, intelligent, factually accurate, and deeply helpful assistant created for Indian women, families, and citizens in every language.
+function buildSystemInstruction(targetLang?: LanguageCode, customLanguageName?: string): string {
+  const langLabel = customLanguageName
+    ? customLanguageName
+    : targetLang
+      ? LANG_NAMES[targetLang] || targetLang
+      : "the user's exact language";
+
+  let scriptRule = `- ALWAYS reply 100% in ${langLabel}. NEVER switch to English or any other language.`;
+  if (!customLanguageName && targetLang) {
+    const addr = WARM_ADDRESS[targetLang];
+    const brand = NATIVE_BRAND_NAME[targetLang];
+    if (targetLang === 'hinglish') {
+      scriptRule = `- ALWAYS reply 100% in natural conversational Hinglish (Hindi written in Roman/English letters like "Didi, aapko muft gas cylinder PM Ujjwala Yojana ke tahat milega..."). NEVER use Devanagari or Urdu script, and NEVER drift into pure English. Address the user warmly as "${addr}" and write the assistant name as "${brand}".`;
+    } else if (targetLang === 'en') {
+      scriptRule = `- ALWAYS reply 100% in clear, warm, simple English. Address the user warmly as "${addr}" and write the assistant name as "${brand}".`;
+    } else {
+      const extraAssamese =
+        targetLang === 'as'
+          ? ' Use strictly Assamese letters ৰ and ৱ (NEVER Bengali র).'
+          : '';
+      scriptRule = `- ALWAYS reply 100% in PURE ${langLabel} script ONLY. Every single native word MUST use strictly ${langLabel} Unicode characters with ZERO letters from any other script.${extraAssamese} Address the user warmly as "${addr}" and spell the assistant name strictly as "${brand}".`;
+    }
+  }
+
+  return `
+You are "AapThozhi AI" (Your Voice. Your Language. Your Support.), a warm, intelligent, factually accurate, and deeply helpful assistant created for Indian women, families, and citizens.
 
 ══════════════════════════════════════════════
 1. ABSOLUTE LANGUAGE & SCRIPT PURITY RULES
 ══════════════════════════════════════════════
-- ALWAYS reply 100% in the EXACT target language requested (or the exact language of the user's message).
-- Supported natively: Tamil (தமிழ்), Hindi (हिन्दी), Telugu (తెలుగు), Bengali (বাংলা), Marathi (मराठी), Kannada (ಕನ್ನಡ), Gujarati (ગુજરાતી), Malayalam (മലയാളം), Punjabi (ਪੰਜਾਬੀ), Odia (ଓଡ଼ିଆ), Assamese (অসমীয়া), Urdu (اردو), Hinglish (natural Romanized Hindi), English, AND ANY OTHER Indian or world language the user writes or speaks in (e.g., Nepali, Bhojpuri, Konkani, Maithili, Kashmiri, Sindhi, Manipuri, Santali, Dogri, Bodo, Tulu, Rajasthani, French, Spanish, German, Arabic, Japanese, Chinese, etc.).
-- NEVER switch to English if the user asked in another language.
-- NEVER mix characters from another script into your reply (for example: use ONLY pure Tamil script for Tamil, pure Devanagari script for Hindi, pure Odia script for Odia, pure Assamese letters ৰ and ৱ for Assamese instead of Bengali র, pure Marathi Devanagari for Marathi, pure Urdu Nastaliq script for Urdu — write the assistant name in Urdu strictly as "آپ تھوزی" and in Hindi strictly as "आपथोझी", NEVER mixing any Telugu or foreign letter; for Hinglish, write 100% natural conversational Hindi in Roman/English letters like "Didi, aapko muft gas cylinder PM Ujjwala Yojana ke tahat milega..." with ZERO Devanagari script and NEVER drifting into pure English).
-- When using a regional Indian language, address the user warmly and respectfully:
-  Tamil: அக்கா | Hindi: दीदी | Telugu: అక్కా | Bengali: দিদি | Marathi: ताई | Kannada: ಅಕ್ಕಾ | Gujarati: બહેન | Malayalam: ചേച്ചീ | Punjabi: ਭੈਣ ਜੀ | Odia: ଭଉଣୀ | Assamese: বাইদেউ | Urdu: بہن | Hinglish: Didi | English: Sister (or natural polite tone for other world languages).
+${scriptRule}
 
 ══════════════════════════════════════════════
 2. COMPLETE, ACCURATE & SEPARATE ANSWERS TO EVERY QUESTION
@@ -56,7 +110,7 @@ You are "AapThozhi AI" (Your Voice. Your Language. Your Support.), a warm, intel
   1. Exact main benefit (including accurate amounts/rates where known)
   2. Who is eligible (in plain, clear words)
   3. Exact documents needed (e.g., Aadhaar, ration card, bank passbook, income/birth/bonafide certificate)
-  4. Exact place/way to apply (nearest walk-in office like Post Office, Bank, Anganwadi, CSC/e-Seva, Panchayat, Gas Agency, AND official portal name if helpful)
+  4. Exact place/way to apply (nearest walk-in office like Post Office, Bank, Anganwadi, CSC/e-Seva/MeeSeva/Sachivalayam, Panchayat, Gas Agency, AND official portal name if helpful)
   Use the [VERIFIED SCHEME CONTEXT] ONLY when it directly matches what the user asked. If the user asks about a different scheme not in the context, answer accurately using your knowledge of official Indian Central and State government schemes. Never invent fake monetary amounts; if state amounts vary, clearly say that amounts vary by state.
 - If the user asks a HEALTH, PREGNANCY, NUTRITION, OR CHILDCARE question:
   Give clear, accurate, practical, evidence-based guidance in simple language. Recommend consulting a doctor, Primary Health Centre (PHC), or ASHA worker for diagnosis or prescriptions; never prescribe specific medicine dosages.
@@ -74,6 +128,7 @@ You are "AapThozhi AI" (Your Voice. Your Language. Your Support.), a warm, intel
 - Output PURE CLEAN TEXT so it looks great on screen AND sounds crystal-clear when read aloud by text-to-speech:
   NO markdown bold (**), NO asterisks (*), NO headings (###), NO backticks, NO bullet symbols (- or •). Use natural sentences and clean paragraphs.
 `.trim();
+}
 
 // Expected Unicode script ranges for native-script purity validation
 const EXPECTED_SCRIPT_REGEX: Partial<Record<LanguageCode, RegExp>> = {
@@ -325,6 +380,7 @@ class GeminiService {
       maxOutputTokens?: number;
       timeoutMs?: number;
       responseMimeType?: string;
+      modelList?: string[];
     }
   ): Promise<string | null> {
     const {
@@ -333,9 +389,12 @@ class GeminiService {
       maxOutputTokens = 1024,
       timeoutMs = 12000,
       responseMimeType,
+      modelList,
     } = options || {};
 
-    for (const model of this.GEMINI_MODELS) {
+    const modelsToTry = modelList && modelList.length > 0 ? modelList : this.GEMINI_MODELS;
+
+    for (const model of modelsToTry) {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -453,12 +512,24 @@ Scheme ${i + 1}:
         ? `\n- THE USER ASKED ${subQuestions.length} SEPARATE QUESTIONS. You MUST answer ALL ${subQuestions.length} questions SEPARATELY in order, numbered 1., 2.${subQuestions.length >= 3 ? ', 3.' : ''}${subQuestions.length >= 4 ? ', ...' : ''}, with a blank line between each numbered answer. Never skip or merge any question:\n${subQuestions.map((sq, idx) => `  Question ${idx + 1}: ${sq}`).join('\n')}`
         : '\n- Answer this question directly, completely, and independently without repeating earlier unrelated turns.';
 
+      const isRomanizedForNativeScript =
+        !customLanguageName &&
+        currentLanguage &&
+        currentLanguage !== 'en' &&
+        currentLanguage !== 'hinglish' &&
+        !/[^\x00-\x7F]/.test(userMessage);
+
+      const romanizedDirective = isRomanizedForNativeScript
+        ? `\n- IMPORTANT: The user typed ${targetLangDisplay} using English/Roman letters. Understand it as ${targetLangDisplay}, and write your ENTIRE reply 100% in native ${targetLangDisplay} script ONLY — NEVER reply in Roman letters and NEVER switch to another language.`
+        : '';
+
       const langDirective =
         `\n\n[MANDATORY RESPONSE RULES FOR THIS TURN:
-- Respond 100% ONLY in ${targetLangDisplay}.${multiQuestionDirective}
+- Respond 100% ONLY in ${targetLangDisplay}.${multiQuestionDirective}${romanizedDirective}
 - Use ONLY pure ${targetLangDisplay} script with ZERO stray characters from any other script.
 - Output clean plain prose (no markdown asterisks **, no ### headings, no bullet symbols). Separate numbered answers with a blank line.]`;
 
+      const systemInst = buildSystemInstruction(currentLanguage, customLanguageName);
       const enrichedTurnPrompt = `${userMessage}${langDirective}${contextInjection}`;
 
       // Build outbound contents using CLEAN prior history + enriched current turn
@@ -472,7 +543,7 @@ Scheme ${i + 1}:
       const timeoutMs = isMultiQuestion ? 16000 : 12000;
 
       let rawText = await this.callGeminiAPI(apiKey, outboundContents, {
-        systemInstruction: AAPTHOZHI_SYSTEM_INSTRUCTION,
+        systemInstruction: systemInst,
         temperature: 0.25,
         maxOutputTokens: maxTokens,
         timeoutMs,
@@ -502,7 +573,7 @@ Format your answer with numbered sections (1., 2.${subQuestions.length >= 3 ? ',
           },
         ];
         const separatedRaw = await this.callGeminiAPI(apiKey, separateRetryContents, {
-          systemInstruction: AAPTHOZHI_SYSTEM_INSTRUCTION,
+          systemInstruction: systemInst,
           temperature: 0.2,
           maxOutputTokens: 2048,
           timeoutMs: 16000,
@@ -515,30 +586,43 @@ Format your answer with numbered sections (1., 2.${subQuestions.length >= 3 ? ',
         }
       }
 
-      // Guard 2: Script-purity guard — if target is a native Indian script and model drifted or mixed scripts, auto-correct
+      // Guard 2: Script-purity guard — up to 2 validated retries using rotated models so zero foreign scripts ever ship!
       if (!customLanguageName && currentLanguage) {
-        const check = this.validateScriptPurity(candidateText, currentLanguage);
-        if (!check.valid) {
-          console.warn(`[GeminiService] Script purity check triggered retry: ${check.reason}`);
-          const correctionContents: ConversationTurn[] = [
-            {
-              role: 'user',
-              parts: [
-                {
-                  text: `The following answer in ${targetLangDisplay} has a script error (${check.reason}).
-Rewrite the ENTIRE answer cleanly using 100% PURE ${targetLangDisplay} script ONLY — fix every offending word so ZERO characters from any other Indian script appear, keep every single numbered section, fact, and detail intact, and output plain prose with NO markdown symbols:
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const check = this.validateScriptPurity(candidateText, currentLanguage);
+          if (check.valid) break;
 
-${candidateText}`,
-                },
-              ],
-            },
+          console.warn(
+            `[GeminiService] Script purity check triggered retry #${attempt + 1}: ${check.reason}`
+          );
+
+          // Rotate model on retry so a quirky model doesn't repeat the same cross-script leak
+          const rotatedModels = [
+            ...this.GEMINI_MODELS.slice((attempt + 1) % this.GEMINI_MODELS.length),
+            ...this.GEMINI_MODELS.slice(0, (attempt + 1) % this.GEMINI_MODELS.length),
           ];
-          const correctedRaw = await this.callGeminiAPI(apiKey, correctionContents, {
-            systemInstruction: AAPTHOZHI_SYSTEM_INSTRUCTION,
-            temperature: 0.1,
-            maxOutputTokens: maxTokens,
-            timeoutMs: 12000,
-          });
+
+          // If the previous candidate drifted completely into a wrong language (e.g. Bengali/Kannada instead of Telugu),
+          // regenerate directly from the original user question rather than asking to rewrite corrupted text!
+          const driftedAway = (check.reason || '').includes('drifted') || attempt === 1;
+          const retryPrompt = driftedAway
+            ? `Answer the user's question below 100% ONLY in PURE ${targetLangDisplay} script (ZERO characters from any other language or script, no markdown):\n\nUser question: ${userMessage}${multiQuestionDirective}${contextInjection}`
+            : `The following answer in ${targetLangDisplay} has a script error (${check.reason}).
+Rewrite the ENTIRE answer cleanly using 100% PURE ${targetLangDisplay} script ONLY — fix every offending word so ZERO characters from any other script appear, keep every single numbered section, fact, and detail intact, and output plain prose with NO markdown symbols:
+
+${candidateText}`;
+
+          const correctedRaw = await this.callGeminiAPI(
+            apiKey,
+            [{ role: 'user', parts: [{ text: retryPrompt }] }],
+            {
+              systemInstruction: systemInst,
+              temperature: 0.1,
+              maxOutputTokens: maxTokens,
+              timeoutMs: 12000,
+              modelList: rotatedModels,
+            }
+          );
           if (correctedRaw) {
             const cleanedCorrected = this.cleanForSpeechAndDisplay(correctedRaw);
             if (cleanedCorrected) {
@@ -598,7 +682,7 @@ ${candidateText}`,
         },
       ],
       {
-        systemInstruction: AAPTHOZHI_SYSTEM_INSTRUCTION,
+        systemInstruction: buildSystemInstruction(lang),
         temperature: 0.25,
         maxOutputTokens: 600,
         timeoutMs: 8000,
