@@ -297,7 +297,7 @@ const CONCEPT_DB_ANCHORS: Record<string, string[]> = {
   savings: ['savings', 'sukanya', 'ssy', 'marriage', 'deposit'],
   pension: ['pension', 'elderly', 'widow', 'senior', 'old age', 'nsap'],
   health: ['ayushman', 'pmjay', 'arogya', 'hospital', 'medical', 'treatment', 'health card'],
-  ration: ['ration', 'pds', 'nfsa', 'antyodaya', 'food grains'],
+  ration: ['ration', 'ration card', 'pds', 'nfsa', 'antyodaya anna', 'food grains'],
   loan: ['loan', 'mudra', 'lakhpati', 'shg', 'self help', 'entrepreneur', 'micro'],
   housing: ['housing', 'awas', 'pmay', 'pucca', 'shelter'],
   agriculture: ['agriculture', 'kisan', 'farmer', 'farming', 'crop'],
@@ -340,6 +340,14 @@ const STOP_WORDS = new Set([
 ]);
 
 const isLatinToken = (s: string): boolean => /^[a-z0-9\s'-]+$/.test(s);
+
+/** Word-boundary matcher for Latin tokens so "ration" NEVER falsely matches "operation" or "corporation"! */
+const matchesLatinWord = (haystack: string, term: string): boolean => {
+  if (!haystack || !term) return false;
+  if (!isLatinToken(term)) return haystack.includes(term);
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`\\b${escaped}\\b`, 'i').test(haystack);
+};
 
 /**
  * Splits a user message containing multiple questions into separate sub-questions.
@@ -501,8 +509,7 @@ export class SchemeSearchService {
         if (!isIndic && word.length < 3) continue;
         if (strict && GENERIC_NON_SCHEME_WORDS.has(word)) continue;
 
-        const nameHit =
-          sName.includes(word) && (isIndic || word.length >= 4 || new RegExp(`\\b${word}\\b`).test(sName));
+        const nameHit = isIndic ? sName.includes(word) : matchesLatinWord(sName, word);
         const kwHit = sKeywords.some(
           (k) => k === word || (isIndic && word.includes(k)) || (!isIndic && word.length >= 4 && k === word)
         );
@@ -525,14 +532,14 @@ export class SchemeSearchService {
         }
       }
 
-      // Concept / Synonym matches using canonical database anchor terms
+      // Concept / Synonym matches using canonical database anchor terms (word-boundary safe!)
       for (const concept of expandedConcepts) {
         const anchors = CONCEPT_DB_ANCHORS[concept] || [concept];
         const strongAnchorHit = anchors.some(
-          (a) => sKeywords.includes(a) || sCat.includes(a) || sName.includes(a)
+          (a) => sKeywords.includes(a) || matchesLatinWord(sCat, a) || matchesLatinWord(sName, a)
         );
         const secondaryAnchorHit = anchors.some(
-          (a) => sBenefit.includes(a) || sWho.includes(a)
+          (a) => matchesLatinWord(sBenefit, a) || matchesLatinWord(sWho, a)
         );
 
         if (strongAnchorHit) {

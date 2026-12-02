@@ -122,7 +122,7 @@ class SpeechService {
   }
 
   private splitIntoAudioChunks(text: string, maxLength: number): string[] {
-    const sentences = text.match(/[^.!?।\n]+[.!?।\n]*/g) || [text];
+    const sentences = text.match(/[^.!?।۔؟\n]+[.!?।۔؟\n]*/g) || [text];
     const chunks: string[] = [];
     let currentChunk = '';
 

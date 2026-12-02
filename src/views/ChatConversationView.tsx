@@ -446,7 +446,10 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
 
               {/* Bubble */}
               <div
+                dir={msg.detectedLanguage === 'ur' ? 'rtl' : 'ltr'}
                 className={`min-w-0 max-w-[84%] sm:max-w-xl p-3 sm:p-5 rounded-2xl sm:rounded-3xl border break-words ${
+                  msg.detectedLanguage === 'ur' ? 'text-right' : 'text-left'
+                } ${
                   isUser
                     ? 'bg-[#4A2E27] border-[#A5BCD6]/40 text-[#F5EFC6] rounded-tr-none shadow-lg'
                     : 'bg-[#36211C] border-[#A5BCD6]/25 text-[#F5EFC6] rounded-tl-none shadow-xl'
@@ -631,6 +634,7 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
         <input
           ref={textInputRef}
           type="text"
+          dir={currentLanguage === 'ur' ? 'rtl' : 'ltr'}
           value={textInput}
           onChange={(e) => setTextInput(e.target.value)}
           placeholder={
@@ -639,7 +643,9 @@ export const ChatConversationView: React.FC<ChatConversationViewProps> = ({
               : (INPUT_PLACEHOLDERS[currentLanguage] || INPUT_PLACEHOLDERS.en)
           }
           disabled={isThinking || isListening}
-          className="flex-1 min-w-0 bg-transparent text-[#F5EFC6] text-base sm:text-sm placeholder:text-[#D7CBBB]/60 focus:outline-none px-1.5 sm:px-2"
+          className={`flex-1 min-w-0 bg-transparent text-[#F5EFC6] text-base sm:text-sm placeholder:text-[#D7CBBB]/60 focus:outline-none px-1.5 sm:px-2 ${
+            currentLanguage === 'ur' ? 'text-right' : 'text-left'
+          }`}
           aria-label="Type your question"
           autoComplete="off"
         />

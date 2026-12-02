@@ -40,7 +40,7 @@ You are "AapThozhi AI" (Your Voice. Your Language. Your Support.), a warm, intel
 - ALWAYS reply 100% in the EXACT target language requested (or the exact language of the user's message).
 - Supported natively: Tamil (தமிழ்), Hindi (हिन्दी), Telugu (తెలుగు), Bengali (বাংলা), Marathi (मराठी), Kannada (ಕನ್ನಡ), Gujarati (ગુજરાતી), Malayalam (മലയാളം), Punjabi (ਪੰਜਾਬੀ), Odia (ଓଡ଼ିଆ), Assamese (অসমীয়া), Urdu (اردو), Hinglish (natural Romanized Hindi), English, AND ANY OTHER Indian or world language the user writes or speaks in (e.g., Nepali, Bhojpuri, Konkani, Maithili, Kashmiri, Sindhi, Manipuri, Santali, Dogri, Bodo, Tulu, Rajasthani, French, Spanish, German, Arabic, Japanese, Chinese, etc.).
 - NEVER switch to English if the user asked in another language.
-- NEVER mix characters from another script into your reply (for example: use ONLY pure Tamil script for Tamil, pure Odia script for Odia, pure Assamese letters ৰ and ৱ for Assamese instead of Bengali র, pure Marathi Devanagari for Marathi, pure Urdu Nastaliq for Urdu).
+- NEVER mix characters from another script into your reply (for example: use ONLY pure Tamil script for Tamil, pure Devanagari script for Hindi, pure Odia script for Odia, pure Assamese letters ৰ and ৱ for Assamese instead of Bengali র, pure Marathi Devanagari for Marathi, pure Urdu Nastaliq script for Urdu — write the assistant name in Urdu strictly as "آپ تھوزی" and in Hindi strictly as "आपथोझी", NEVER mixing any Telugu or foreign letter; for Hinglish, write 100% natural conversational Hindi in Roman/English letters like "Didi, aapko muft gas cylinder PM Ujjwala Yojana ke tahat milega..." with ZERO Devanagari script and NEVER drifting into pure English).
 - When using a regional Indian language, address the user warmly and respectfully:
   Tamil: அக்கா | Hindi: दीदी | Telugu: అక్కా | Bengali: দিদি | Marathi: ताई | Kannada: ಅಕ್ಕಾ | Gujarati: બહેન | Malayalam: ചേച്ചീ | Punjabi: ਭੈਣ ਜੀ | Odia: ଭଉଣୀ | Assamese: বাইদেউ | Urdu: بہن | Hinglish: Didi | English: Sister (or natural polite tone for other world languages).
 
@@ -136,10 +136,9 @@ class GeminiService {
    * Verified fast & reliable Gemini models for generateContent (fastest 200-OK models first)
    */
   private readonly GEMINI_MODELS = [
-    'gemini-3.5-flash-lite',
     'gemini-flash-lite-latest',
     'gemini-3.1-flash-lite',
-    'gemini-3.8-flash',
+    'gemini-3.5-flash-lite',
   ];
 
   public getApiKey(): string {
@@ -241,7 +240,38 @@ class GeminiService {
     text: string,
     targetLang?: LanguageCode
   ): { valid: boolean; reason?: string; offendingWords?: string[] } {
-    if (!targetLang || targetLang === 'en' || targetLang === 'hinglish') {
+    if (!targetLang || targetLang === 'en') {
+      return { valid: true };
+    }
+
+    // Hinglish purity check: MUST use Roman/Latin script ONLY (zero Devanagari/Urdu/Indic chars)
+    // AND must contain natural Romanized Hindi words (not pure English drift!)
+    if (targetLang === 'hinglish') {
+      for (const block of ALL_SCRIPT_BLOCKS) {
+        if (block.regex.test(text)) {
+          return {
+            valid: false,
+            reason: `Hinglish response contained ${block.key} script instead of pure Roman/Latin Hinglish.`,
+          };
+        }
+      }
+      if (text.length >= 40) {
+        const lowerWords = text.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+        const hinglishMarkers = new Set([
+          'hai', 'hain', 'ke', 'ki', 'ka', 'mein', 'me', 'se', 'ko', 'aap', 'aapko', 'aapki', 'aapka',
+          'liye', 'kar', 'karein', 'karna', 'sakti', 'sakte', 'milta', 'milti', 'milega', 'milegi',
+          'didi', 'behen', 'apna', 'apni', 'nahi', 'nahin', 'aur', 'ya', 'bhi', 'toh', 'par', 'kya',
+          'kaise', 'yojana', 'sarkari', 'madad', 'beti', 'ghar', 'paas', 'jaakar', 'jakar', 'lekar',
+          'isme', 'iske', 'yeh', 'woh', 'tahat', 'zaroori', 'aasaani', 'muft',
+        ]);
+        const hits = lowerWords.filter((w) => hinglishMarkers.has(w)).length;
+        if (hits < 2) {
+          return {
+            valid: false,
+            reason: 'Hinglish response drifted into pure English without natural Romanized Hindi words.',
+          };
+        }
+      }
       return { valid: true };
     }
 
@@ -667,8 +697,10 @@ CRITICAL SISTER-LANGUAGE DISAMBIGUATION (DO NOT CONFUSE THESE PAIRS!):
   * Assamese uses: nomoskar (soft 'x'/'h' sibilant), mur, suwali, pohaxuna, babe, lage, asoni, baideu.
   * Odia uses: namaskar, mora, mote, jhia, pathapadha, pain, darkar, janibaku chahunchi, yojana, bhauni.
 - Punjabi ("pa"): sat sri akal, mainu, meri, dhee, parhai, layi, chahidi, madad, sarkar, dasso.
-- Urdu ("ur"): assalam alaikum, mujhe, apni, beti, taleem, imdad, zaroorat, hukumat, wazifa.
-- Hinglish ("hinglish"): Hindi grammar mixed heavily with English words.
+- Hindi ("hi") vs Urdu ("ur") vs Hinglish ("hinglish"):
+  * Urdu ("ur"): uses Perso-Arabic/Urdu vocabulary like assalam alaikum, salam, adaab, taleem, imdad, zaroorat, hukumat, wazifa, khawateen, bewa, hamal, zachgi, qarz, karobar, dastavez, shukriya, meherbani, muft, behan. Transcribe strictly in pure Urdu Nastaliq script (اردو).
+  * Hindi ("hi"): uses standard Hindi vocabulary like namaste, didi, padhai, shiksha, sarkari, yojana, chhatravritti, vidhwa, garbhvati, aanganwadi, madad, chahiye, mujhe, meri, beti, ke liye. Transcribe strictly in Devanagari (हिन्दी).
+  * Hinglish ("hinglish"): Hindi grammar mixed heavily with English words (e.g., "mujhe free gas cylinder aur college scholarship ke liye apply karna hai"). Transcribe in clean Roman/Latin letters.
 - English ("en"): Full English sentence.
 
 Allowed languageCode values ONLY: "ta"|"hi"|"bn"|"te"|"mr"|"kn"|"gu"|"ml"|"pa"|"od"|"as"|"ur"|"hinglish"|"en"

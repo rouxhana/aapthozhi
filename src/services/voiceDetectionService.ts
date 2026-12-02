@@ -98,6 +98,15 @@ const BENGALI_DISTINCTIVE_WORDS = new Set([
   'কন্যাশ্রী', 'স্বাস্থ্যসাথী', 'করে', 'করুন', 'দেওয়া', 'দেওয়া', 'জন্য', 'কী',
 ]);
 
+// Exclusive Romanized Urdu lexical markers (distinguish Roman Urdu from generic Hinglish)
+const URDU_EXCLUSIVE_ROMAN = new Set([
+  'assalam', 'assalamu', 'alaikum', 'alaikkum', 'salam', 'salaam', 'walaikum', 'adaab',
+  'taleem', 'taaleem', 'imdad', 'imdaad', 'wazifa', 'wazeefa', 'hukumat', 'hukoomat',
+  'khawateen', 'shukriya', 'meherbani', 'mehrbani', 'hamal', 'hamila', 'zachgi', 'zacha',
+  'qarz', 'qarza', 'karobar', 'bewa', 'bewah', 'dastavez', 'dastawez', 'urdu', 'khuda',
+  'hafiz', 'inshallah', 'mashallah', 'jazakallah', 'madrasa', 'mali', 'tibb', 'ilaaj',
+]);
+
 // Distinctive Urdu characters (not used in standard Arabic) and common Urdu words
 const URDU_SPECIFIC_CHARS = /[ٹڈڑںےہھپچژگ]/;
 const URDU_COMMON_WORDS = new Set([
@@ -172,9 +181,11 @@ const ROMAN_VOCABULARY: Record<Exclude<LanguageCode, 'en'>, string[]> = {
     'janepa', 'ilaj', 'dawai', 'kanak', 'chaul', 'karza', 'vapar', 'makan', 'milegi',
   ],
   ur: [
-    'assalam', 'alaikum', 'salam', 'salaam', 'walaikum', 'adaab', 'taleem', 'imdad',
-    'urdu', 'hukumat', 'wazifa', 'behan', 'shukriya', 'meherbani', 'hamal', 'zachgi',
-    'qarz', 'karobar', 'bewa', 'buzurg', 'dawa', 'aspatal', 'chahiye',
+    'assalam', 'assalamu', 'alaikum', 'salam', 'salaam', 'walaikum', 'adaab', 'taleem', 'taaleem',
+    'imdad', 'imdaad', 'urdu', 'hukumat', 'hukoomat', 'wazifa', 'wazeefa', 'khawateen',
+    'behan', 'shukriya', 'meherbani', 'hamal', 'hamila', 'zachgi', 'qarz', 'qarza',
+    'karobar', 'bewa', 'bewah', 'buzurg', 'dawa', 'aspatal', 'chahiye', 'dastavez',
+    'zaroorat', 'madad', 'muft', 'khuda', 'hafiz',
   ],
   od: [
     'sahajya', 'darkar', 'darakar', 'jhia', 'jhiara', 'pathapadhara', 'pathapadha',
@@ -188,16 +199,20 @@ const ROMAN_VOCABULARY: Record<Exclude<LanguageCode, 'en'>, string[]> = {
     'choka', 'silai', 'kapor', 'biya', 'poisa', 'chikitsha', 'saul', 'ghar', 'pam', 'koribo',
   ],
   hinglish: [
-    'namaste', 'madad', 'chahiye', 'chahie', 'beti', 'padhai', 'padhaai', 'batao', 'bataiye',
-    'karo', 'karna', 'karein', 'mujhe', 'meri', 'mera', 'mere', 'apni', 'apna', 'apne',
-    'kaise', 'kya', 'kahan', 'kaha', 'kab', 'kyun', 'kaun', 'kitna', 'kitni', 'didi',
-    'behen', 'sarkari', 'yojana', 'yojna', 'milega', 'milegi', 'milta', 'milti', 'sakti',
-    'sakta', 'hai', 'hain', 'hoon', 'hun', 'nahi', 'nahin', 'k liye', 'liye', 'ke', 'ki',
-    'mein', 'me', 'se', 'ko', 'aur', 'ya', 'bahut', 'chulha', 'silai', 'garbhvati',
-    'shadi', 'shaadi', 'paise', 'bachat', 'khata', 'vidhwa', 'vriddha', 'buzurg',
+    'namaste', 'madad', 'madat', 'chahiye', 'chahie', 'beti', 'ladki', 'bachi', 'bacchi',
+    'padhai', 'padhaai', 'shiksha', 'batao', 'bataiye', 'bataye', 'batayein', 'btaiye', 'btao', 'bta', 'bata',
+    'karo', 'karna', 'karein', 'kare', 'kre', 'krna', 'mujhe', 'meri', 'mera', 'mere',
+    'apni', 'apna', 'apne', 'aap', 'aapka', 'aapki', 'hum', 'hume', 'humein',
+    'kaise', 'kese', 'kya', 'kahan', 'kaha', 'kab', 'kyun', 'kyu', 'kaun', 'konsi', 'kaunsi',
+    'kitna', 'kitni', 'kitne', 'didi', 'behen', 'sarkari', 'yojna',
+    'milega', 'milegi', 'milenge', 'milta', 'milti', 'mile', 'sakti', 'sakta', 'sakte',
+    'hai', 'hain', 'hoon', 'hun', 'nahi', 'nahin', 'liye', 'ke', 'ki', 'ka',
+    'mein', 'me', 'se', 'ko', 'aur', 'ya', 'bahut', 'bohot', 'bhi', 'toh', 'lekin', 'agar',
+    'kyuki', 'kyunki', 'koi', 'kuch', 'haan', 'ji', 'muft', 'chulha', 'silai', 'silaai', 'garbhvati',
+    'shadi', 'shaadi', 'paisa', 'paise', 'bachat', 'khata', 'vidhwa', 'vriddha', 'buzurg',
     'ilaj', 'dawai', 'aspatal', 'anaj', 'chawal', 'gehun', 'karz', 'vyapar', 'makan',
-    'ghar', 'pakka', 'dastavej', 'kagaz', 'form', 'banwana', 'banwayein', 'khulwana',
-    'chhatravritti', 'poshan', 'shukriya', 'dhanyawad', 'kripya', 'plz', 'btao', 'bta',
+    'ghar', 'pakka', 'dastavej', 'kagaz', 'banwana', 'banwayein', 'khulwana',
+    'chhatravritti', 'poshan', 'dhanyawad', 'kripya', 'plz', 'zaroorat', 'sawaal', 'jawab',
   ],
 };
 
@@ -232,7 +247,7 @@ const WORLD_LATIN_LANGS: { name: string; speechLang: string; words: Set<string> 
 
 // Neutral domain words commonly typed in Latin script by speakers of ANY Indian language
 const NEUTRAL_DOMAIN_WORDS = new Set([
-  'gas', 'cylinder', 'lpg', 'ujjwala', 'pmuy', 'sukanya', 'ssy', 'pragati', 'aicte', 'nsp',
+  'gas', 'cylinder', 'lpg', 'ujjwala', 'pmuy', 'sukanya', 'samriddhi', 'yojana', 'ssy', 'pragati', 'aicte', 'nsp',
   'pmmvy', 'matru', 'vandana', 'vishwakarma', 'silai', 'sewing', 'machine', 'ayushman',
   'pmjay', 'ration', 'card', 'nfsa', 'mudra', 'loan', 'shg', 'lakhpati', 'didi', 'awas',
   'pmay', 'pension', 'aadhaar', 'aadhar', 'pan', 'bank', 'account', 'passbook', 'csc',
@@ -925,6 +940,14 @@ class VoiceDetectionService {
       if (mrScore > hiScore) {
         return { detectedLang: 'mr', confidence: 98, scriptName: SCRIPT_NAMES.mr };
       }
+      // If user explicitly chose Hinglish or Urdu and spoke via browser hi-IN/ur-IN mic (which outputs Devanagari),
+      // preserve their chosen script mode instead of hijacking back to Devanagari Hindi!
+      if (preferredLangCode === 'hinglish') {
+        return { detectedLang: 'hinglish', confidence: 97, scriptName: SCRIPT_NAMES.hinglish };
+      }
+      if (preferredLangCode === 'ur') {
+        return { detectedLang: 'ur', confidence: 97, scriptName: SCRIPT_NAMES.ur };
+      }
       if (hiScore > mrScore) {
         return { detectedLang: 'hi', confidence: 98, scriptName: SCRIPT_NAMES.hi };
       }
@@ -1045,13 +1068,60 @@ class VoiceDetectionService {
       if (NEUTRAL_DOMAIN_WORDS.has(w)) neutralCount++;
     }
 
-    // Case A: Clear regional / Hinglish markers present!
+    // Score exclusive Romanized Urdu markers (e.g. "Assalam alaikum", "taleem", "imdad", "wazifa", "hukumat")
+    let urduExclusiveHits = 0;
+    for (const w of cleanWords) {
+      if (URDU_EXCLUSIVE_ROMAN.has(w)) urduExclusiveHits++;
+    }
+
+    // If the user wrote a clear full English sentence with just 1 incidental Indian proper noun/loanword, keep English!
+    if (englishGrammarCount >= 3 && bestRegionalScore <= 3 && urduExclusiveHits === 0) {
+      return {
+        detectedLang: 'en',
+        confidence: 98,
+        scriptName: SCRIPT_NAMES.en,
+      };
+    }
+
+    // Case A: Clear regional / Hinglish / Roman Urdu markers present!
     // Even if user mixes English loanwords like "education", "government", "help", "gas", "cylinder", "card":
-    // e.g. "Namaste, mujhe meri beti ki education ke liye government help chahiye" -> Hinglish!
-    // e.g. "enakku college scholarship help venum" -> Tamil!
+    // e.g. "Namaste, mujhe meri beti ki education ke liye government help chahiye" -> Hinglish (or Hindi if UI=hi)!
+    // e.g. "Assalam alaikum mujhe beti ki taleem ke liye imdad chahiye" -> Urdu!
     if (bestRegionalLang && bestRegionalScore >= 3) {
-      // If user typed Romanized Hindi while UI is set to 'hi', still detect 'hinglish' so response matches their Roman script
-      // (unless they have zero Latin preference, Hinglish is natural Roman Hindi)
+      // 1. Distinctive Romanized Urdu markers ALWAYS win over generic Hinglish!
+      if (
+        urduExclusiveHits >= 1 &&
+        (bestRegionalLang === 'hinglish' || bestRegionalLang === 'ur' || preferredLangCode === 'ur')
+      ) {
+        return {
+          detectedLang: 'ur',
+          confidence: Math.min(98, 92 + urduExclusiveHits * 2),
+          scriptName: SCRIPT_NAMES.ur,
+          needsGeminiVerification: false,
+        };
+      }
+
+      // 2. When user explicitly selected Urdu ('ur') or Hindi ('hi') in the app and types Romanized Hindustani
+      //    (standard QWERTY phone keyboard!), respond in their chosen native script instead of switching to Hinglish!
+      if (bestRegionalLang === 'hinglish') {
+        if (preferredLangCode === 'ur') {
+          return {
+            detectedLang: 'ur',
+            confidence: 96,
+            scriptName: SCRIPT_NAMES.ur,
+            needsGeminiVerification: false,
+          };
+        }
+        if (preferredLangCode === 'hi') {
+          return {
+            detectedLang: 'hi',
+            confidence: 96,
+            scriptName: SCRIPT_NAMES.hi,
+            needsGeminiVerification: false,
+          };
+        }
+      }
+
       const isMixedOrAmbiguous = bestRegionalScore <= 4 && englishGrammarCount >= 2;
       return {
         detectedLang: bestRegionalLang,
